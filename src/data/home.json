@@ -1,0 +1,1255 @@
+{
+ "flood": {
+  "n_bldg": 110705909,
+  "n_zip": 33110,
+  "value_tn": 76.5,
+  "aal_bn": 24.63,
+  "aal_ratio_bp": 3.22,
+  "by_peril_bn": {
+   "fluvial": 7.91,
+   "pluvial": 15.58,
+   "coastal": 1.98
+  },
+  "scenarios": [
+   {
+    "id": "baseline",
+    "ssp": "Present",
+    "year": 2020,
+    "aal_bn": 24.63,
+    "l100_bn": 348.6,
+    "aal_raised_bn": 24.63,
+    "chg": 0.0,
+    "chg_raised": 0.0
+   },
+   {
+    "id": "ssp245_2030",
+    "ssp": "SSP2-4.5",
+    "year": 2030,
+    "aal_bn": 29.37,
+    "l100_bn": 423.9,
+    "aal_raised_bn": 29.07,
+    "chg": 0.192,
+    "chg_raised": 0.18
+   },
+   {
+    "id": "ssp585_2030",
+    "ssp": "SSP5-8.5",
+    "year": 2030,
+    "aal_bn": 29.17,
+    "l100_bn": 418.9,
+    "aal_raised_bn": 28.85,
+    "chg": 0.184,
+    "chg_raised": 0.171
+   },
+   {
+    "id": "ssp245_2060",
+    "ssp": "SSP2-4.5",
+    "year": 2060,
+    "aal_bn": 34.54,
+    "l100_bn": 481.6,
+    "aal_raised_bn": 33.43,
+    "chg": 0.402,
+    "chg_raised": 0.357
+   },
+   {
+    "id": "ssp585_2060",
+    "ssp": "SSP5-8.5",
+    "year": 2060,
+    "aal_bn": 36.64,
+    "l100_bn": 507.5,
+    "aal_raised_bn": 35.37,
+    "chg": 0.487,
+    "chg_raised": 0.436
+   }
+  ],
+  "states": [
+   {
+    "abbr": "TX",
+    "name": "Texas",
+    "aal_musd": 3703.0,
+    "aal_2060_245_musd": 4683.0,
+    "aal_2060_585_musd": 4904.0,
+    "aal_ratio_bp": 5.88
+   },
+   {
+    "abbr": "NY",
+    "name": "New York",
+    "aal_musd": 1713.0,
+    "aal_2060_245_musd": 2882.0,
+    "aal_2060_585_musd": 3131.0,
+    "aal_ratio_bp": 3.84
+   },
+   {
+    "abbr": "FL",
+    "name": "Florida",
+    "aal_musd": 1601.0,
+    "aal_2060_245_musd": 2534.0,
+    "aal_2060_585_musd": 2661.0,
+    "aal_ratio_bp": 3.49
+   },
+   {
+    "abbr": "LA",
+    "name": "Louisiana",
+    "aal_musd": 1339.0,
+    "aal_2060_245_musd": 2356.0,
+    "aal_2060_585_musd": 2479.0,
+    "aal_ratio_bp": 13.54
+   },
+   {
+    "abbr": "NC",
+    "name": "North Carolina",
+    "aal_musd": 1197.0,
+    "aal_2060_245_musd": 1572.0,
+    "aal_2060_585_musd": 1668.0,
+    "aal_ratio_bp": 5.25
+   },
+   {
+    "abbr": "MO",
+    "name": "Missouri",
+    "aal_musd": 1162.0,
+    "aal_2060_245_musd": 1490.0,
+    "aal_2060_585_musd": 1550.0,
+    "aal_ratio_bp": 7.6
+   },
+   {
+    "abbr": "VA",
+    "name": "Virginia",
+    "aal_musd": 1032.0,
+    "aal_2060_245_musd": 1306.0,
+    "aal_2060_585_musd": 1396.0,
+    "aal_ratio_bp": 4.52
+   },
+   {
+    "abbr": "CA",
+    "name": "California",
+    "aal_musd": 915.0,
+    "aal_2060_245_musd": 1452.0,
+    "aal_2060_585_musd": 1614.0,
+    "aal_ratio_bp": 1.15
+   },
+   {
+    "abbr": "MS",
+    "name": "Mississippi",
+    "aal_musd": 838.0,
+    "aal_2060_245_musd": 1048.0,
+    "aal_2060_585_musd": 1107.0,
+    "aal_ratio_bp": 12.96
+   },
+   {
+    "abbr": "AL",
+    "name": "Alabama",
+    "aal_musd": 817.0,
+    "aal_2060_245_musd": 1057.0,
+    "aal_2060_585_musd": 1127.0,
+    "aal_ratio_bp": 7.08
+   }
+  ],
+  "zips": [
+   {
+    "zip": "77096",
+    "place": "Houston, TX",
+    "n_bldg": 8520,
+    "value_musd": 9061.0,
+    "aal_kusd": 19831.0,
+    "aal_ratio_bp": 21.9,
+    "l100_ratio_pct": 0.3,
+    "chg_2060_245": 0.094,
+    "chg_2060_585": 0.162,
+    "chg_2060_585_raised": 0.162
+   },
+   {
+    "zip": "33931",
+    "place": "Fort Myers Beach, FL",
+    "n_bldg": 6296,
+    "value_musd": 4197.0,
+    "aal_kusd": 31991.0,
+    "aal_ratio_bp": 76.2,
+    "l100_ratio_pct": 12.9,
+    "chg_2060_245": 0.801,
+    "chg_2060_585": 0.943,
+    "chg_2060_585_raised": 0.938
+   },
+   {
+    "zip": "70380",
+    "place": "Morgan City, LA",
+    "n_bldg": 9087,
+    "value_musd": 3836.0,
+    "aal_kusd": 36759.0,
+    "aal_ratio_bp": 95.8,
+    "l100_ratio_pct": 21.8,
+    "chg_2060_245": 2.078,
+    "chg_2060_585": 2.701,
+    "chg_2060_585_raised": 0.338
+   },
+   {
+    "zip": "29401",
+    "place": "Charleston, SC",
+    "n_bldg": 2646,
+    "value_musd": 3425.0,
+    "aal_kusd": 14045.0,
+    "aal_ratio_bp": 41.0,
+    "l100_ratio_pct": 13.4,
+    "chg_2060_245": 0.93,
+    "chg_2060_585": 1.116,
+    "chg_2060_585_raised": 1.116
+   },
+   {
+    "zip": "11694",
+    "place": "Rockaway, NY",
+    "n_bldg": 3529,
+    "value_musd": 4467.0,
+    "aal_kusd": 15484.0,
+    "aal_ratio_bp": 34.7,
+    "l100_ratio_pct": 2.9,
+    "chg_2060_245": 1.61,
+    "chg_2060_585": 1.928,
+    "chg_2060_585_raised": 1.682
+   },
+   {
+    "zip": "07030",
+    "place": "Hoboken, NJ",
+    "n_bldg": 13158,
+    "value_musd": 14932.0,
+    "aal_kusd": 8899.0,
+    "aal_ratio_bp": 6.0,
+    "l100_ratio_pct": 0.9,
+    "chg_2060_245": 0.929,
+    "chg_2060_585": 1.473,
+    "chg_2060_585_raised": 1.473
+   }
+  ],
+  "nfip": {
+   "states": [
+    {
+     "abbr": "AL",
+     "model": 32.38,
+     "claims": 39.12
+    },
+    {
+     "abbr": "AZ",
+     "model": 2.59,
+     "claims": 2.22
+    },
+    {
+     "abbr": "AR",
+     "model": 7.51,
+     "claims": 6.76
+    },
+    {
+     "abbr": "CA",
+     "model": 42.98,
+     "claims": 33.28
+    },
+    {
+     "abbr": "CO",
+     "model": 4.99,
+     "claims": 2.28
+    },
+    {
+     "abbr": "DE",
+     "model": 2.77,
+     "claims": 2.24
+    },
+    {
+     "abbr": "DC",
+     "model": 0.27,
+     "claims": 0.07
+    },
+    {
+     "abbr": "FL",
+     "model": 543.58,
+     "claims": 521.18
+    },
+    {
+     "abbr": "GA",
+     "model": 22.81,
+     "claims": 17.74
+    },
+    {
+     "abbr": "ID",
+     "model": 0.76,
+     "claims": 0.39
+    },
+    {
+     "abbr": "IL",
+     "model": 21.21,
+     "claims": 20.72
+    },
+    {
+     "abbr": "IN",
+     "model": 10.21,
+     "claims": 9.78
+    },
+    {
+     "abbr": "IA",
+     "model": 8.05,
+     "claims": 8.28
+    },
+    {
+     "abbr": "KS",
+     "model": 3.88,
+     "claims": 3.33
+    },
+    {
+     "abbr": "KY",
+     "model": 15.93,
+     "claims": 13.43
+    },
+    {
+     "abbr": "ME",
+     "model": 2.13,
+     "claims": 2.3
+    },
+    {
+     "abbr": "MD",
+     "model": 11.71,
+     "claims": 9.67
+    },
+    {
+     "abbr": "MA",
+     "model": 16.0,
+     "claims": 15.66
+    },
+    {
+     "abbr": "MI",
+     "model": 6.61,
+     "claims": 6.3
+    },
+    {
+     "abbr": "MN",
+     "model": 5.72,
+     "claims": 7.18
+    },
+    {
+     "abbr": "MS",
+     "model": 53.4,
+     "claims": 148.94
+    },
+    {
+     "abbr": "MO",
+     "model": 24.04,
+     "claims": 26.88
+    },
+    {
+     "abbr": "MT",
+     "model": 2.18,
+     "claims": 0.58
+    },
+    {
+     "abbr": "NE",
+     "model": 3.76,
+     "claims": 2.84
+    },
+    {
+     "abbr": "NV",
+     "model": 1.6,
+     "claims": 0.8
+    },
+    {
+     "abbr": "NH",
+     "model": 2.35,
+     "claims": 1.95
+    },
+    {
+     "abbr": "NJ",
+     "model": 136.0,
+     "claims": 185.19
+    },
+    {
+     "abbr": "NM",
+     "model": 4.41,
+     "claims": 0.93
+    },
+    {
+     "abbr": "NY",
+     "model": 102.25,
+     "claims": 171.31
+    },
+    {
+     "abbr": "NC",
+     "model": 109.22,
+     "claims": 148.1
+    },
+    {
+     "abbr": "ND",
+     "model": 6.47,
+     "claims": 9.39
+    },
+    {
+     "abbr": "OH",
+     "model": 11.18,
+     "claims": 10.36
+    },
+    {
+     "abbr": "OK",
+     "model": 15.79,
+     "claims": 20.02
+    },
+    {
+     "abbr": "OR",
+     "model": 5.68,
+     "claims": 3.18
+    },
+    {
+     "abbr": "PA",
+     "model": 44.36,
+     "claims": 37.55
+    },
+    {
+     "abbr": "RI",
+     "model": 2.36,
+     "claims": 2.38
+    },
+    {
+     "abbr": "SC",
+     "model": 74.62,
+     "claims": 54.64
+    },
+    {
+     "abbr": "SD",
+     "model": 2.02,
+     "claims": 1.76
+    },
+    {
+     "abbr": "TN",
+     "model": 14.8,
+     "claims": 11.77
+    },
+    {
+     "abbr": "TX",
+     "model": 488.22,
+     "claims": 543.03
+    },
+    {
+     "abbr": "UT",
+     "model": 1.16,
+     "claims": 0.33
+    },
+    {
+     "abbr": "VT",
+     "model": 4.16,
+     "claims": 2.03
+    },
+    {
+     "abbr": "VA",
+     "model": 36.25,
+     "claims": 35.72
+    },
+    {
+     "abbr": "WA",
+     "model": 12.49,
+     "claims": 11.43
+    },
+    {
+     "abbr": "WV",
+     "model": 13.36,
+     "claims": 11.43
+    },
+    {
+     "abbr": "WI",
+     "model": 4.41,
+     "claims": 3.4
+    },
+    {
+     "abbr": "WY",
+     "model": 0.69,
+     "claims": 0.11
+    }
+   ],
+   "n": 47,
+   "within2": 38,
+   "within2_national_only": 20,
+   "unit": "US$ million per year, insured-equivalent"
+  },
+  "calibration": {
+   "ratio_all": 0.894,
+   "ratio_heldout": 0.979,
+   "spearman": 0.751,
+   "n_counties": 2708
+  },
+  "ddf": {
+   "label": "One-storey home, no basement",
+   "source": "USACE EGM 01-03 (fresh water)",
+   "x_ft": [
+    -1.0,
+    -0.5,
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    2.5,
+    3.0,
+    3.5,
+    4.0,
+    4.5,
+    5.0,
+    5.5,
+    6.0,
+    6.5,
+    7.0,
+    7.5,
+    8.0,
+    8.5,
+    9.0,
+    9.5,
+    10.0,
+    10.5,
+    11.0,
+    11.5,
+    12.0
+   ],
+   "structure": [
+    0.025,
+    0.0795,
+    0.134,
+    0.1835,
+    0.233,
+    0.277,
+    0.321,
+    0.361,
+    0.401,
+    0.436,
+    0.471,
+    0.5015,
+    0.532,
+    0.559,
+    0.586,
+    0.609,
+    0.632,
+    0.652,
+    0.672,
+    0.6885,
+    0.705,
+    0.7185,
+    0.732,
+    0.743,
+    0.754,
+    0.763,
+    0.772
+   ],
+   "contents": [
+    0.024,
+    0.0525,
+    0.081,
+    0.107,
+    0.133,
+    0.156,
+    0.179,
+    0.1995,
+    0.22,
+    0.2385,
+    0.257,
+    0.2725,
+    0.288,
+    0.3015,
+    0.315,
+    0.3265,
+    0.338,
+    0.3475,
+    0.357,
+    0.3645,
+    0.372,
+    0.378,
+    0.384,
+    0.388,
+    0.392,
+    0.3945,
+    0.397
+   ]
+  }
+ },
+ "floodtwin": {
+  "event": "Hurricane Sandy, 29-30 October 2012",
+  "grid_m": 4,
+  "hwm": [
+   {
+    "site": "on glass door of food court inside Hoboken terminal",
+    "obs": 3.23,
+    "model": 3.22,
+    "role": "calibration"
+   },
+   {
+    "site": "on church",
+    "obs": 2.86,
+    "model": 3.17,
+    "role": "validation"
+   },
+   {
+    "site": "glass window",
+    "obs": 3.2,
+    "model": 3.22,
+    "role": "calibration"
+   },
+   {
+    "site": "on building",
+    "obs": 3.17,
+    "model": 3.22,
+    "role": "calibration"
+   },
+   {
+    "site": "on interior wall of fire house",
+    "obs": 3.75,
+    "model": 3.22,
+    "role": "validation"
+   },
+   {
+    "site": "fence",
+    "obs": 3.08,
+    "model": 3.21,
+    "role": "validation"
+   },
+   {
+    "site": "fence",
+    "obs": 3.26,
+    "model": 3.22,
+    "role": "calibration"
+   },
+   {
+    "site": "on inside wall of Lincoln Harbor Park entrance",
+    "obs": 3.14,
+    "model": 3.21,
+    "role": "validation"
+   },
+   {
+    "site": "southwest corner of parking garage",
+    "obs": 3.14,
+    "model": 3.2,
+    "role": "validation"
+   },
+   {
+    "site": "on garage",
+    "obs": 3.66,
+    "model": 3.17,
+    "role": "validation"
+   }
+  ],
+  "stats": {
+   "raw_all": {
+    "n": 10,
+    "bias": 0.182,
+    "mae": 0.293,
+    "rmse": 0.309
+   },
+   "corrected_all": {
+    "n": 10,
+    "bias": -0.041,
+    "mae": 0.172,
+    "rmse": 0.253
+   },
+   "raw_heldout": {
+    "n": 6,
+    "bias": 0.155,
+    "mae": 0.34,
+    "rmse": 0.354
+   },
+   "corrected_heldout": {
+    "n": 6,
+    "bias": -0.072,
+    "mae": 0.266,
+    "rmse": 0.326
+   },
+   "corrected_heldout_median_abs": 0.221,
+   "corrected_inland": {
+    "n": 5,
+    "bias": 0.018,
+    "mae": 0.213,
+    "rmse": 0.268
+   },
+   "corrected_inland_median_abs": 0.134
+  }
+ },
+ "hurricane": {
+  "storms": [
+   {
+    "storm": "Beryl 2024",
+    "n": 20000,
+    "obs": 2832.0,
+    "pred": 3543.0,
+    "lo": 1461.0,
+    "hi": 7307.0
+   },
+   {
+    "storm": "Delta 2020",
+    "n": 11140,
+    "obs": 5537.0,
+    "pred": 5399.0,
+    "lo": 2683.0,
+    "hi": 9923.0
+   },
+   {
+    "storm": "Fiona 2022",
+    "n": 20000,
+    "obs": 958.0,
+    "pred": 4353.0,
+    "lo": 2083.0,
+    "hi": 8075.0
+   },
+   {
+    "storm": "Florence 2018",
+    "n": 20000,
+    "obs": 3627.0,
+    "pred": 4932.0,
+    "lo": 3284.0,
+    "hi": 7220.0
+   },
+   {
+    "storm": "Francine 2024",
+    "n": 17914,
+    "obs": 3001.0,
+    "pred": 5158.0,
+    "lo": 2391.0,
+    "hi": 9681.0
+   },
+   {
+    "storm": "Harvey 2017",
+    "n": 20000,
+    "obs": 7731.0,
+    "pred": 3167.0,
+    "lo": 2033.0,
+    "hi": 4738.0
+   },
+   {
+    "storm": "Helene 2024",
+    "n": 20000,
+    "obs": 5903.0,
+    "pred": 7848.0,
+    "lo": 4569.0,
+    "hi": 12862.0
+   },
+   {
+    "storm": "Ian 2022",
+    "n": 20000,
+    "obs": 10254.0,
+    "pred": 12020.0,
+    "lo": 6859.0,
+    "hi": 19680.0
+   },
+   {
+    "storm": "Ida 2021",
+    "n": 20000,
+    "obs": 4602.0,
+    "pred": 5699.0,
+    "lo": 2643.0,
+    "hi": 10559.0
+   },
+   {
+    "storm": "Idalia 2023",
+    "n": 20000,
+    "obs": 3076.0,
+    "pred": 7570.0,
+    "lo": 4261.0,
+    "hi": 12554.0
+   },
+   {
+    "storm": "Irma 2017",
+    "n": 20000,
+    "obs": 1256.0,
+    "pred": 1020.0,
+    "lo": 570.0,
+    "hi": 1678.0
+   },
+   {
+    "storm": "Laura 2020",
+    "n": 20000,
+    "obs": 7086.0,
+    "pred": 10191.0,
+    "lo": 5265.0,
+    "hi": 17294.0
+   },
+   {
+    "storm": "Maria 2017",
+    "n": 20000,
+    "obs": 2614.0,
+    "pred": 3035.0,
+    "lo": 1813.0,
+    "hi": 4692.0
+   },
+   {
+    "storm": "Matthew 2016",
+    "n": 20000,
+    "obs": 2142.0,
+    "pred": 2600.0,
+    "lo": 1618.0,
+    "hi": 4005.0
+   },
+   {
+    "storm": "Michael 2018",
+    "n": 20000,
+    "obs": 4560.0,
+    "pred": 2071.0,
+    "lo": 1212.0,
+    "hi": 3232.0
+   },
+   {
+    "storm": "Milton 2024",
+    "n": 20000,
+    "obs": 4268.0,
+    "pred": 6734.0,
+    "lo": 3621.0,
+    "hi": 11544.0
+   },
+   {
+    "storm": "Nicole 2022",
+    "n": 2142,
+    "obs": 3538.0,
+    "pred": 5921.0,
+    "lo": 3204.0,
+    "hi": 10328.0
+   },
+   {
+    "storm": "Sally 2020",
+    "n": 20000,
+    "obs": 5875.0,
+    "pred": 7374.0,
+    "lo": 3976.0,
+    "hi": 12680.0
+   },
+   {
+    "storm": "Zeta 2020",
+    "n": 14296,
+    "obs": 4021.0,
+    "pred": 4675.0,
+    "lo": 2142.0,
+    "hi": 8981.0
+   }
+  ],
+  "n": 19,
+  "inside": 15,
+  "n_buildings": 130744,
+  "n_households": 888168,
+  "unit": "FEMA-verified loss per inspected home, US$"
+ },
+ "wildfire": {
+  "fires": [
+   {
+    "event": "Airport 2024",
+    "n": 216,
+    "obs": 0.5509,
+    "pred": 0.3166,
+    "lo": 0.0508,
+    "hi": 0.6835
+   },
+   {
+    "event": "BEU Lightning Cmplx 2020",
+    "n": 389,
+    "obs": 0.162,
+    "pred": 0.2652,
+    "lo": 0.0365,
+    "hi": 0.6112
+   },
+   {
+    "event": "Beckwourth 2021",
+    "n": 281,
+    "obs": 0.3772,
+    "pred": 0.2873,
+    "lo": 0.0439,
+    "hi": 0.6334
+   },
+   {
+    "event": "Borel 2024",
+    "n": 305,
+    "obs": 0.4984,
+    "pred": 0.3357,
+    "lo": 0.058,
+    "hi": 0.7054
+   },
+   {
+    "event": "Bridge 2024",
+    "n": 486,
+    "obs": 0.0864,
+    "pred": 0.2898,
+    "lo": 0.0466,
+    "hi": 0.634
+   },
+   {
+    "event": "CZU Lightning Cmplx 2020",
+    "n": 3331,
+    "obs": 0.2786,
+    "pred": 0.2845,
+    "lo": 0.0401,
+    "hi": 0.6442
+   },
+   {
+    "event": "Caldor 2021",
+    "n": 3353,
+    "obs": 0.2338,
+    "pred": 0.2908,
+    "lo": 0.0437,
+    "hi": 0.6434
+   },
+   {
+    "event": "Camp 2018",
+    "n": 17534,
+    "obs": 0.7969,
+    "pred": 0.337,
+    "lo": 0.0697,
+    "hi": 0.6845
+   },
+   {
+    "event": "Carr 2018",
+    "n": 1272,
+    "obs": 0.8506,
+    "pred": 0.3049,
+    "lo": 0.0476,
+    "hi": 0.6682
+   },
+   {
+    "event": "Creek 2020",
+    "n": 2064,
+    "obs": 0.2456,
+    "pred": 0.2808,
+    "lo": 0.0391,
+    "hi": 0.6387
+   },
+   {
+    "event": "Dixie 2021",
+    "n": 2130,
+    "obs": 0.3376,
+    "pred": 0.3035,
+    "lo": 0.0525,
+    "hi": 0.6482
+   },
+   {
+    "event": "Eaton 2025",
+    "n": 12176,
+    "obs": 0.502,
+    "pred": 0.5147,
+    "lo": 0.1589,
+    "hi": 0.8576
+   },
+   {
+    "event": "Fawn 2021",
+    "n": 414,
+    "obs": 0.2174,
+    "pred": 0.3253,
+    "lo": 0.0543,
+    "hi": 0.6925
+   },
+   {
+    "event": "Glass 2020",
+    "n": 2528,
+    "obs": 0.2555,
+    "pred": 0.2789,
+    "lo": 0.04,
+    "hi": 0.6274
+   },
+   {
+    "event": "Kincade 2019",
+    "n": 1117,
+    "obs": 0.1558,
+    "pred": 0.282,
+    "lo": 0.0401,
+    "hi": 0.6391
+   },
+   {
+    "event": "LNU Lightning Cmplx 2020",
+    "n": 2720,
+    "obs": 0.2893,
+    "pred": 0.2939,
+    "lo": 0.0456,
+    "hi": 0.6509
+   },
+   {
+    "event": "McKinney 2022",
+    "n": 210,
+    "obs": 0.5619,
+    "pred": 0.3112,
+    "lo": 0.0507,
+    "hi": 0.672
+   },
+   {
+    "event": "Mill 2022",
+    "n": 237,
+    "obs": 0.384,
+    "pred": 0.3144,
+    "lo": 0.0521,
+    "hi": 0.6733
+   },
+   {
+    "event": "Mosquito 2022",
+    "n": 367,
+    "obs": 0.1199,
+    "pred": 0.3119,
+    "lo": 0.0534,
+    "hi": 0.665
+   },
+   {
+    "event": "Mountain 2024",
+    "n": 1243,
+    "obs": 0.1464,
+    "pred": 0.2661,
+    "lo": 0.0381,
+    "hi": 0.602
+   },
+   {
+    "event": "North Complex 2020",
+    "n": 1987,
+    "obs": 0.7665,
+    "pred": 0.3371,
+    "lo": 0.0592,
+    "hi": 0.7051
+   },
+   {
+    "event": "Oak 2022",
+    "n": 415,
+    "obs": 0.3036,
+    "pred": 0.2867,
+    "lo": 0.0449,
+    "hi": 0.6325
+   },
+   {
+    "event": "Palisades 2025",
+    "n": 9872,
+    "obs": 0.5635,
+    "pred": 0.3587,
+    "lo": 0.0751,
+    "hi": 0.7124
+   },
+   {
+    "event": "Park 2024",
+    "n": 1150,
+    "obs": 0.3713,
+    "pred": 0.2966,
+    "lo": 0.0461,
+    "hi": 0.6508
+   },
+   {
+    "event": "River 2021",
+    "n": 321,
+    "obs": 0.3364,
+    "pred": 0.2696,
+    "lo": 0.0371,
+    "hi": 0.618
+   },
+   {
+    "event": "SCU Lightning Cmplx 2020",
+    "n": 480,
+    "obs": 0.2854,
+    "pred": 0.2852,
+    "lo": 0.0429,
+    "hi": 0.6351
+   },
+   {
+    "event": "SQF Complex 2020",
+    "n": 527,
+    "obs": 0.3283,
+    "pred": 0.2531,
+    "lo": 0.0354,
+    "hi": 0.5816
+   },
+   {
+    "event": "Slater 2020",
+    "n": 259,
+    "obs": 0.8031,
+    "pred": 0.3473,
+    "lo": 0.0621,
+    "hi": 0.7213
+   },
+   {
+    "event": "Valley 2020",
+    "n": 295,
+    "obs": 0.1017,
+    "pred": 0.2745,
+    "lo": 0.0397,
+    "hi": 0.6229
+   },
+   {
+    "event": "Woolsey 2018",
+    "n": 1474,
+    "obs": 0.808,
+    "pred": 0.282,
+    "lo": 0.0496,
+    "hi": 0.6151
+   },
+   {
+    "event": "Zogg 2020",
+    "n": 265,
+    "obs": 0.3887,
+    "pred": 0.3058,
+    "lo": 0.0482,
+    "hi": 0.665
+   }
+  ],
+  "n": 31,
+  "inside": 26,
+  "n_structures": 83900,
+  "n_fires": 351,
+  "years": [
+   2018,
+   2025
+  ],
+  "credits": [
+   {
+    "field": "Structure type",
+    "level": "Manufactured / mobile home",
+    "reference": "Single-family, one storey",
+    "odds_ratio": 2.34,
+    "grade": "supported",
+    "n": 8578
+   },
+   {
+    "field": "Structure type",
+    "level": "Motor home / trailer",
+    "reference": "Single-family, one storey",
+    "odds_ratio": 8.66,
+    "grade": "supported",
+    "n": 1810
+   },
+   {
+    "field": "Structure type",
+    "level": "Multi-family",
+    "reference": "Single-family, one storey",
+    "odds_ratio": 1.04,
+    "grade": "contested",
+    "n": 2003
+   },
+   {
+    "field": "Structure type",
+    "level": "Single-family, multi-storey",
+    "reference": "Single-family, one storey",
+    "odds_ratio": 0.77,
+    "grade": "supported",
+    "n": 24096
+   },
+   {
+    "field": "Year built",
+    "level": "1990–2007",
+    "reference": "Before 1990",
+    "odds_ratio": 0.82,
+    "grade": "contested",
+    "n": 10502
+   },
+   {
+    "field": "Year built",
+    "level": "2008 or later (Chapter 7A)",
+    "reference": "Before 1990",
+    "odds_ratio": 0.49,
+    "grade": "supported",
+    "n": 2524
+   },
+   {
+    "field": "Roof covering",
+    "level": "Metal",
+    "reference": "Asphalt shingle",
+    "odds_ratio": 0.84,
+    "grade": "contested",
+    "n": 11035
+   },
+   {
+    "field": "Roof covering",
+    "level": "Tile / concrete",
+    "reference": "Asphalt shingle",
+    "odds_ratio": 0.77,
+    "grade": "contested",
+    "n": 10002
+   },
+   {
+    "field": "Roof covering",
+    "level": "Wood shake / combustible",
+    "reference": "Asphalt shingle",
+    "odds_ratio": 1.48,
+    "grade": "supported",
+    "n": 549
+   },
+   {
+    "field": "Eaves",
+    "level": "Enclosed (boxed)",
+    "reference": "Open / unenclosed",
+    "odds_ratio": 0.7,
+    "grade": "supported",
+    "n": 11545
+   },
+   {
+    "field": "Eaves",
+    "level": "No eaves",
+    "reference": "Open / unenclosed",
+    "odds_ratio": 1.7,
+    "grade": "contested",
+    "n": 7067
+   },
+   {
+    "field": "Vent screening",
+    "level": "Mesh ≤ 1/8″",
+    "reference": "Mesh > 1/8″",
+    "odds_ratio": 0.74,
+    "grade": "supported",
+    "n": 15150
+   },
+   {
+    "field": "Vent screening",
+    "level": "No vents",
+    "reference": "Mesh > 1/8″",
+    "odds_ratio": 0.36,
+    "grade": "supported",
+    "n": 10784
+   },
+   {
+    "field": "Vent screening",
+    "level": "Unscreened",
+    "reference": "Mesh > 1/8″",
+    "odds_ratio": 0.74,
+    "grade": "contested",
+    "n": 1466
+   },
+   {
+    "field": "Exterior siding",
+    "level": "Stucco, brick, cement, metal",
+    "reference": "Wood / vinyl",
+    "odds_ratio": 1.46,
+    "grade": "contested",
+    "n": 35398
+   },
+   {
+    "field": "Window glazing",
+    "level": "Multi-pane",
+    "reference": "Single-pane",
+    "odds_ratio": 0.62,
+    "grade": "contested",
+    "n": 33424
+   },
+   {
+    "field": "Elevated deck",
+    "level": "None or masonry",
+    "reference": "Wood / composite",
+    "odds_ratio": 1.33,
+    "grade": "consumed",
+    "n": 42025
+   },
+   {
+    "field": "Attached patio cover",
+    "level": "Non-combustible",
+    "reference": "Combustible",
+    "odds_ratio": 0.57,
+    "grade": "consumed",
+    "n": 4794
+   },
+   {
+    "field": "Attached patio cover",
+    "level": "None",
+    "reference": "Combustible",
+    "odds_ratio": 0.97,
+    "grade": "consumed",
+    "n": 33355
+   },
+   {
+    "field": "Attached fence",
+    "level": "Non-combustible",
+    "reference": "Combustible",
+    "odds_ratio": 1.96,
+    "grade": "consumed",
+    "n": 17956
+   },
+   {
+    "field": "Attached fence",
+    "level": "None",
+    "reference": "Combustible",
+    "odds_ratio": 2.56,
+    "grade": "consumed",
+    "n": 33755
+   }
+  ],
+  "n_supported": 8,
+  "unit": "share of inspected structures destroyed"
+ }
+}
