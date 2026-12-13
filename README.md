@@ -51,6 +51,7 @@ public/data/flood/           state and county results, six sample ZIP codes, map
 public/media/                replay video, stills, terrain
 public/floodtwin/            FloodTwin, finance and insurance edition (a static app)
 public/stormtwin/            StormTwin: Hurricane Michael wind simulator (a static app)
+public/stormtwin/surge/      StormTwin surge module: Mexico Beach on the FloodTwin solver (a static app)
 public/firetwin/             FireTwin: Camp Fire spread simulator (a static app)
 tools/                       scripts that build the data and media from the product repositories
 ```
@@ -68,6 +69,8 @@ Nothing on the site is typed in by hand. Each figure is read from a product outp
 | `capture_floodtwin.mjs` | the FloodTwin web app, run in Chrome on a real GPU | `public/media/hero/flood-sandy.*`, `public/media/lab/*`, `public/data/hero/flood*.json` |
 | `build_stormtwin_data.py` | HurricaneVuln package, fitted model and building table, HURDAT2 track, 3DEP elevation | `public/stormtwin/data/*` (cell-level damage tables, buildings to draw, terrain) |
 | `qa_stormtwin.mjs` | StormTwin run in Chrome | checks against the product; with `--cases` `public/data/hero/storm-cases.json`, with `--stills` `public/media/lab/stormtwin-*.webp` |
+| `build_stormtwin_surge.py` | USGS 3DEP lidar and elevation of 2017, NAIP imagery, the structure inventory, the storm-tide sensor record and high-water marks from the published reports | `public/stormtwin/surge/data/*` (terrain, buildings, the event, the validation) |
+| `qa_stormtwin_surge.mjs` | the surge module run in Chrome | the runs behind `validation.json`; with `--check` compares a fresh run with the published figures |
 | `build_firetwin_data.py` | WildfireVuln package and inspection table, LANDFIRE fuels, 3DEP elevation, NIFC perimeters, the structure inventory | `public/firetwin/data/*` (unit-level loss tables, structures to draw, terrain, fuels) |
 | `qa_firetwin.mjs` | the FireTwin model run in Node and the app in Chrome | checks against the product and the mapped perimeters; with `--cases` `public/data/hero/fire-cases.json`, with `--stills` `public/media/lab/firetwin-*.webp` |
 | `qa_floodtwin.mjs` | FloodTwin run in Chrome | checks the three defence cases against `public/data/hero/flood-wall.json` |

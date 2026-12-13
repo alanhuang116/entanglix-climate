@@ -17,7 +17,7 @@ export const SITE = {
   floodTwinUrl: asset("floodtwin/"),
   /** StormTwin and FireTwin: static apps in public/stormtwin and public/firetwin; empty while one is in build */
   stormTwinUrl: asset("stormtwin/"),
-  stormSurgeUrl: "",
+  stormSurgeUrl: asset("stormtwin/surge/"),
   fireTwinUrl: asset("firetwin/"),
   /** the flood product page */
   floodPageUrl: asset("flood/"),

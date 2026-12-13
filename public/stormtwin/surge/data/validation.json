@@ -1,0 +1,819 @@
+{
+ "event": "Hurricane Michael, 10 October 2018",
+ "grid_m": 4,
+ "sensor": {
+  "site": "USGS STN FLBAY03283, Mexico Beach pier",
+  "filtered_peak_m": 4.74,
+  "filtered_peak_ft": 15.55,
+  "unfiltered_peak_m": 6.28,
+  "peak_time": "2018-10-10T17:39:00Z",
+  "floor_m": 2.13,
+  "mean_15min_peak_m": 5.16,
+  "mean_15min_source": "Kennedy and others (2020), 15-minute mean of the same gauge"
+ },
+ "offset_m": 0.72,
+ "offset_note": "Mean of the USGS high-water marks listed for Mexico Beach in the NHC report (table 3), without the sites that are among the marks with coordinates, less the sensor's filtered peak. The marks include the waves riding on the surge; the filtered record does not.",
+ "offset_marks": [
+  {
+   "site": "FLBAY27716",
+   "elev_ft": 18.79,
+   "elev_m": 5.727
+  },
+  {
+   "site": "FLBAY27711",
+   "elev_ft": 16.86,
+   "elev_m": 5.139
+  },
+  {
+   "site": "FLBAY27706",
+   "elev_ft": 17.91,
+   "elev_m": 5.459
+  },
+  {
+   "site": "FLBAY27714",
+   "elev_ft": 16.86,
+   "elev_m": 5.139
+  },
+  {
+   "site": "FLBAY27709",
+   "elev_ft": 17.64,
+   "elev_m": 5.377
+  },
+  {
+   "site": "FLBAY27713",
+   "elev_ft": 18.41,
+   "elev_m": 5.611
+  },
+  {
+   "site": "FLBAY27718",
+   "elev_ft": 18.93,
+   "elev_m": 5.77
+  }
+ ],
+ "offset_marks_mean_m": 5.46,
+ "offset_sites_left_out": [
+  "FLBAY27701",
+  "FLBAY27720"
+ ],
+ "hwm": [
+  {
+   "id": "K15",
+   "set": "kennedy",
+   "kind": "outside",
+   "site": "Kennedy and others (2020), table 1, row 15",
+   "quality": "Field survey",
+   "type": "Scratches on building exterior",
+   "obs": 6.09,
+   "ground": 3.21,
+   "from_gulf_m": 140,
+   "raw": 4.738,
+   "corrected": 5.452,
+   "role": "validation"
+  },
+  {
+   "id": 27720,
+   "set": "usgs",
+   "kind": "usgs",
+   "site": "USGS site FLBAY27720, Mexico Beach",
+   "quality": "Surveyed, +/- 0.06 ft",
+   "type": "High-water mark",
+   "obs": 5.06,
+   "ground": 1.66,
+   "from_gulf_m": 160,
+   "raw": 3.404,
+   "corrected": 4.856,
+   "role": "validation"
+  },
+  {
+   "id": 27715,
+   "set": "usgs",
+   "kind": "usgs",
+   "site": "USGS site FLBAY27715, Mexico Beach",
+   "quality": "Surveyed, +/- 0.04 ft",
+   "type": "High-water mark",
+   "obs": 5.553,
+   "ground": 4.71,
+   "from_gulf_m": 170,
+   "raw": 4.737,
+   "corrected": 5.437,
+   "role": "validation"
+  },
+  {
+   "id": "K16",
+   "set": "kennedy",
+   "kind": "outside",
+   "site": "Kennedy and others (2020), table 1, row 16",
+   "quality": "Field survey",
+   "type": "Scratches on building exterior",
+   "obs": 6.35,
+   "ground": 4.04,
+   "from_gulf_m": 180,
+   "raw": 4.738,
+   "corrected": 5.451,
+   "role": "validation"
+  },
+  {
+   "id": "K13",
+   "set": "kennedy",
+   "kind": "inside",
+   "site": "Kennedy and others (2020), table 1, row 13",
+   "quality": "Field survey",
+   "type": "Mark inside house",
+   "obs": 5.71,
+   "ground": 3.72,
+   "from_gulf_m": 240,
+   "raw": 4.558,
+   "corrected": 5.328,
+   "role": "validation"
+  },
+  {
+   "id": "K14",
+   "set": "kennedy",
+   "kind": "inside",
+   "site": "Kennedy and others (2020), table 1, row 14",
+   "quality": "Field survey",
+   "type": "Mark inside house",
+   "obs": 5.73,
+   "ground": 3.42,
+   "from_gulf_m": 240,
+   "raw": 4.565,
+   "corrected": 5.31,
+   "role": "validation"
+  },
+  {
+   "id": "K17",
+   "set": "kennedy",
+   "kind": "outside",
+   "site": "Kennedy and others (2020), table 1, row 17",
+   "quality": "Field survey",
+   "type": "Impact marks on building exterior",
+   "obs": 5.96,
+   "ground": 4.1,
+   "from_gulf_m": 240,
+   "raw": 4.688,
+   "corrected": 5.387,
+   "role": "validation"
+  },
+  {
+   "id": "K04",
+   "set": "kennedy",
+   "kind": "outside",
+   "site": "Kennedy and others (2020), table 1, row 4",
+   "quality": "Field survey",
+   "type": "Eyewitness depth",
+   "obs": 6.29,
+   "ground": 3.15,
+   "from_gulf_m": 270,
+   "raw": 4.551,
+   "corrected": 5.318,
+   "role": "validation"
+  },
+  {
+   "id": "K03",
+   "set": "kennedy",
+   "kind": "inside",
+   "site": "Kennedy and others (2020), table 1, row 3",
+   "quality": "Field survey",
+   "type": "Mark in garage",
+   "obs": 4.63,
+   "ground": 3.37,
+   "from_gulf_m": 280,
+   "raw": 4.547,
+   "corrected": 5.312,
+   "role": "validation"
+  },
+  {
+   "id": "K12",
+   "set": "kennedy",
+   "kind": "inside",
+   "site": "Kennedy and others (2020), table 1, row 12",
+   "quality": "Field survey",
+   "type": "Mark inside house",
+   "obs": 5.31,
+   "ground": 3.64,
+   "from_gulf_m": 280,
+   "raw": 4.492,
+   "corrected": 5.279,
+   "role": "validation"
+  },
+  {
+   "id": "K19",
+   "set": "kennedy",
+   "kind": "edge",
+   "site": "Kennedy and others (2020), table 1, row 19",
+   "quality": "Field survey",
+   "type": "Debris",
+   "obs": 4.6,
+   "ground": 4.45,
+   "from_gulf_m": 290,
+   "raw": 4.49,
+   "corrected": 5.24,
+   "role": "validation"
+  },
+  {
+   "id": "K10",
+   "set": "kennedy",
+   "kind": "inside",
+   "site": "Kennedy and others (2020), table 1, row 10",
+   "quality": "Field survey",
+   "type": "Mark inside house",
+   "obs": 5.38,
+   "ground": 3.33,
+   "from_gulf_m": 310,
+   "raw": 4.524,
+   "corrected": 5.302,
+   "role": "validation"
+  },
+  {
+   "id": "K11",
+   "set": "kennedy",
+   "kind": "inside",
+   "site": "Kennedy and others (2020), table 1, row 11",
+   "quality": "Field survey",
+   "type": "Mark inside house",
+   "obs": 4.8,
+   "ground": 2.88,
+   "from_gulf_m": 310,
+   "raw": 4.457,
+   "corrected": 5.261,
+   "role": "validation"
+  },
+  {
+   "id": "K02",
+   "set": "kennedy",
+   "kind": "inside",
+   "site": "Kennedy and others (2020), table 1, row 2",
+   "quality": "Field survey",
+   "type": "Mark inside building",
+   "obs": 5.39,
+   "ground": 3.5,
+   "from_gulf_m": 340,
+   "raw": 4.568,
+   "corrected": 5.298,
+   "role": "validation"
+  },
+  {
+   "id": "K09",
+   "set": "kennedy",
+   "kind": "inside",
+   "site": "Kennedy and others (2020), table 1, row 9",
+   "quality": "Field survey",
+   "type": "Mark inside garage",
+   "obs": 5.67,
+   "ground": 3.41,
+   "from_gulf_m": 340,
+   "raw": 4.585,
+   "corrected": 5.305,
+   "role": "validation"
+  },
+  {
+   "id": "K01",
+   "set": "kennedy",
+   "kind": "inside",
+   "site": "Kennedy and others (2020), table 1, row 1",
+   "quality": "Field survey",
+   "type": "Mark inside building",
+   "obs": 5.52,
+   "ground": 3.68,
+   "from_gulf_m": 350,
+   "raw": 4.557,
+   "corrected": 5.289,
+   "role": "validation"
+  },
+  {
+   "id": 27701,
+   "set": "usgs",
+   "kind": "usgs",
+   "site": "USGS site FLBAY27701, Mexico Beach",
+   "quality": "Surveyed, +/- 0.01 ft",
+   "type": "High-water mark",
+   "obs": 5.218,
+   "ground": 2.88,
+   "from_gulf_m": 360,
+   "raw": 4.543,
+   "corrected": 5.298,
+   "role": "validation"
+  },
+  {
+   "id": "K06",
+   "set": "kennedy",
+   "kind": "edge",
+   "site": "Kennedy and others (2020), table 1, row 6",
+   "quality": "Field survey",
+   "type": "Mark inside building",
+   "obs": 4.74,
+   "ground": 4.6,
+   "from_gulf_m": 370,
+   "raw": 4.435,
+   "corrected": 5.203,
+   "role": "validation"
+  },
+  {
+   "id": "K07",
+   "set": "kennedy",
+   "kind": "edge",
+   "site": "Kennedy and others (2020), table 1, row 7",
+   "quality": "Field survey",
+   "type": "Mark in garage",
+   "obs": 4.09,
+   "ground": 3.98,
+   "from_gulf_m": 770,
+   "raw": null,
+   "corrected": 4.403,
+   "role": "validation",
+   "nearby_raw": 3.305
+  },
+  {
+   "id": "K05",
+   "set": "kennedy",
+   "kind": "edge",
+   "site": "Kennedy and others (2020), table 1, row 5",
+   "quality": "Field survey",
+   "type": "Wrack line",
+   "obs": 3.78,
+   "ground": 3.75,
+   "from_gulf_m": 800,
+   "raw": 4.166,
+   "corrected": 4.929,
+   "role": "validation"
+  },
+  {
+   "id": 27665,
+   "set": "usgs",
+   "kind": "edge",
+   "site": "USGS site FLBAY27665, Mexico Beach",
+   "quality": "Surveyed, +/- 0.06 ft",
+   "type": "High-water mark",
+   "obs": 5.7,
+   "ground": 5.72,
+   "from_gulf_m": 960,
+   "raw": null,
+   "corrected": null,
+   "role": "validation",
+   "nearby_raw": 4.239,
+   "nearby": 5.468
+  }
+ ],
+ "stats": {
+  "all": {
+   "n_marks": 21,
+   "raw": {
+    "n": 19,
+    "bias": -0.865,
+    "mae": 0.906,
+    "rmse": 1.031
+   },
+   "corrected": {
+    "n": 20,
+    "bias": -0.061,
+    "mae": 0.439,
+    "rmse": 0.538
+   }
+  },
+  "usgs": {
+   "n_marks": 4,
+   "raw": {
+    "n": 3,
+    "bias": -1.049,
+    "mae": 1.049,
+    "rmse": 1.135
+   },
+   "corrected": {
+    "n": 3,
+    "bias": -0.08,
+    "mae": 0.133,
+    "rmse": 0.143
+   }
+  },
+  "kennedy": {
+   "n_marks": 17,
+   "raw": {
+    "n": 16,
+    "bias": -0.831,
+    "mae": 0.879,
+    "rmse": 1.01
+   },
+   "corrected": {
+    "n": 17,
+    "bias": -0.057,
+    "mae": 0.493,
+    "rmse": 0.581
+   }
+  },
+  "edge": {
+   "n_marks": 5,
+   "raw": {
+    "n": 3,
+    "bias": -0.01,
+    "mae": 0.267,
+    "rmse": 0.291
+   },
+   "corrected": {
+    "n": 4,
+    "bias": 0.641,
+    "mae": 0.641,
+    "rmse": 0.715
+   }
+  },
+  "inside": {
+   "n_marks": 9,
+   "raw": {
+    "n": 9,
+    "bias": -0.81,
+    "mae": 0.81,
+    "rmse": 0.881
+   },
+   "corrected": {
+    "n": 9,
+    "bias": -0.051,
+    "mae": 0.305,
+    "rmse": 0.365
+   }
+  },
+  "outside": {
+   "n_marks": 4,
+   "raw": {
+    "n": 4,
+    "bias": -1.494,
+    "mae": 1.494,
+    "rmse": 1.506
+   },
+   "corrected": {
+    "n": 4,
+    "bias": -0.771,
+    "mae": 0.771,
+    "rmse": 0.789
+   }
+  },
+  "usgs_other": {
+   "n_marks": 3,
+   "raw": {
+    "n": 3,
+    "bias": -1.049,
+    "mae": 1.049,
+    "rmse": 1.135
+   },
+   "corrected": {
+    "n": 3,
+    "bias": -0.08,
+    "mae": 0.133,
+    "rmse": 0.143
+   }
+  }
+ },
+ "sets": {
+  "usgs": "USGS Open-File Report 2019-1059, table 2",
+  "kennedy": "Kennedy and others (2020), table 1"
+ },
+ "edge_rule_m": 0.25,
+ "cases": {
+  "sensor": {
+   "peak_stage_m": 4.74,
+   "flooded_km2_peak": 4.21,
+   "loss_usd": 53335788,
+   "loss_low_usd": 3634730,
+   "loss_high_usd": 126136440,
+   "bldg_wet": 573,
+   "bldg_aboveff": 213,
+   "residents": 189,
+   "book_n": 600,
+   "book_flooded": 283,
+   "book_loss_usd": 14648705,
+   "book_ltv80": 119,
+   "book_ltv100": 88,
+   "front": {
+    "exposed_usd": null,
+    "bldg_wet": 249,
+    "bldg_aboveff": 101,
+    "loss_usd": 27252014
+   },
+   "inland": {
+    "exposed_usd": null,
+    "bldg_wet": 324,
+    "bldg_aboveff": 112,
+    "loss_usd": 26083774
+   }
+  },
+  "allowance": {
+   "peak_stage_m": 5.46,
+   "flooded_km2_peak": 8.296,
+   "loss_usd": 93080846,
+   "loss_low_usd": 6853924,
+   "loss_high_usd": 215115110,
+   "bldg_wet": 980,
+   "bldg_aboveff": 442,
+   "residents": 452,
+   "book_n": 600,
+   "book_flooded": 504,
+   "book_loss_usd": 25969737,
+   "book_ltv80": 233,
+   "book_ltv100": 196,
+   "front": {
+    "exposed_usd": null,
+    "bldg_wet": 271,
+    "bldg_aboveff": 145,
+    "loss_usd": 36837742
+   },
+   "inland": {
+    "exposed_usd": null,
+    "bldg_wet": 709,
+    "bldg_aboveff": 297,
+    "loss_usd": 56243104
+   }
+  },
+  "dune": {
+   "peak_stage_m": 4.74,
+   "flooded_km2_peak": 2.337,
+   "loss_usd": 19060795,
+   "loss_low_usd": 1039365,
+   "loss_high_usd": 46853356,
+   "bldg_wet": 331,
+   "bldg_aboveff": 65,
+   "residents": 58,
+   "book_n": 600,
+   "book_flooded": 150,
+   "book_loss_usd": 6414725,
+   "book_ltv80": 52,
+   "book_ltv100": 32,
+   "front": {
+    "exposed_usd": null,
+    "bldg_wet": 160,
+    "bldg_aboveff": 31,
+    "loss_usd": 9397954
+   },
+   "inland": {
+    "exposed_usd": null,
+    "bldg_wet": 171,
+    "bldg_aboveff": 34,
+    "loss_usd": 9662841
+   }
+  },
+  "dune_gates": {
+   "peak_stage_m": 4.74,
+   "flooded_km2_peak": 0.278,
+   "loss_usd": 2224740,
+   "loss_low_usd": 60223,
+   "loss_high_usd": 5829267,
+   "bldg_wet": 30,
+   "bldg_aboveff": 0,
+   "residents": 0,
+   "book_n": 600,
+   "book_flooded": 9,
+   "book_loss_usd": 343288,
+   "book_ltv80": 3,
+   "book_ltv100": 1,
+   "front": {
+    "exposed_usd": null,
+    "bldg_wet": 30,
+    "bldg_aboveff": 0,
+    "loss_usd": 2224740
+   },
+   "inland": {
+    "exposed_usd": null,
+    "bldg_wet": 0,
+    "bldg_aboveff": 0,
+    "loss_usd": 0
+   }
+  }
+ },
+ "cases_time": "13:39 CDT, an hour after the peak at the shore: the moment the app pins a run",
+ "end": {
+  "sensor": {
+   "peak_stage_m": 4.74,
+   "flooded_km2_peak": 4.21,
+   "loss_usd": 53440742,
+   "loss_low_usd": 3642198,
+   "loss_high_usd": 126381127,
+   "bldg_wet": 577,
+   "bldg_aboveff": 214,
+   "residents": 191,
+   "book_n": 600,
+   "book_flooded": 287,
+   "book_loss_usd": 14728599,
+   "book_ltv80": 119,
+   "book_ltv100": 90,
+   "front": {
+    "exposed_usd": null,
+    "bldg_wet": 249,
+    "bldg_aboveff": 101,
+    "loss_usd": 27261027
+   },
+   "inland": {
+    "exposed_usd": null,
+    "bldg_wet": 328,
+    "bldg_aboveff": 113,
+    "loss_usd": 26179714
+   }
+  },
+  "allowance": {
+   "peak_stage_m": 5.46,
+   "flooded_km2_peak": 8.296,
+   "loss_usd": 93156034,
+   "loss_low_usd": 6858705,
+   "loss_high_usd": 215291443,
+   "bldg_wet": 981,
+   "bldg_aboveff": 442,
+   "residents": 452,
+   "book_n": 600,
+   "book_flooded": 504,
+   "book_loss_usd": 25972691,
+   "book_ltv80": 233,
+   "book_ltv100": 196,
+   "front": {
+    "exposed_usd": null,
+    "bldg_wet": 271,
+    "bldg_aboveff": 145,
+    "loss_usd": 36837742
+   },
+   "inland": {
+    "exposed_usd": null,
+    "bldg_wet": 710,
+    "bldg_aboveff": 297,
+    "loss_usd": 56318292
+   }
+  },
+  "dune": {
+   "peak_stage_m": 4.74,
+   "flooded_km2_peak": 2.337,
+   "loss_usd": 19079126,
+   "loss_low_usd": 1041562,
+   "loss_high_usd": 46892634,
+   "bldg_wet": 331,
+   "bldg_aboveff": 66,
+   "residents": 58,
+   "book_n": 600,
+   "book_flooded": 153,
+   "book_loss_usd": 6480478,
+   "book_ltv80": 54,
+   "book_ltv100": 32,
+   "front": {
+    "exposed_usd": null,
+    "bldg_wet": 160,
+    "bldg_aboveff": 32,
+    "loss_usd": 9416285
+   },
+   "inland": {
+    "exposed_usd": null,
+    "bldg_wet": 171,
+    "bldg_aboveff": 34,
+    "loss_usd": 9662841
+   }
+  },
+  "dune_gates": {
+   "peak_stage_m": 4.74,
+   "flooded_km2_peak": 0.278,
+   "loss_usd": 2224740,
+   "loss_low_usd": 60223,
+   "loss_high_usd": 5829267,
+   "bldg_wet": 30,
+   "bldg_aboveff": 0,
+   "residents": 0,
+   "book_n": 600,
+   "book_flooded": 9,
+   "book_loss_usd": 343288,
+   "book_ltv80": 3,
+   "book_ltv100": 1,
+   "front": {
+    "exposed_usd": null,
+    "bldg_wet": 30,
+    "bldg_aboveff": 0,
+    "loss_usd": 2224740
+   },
+   "inland": {
+    "exposed_usd": null,
+    "bldg_wet": 0,
+    "bldg_aboveff": 0,
+    "loss_usd": 0
+   }
+  }
+ },
+ "end_time": "16:00 CDT, when the water has stopped spreading",
+ "crest_m": 6,
+ "flooded_area_km2_peak": 8.296,
+ "flooded_area_km2_peak_raw": 4.21,
+ "observed": {
+  "source": "NHC Tropical Cyclone Report AL142018",
+  "damaged": 1584,
+  "town_buildings": 1692,
+  "destroyed": 809,
+  "note": "Buildings in the town reported damaged and destroyed, by wind, waves and surge together."
+ },
+ "steps": 64454,
+ "series": [
+  {
+   "t": 11340,
+   "stage": 3.07,
+   "area_km2": 8.296,
+   "volume_hm3": 9.916
+  },
+  {
+   "t": 11400,
+   "stage": 3.038,
+   "area_km2": 8.286,
+   "volume_hm3": 9.849
+  },
+  {
+   "t": 12000,
+   "stage": 2.691,
+   "area_km2": 8.174,
+   "volume_hm3": 9.261
+  },
+  {
+   "t": 12600,
+   "stage": 2.487,
+   "area_km2": 8.084,
+   "volume_hm3": 8.82
+  },
+  {
+   "t": 13200,
+   "stage": 2.32,
+   "area_km2": 7.99,
+   "volume_hm3": 8.46
+  },
+  {
+   "t": 13800,
+   "stage": 2.108,
+   "area_km2": 7.896,
+   "volume_hm3": 8.138
+  },
+  {
+   "t": 14400,
+   "stage": 1.898,
+   "area_km2": 7.815,
+   "volume_hm3": 7.859
+  },
+  {
+   "t": 15000,
+   "stage": 1.685,
+   "area_km2": 7.721,
+   "volume_hm3": 7.614
+  },
+  {
+   "t": 15600,
+   "stage": 1.473,
+   "area_km2": 7.623,
+   "volume_hm3": 7.401
+  },
+  {
+   "t": 16200,
+   "stage": 1.296,
+   "area_km2": 7.537,
+   "volume_hm3": 7.217
+  },
+  {
+   "t": 16800,
+   "stage": 1.187,
+   "area_km2": 7.462,
+   "volume_hm3": 7.06
+  },
+  {
+   "t": 17400,
+   "stage": 1.2,
+   "area_km2": 7.407,
+   "volume_hm3": 6.931
+  },
+  {
+   "t": 18000,
+   "stage": 1.179,
+   "area_km2": 7.35,
+   "volume_hm3": 6.809
+  },
+  {
+   "t": 18600,
+   "stage": 1.162,
+   "area_km2": 7.3,
+   "volume_hm3": 6.699
+  },
+  {
+   "t": 19200,
+   "stage": 1.141,
+   "area_km2": 7.244,
+   "volume_hm3": 6.596
+  },
+  {
+   "t": 19800,
+   "stage": 1.128,
+   "area_km2": 7.193,
+   "volume_hm3": 6.503
+  }
+ ],
+ "tests": [
+  {
+   "name": "Lake at rest",
+   "result": "Max depth change below 1e-5 m, max discharge below 1e-6 m2/s after 2,000 steps over steps in the bed"
+  },
+  {
+   "name": "Mass conservation with rain",
+   "result": "Volume error below 0.02% after one hour of rain on a closed basin"
+  },
+  {
+   "name": "Normal depth on a plane",
+   "result": "Steady flow on a 1% slope: discharge error 0.01%, depth error 0.76% against Manning's equation"
+  },
+  {
+   "name": "Boundary inflow",
+   "result": "A basin connected to boundary water fills to the boundary stage within 1 cm"
+  }
+ ],
+ "tests_note": "The solver is the one FloodTwin runs. These are its analytic tests; they do not depend on the place."
+}

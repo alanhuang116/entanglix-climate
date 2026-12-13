@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-type="sans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StormTwin · Surge at Mexico Beach · Entanglix Climate Intelligence</title>
+<meta name="description" content="Hurricane Michael's storm surge at Mexico Beach, Florida, simulated on the terrain and buildings as they stood before the storm. Replay 10 October 2018, add sea level rise, raise a dune, and read the effect on a mortgage book or an insured portfolio.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../../icon.png">
+<script>
+/* Before first paint: the version (white by default, or black) and the headline face are read from the address
+   (?theme=dark, ?type=serif), then from the last visit, and written on <html> for brand.css. Same rule as the site. */
+(function(){var d=document.documentElement;try{var q=new URLSearchParams(location.search),s=localStorage,
+t=q.get("theme")||s.getItem("eci-theme"),y=q.get("type")||s.getItem("eci-type");
+t=t==="dark"?"dark":"light";y=y==="serif"?"serif":"sans";d.dataset.theme=t;d.dataset.type=y;
+if(q.get("theme"))s.setItem("eci-theme",t);if(q.get("type"))s.setItem("eci-type",y);}catch(e){d.dataset.theme="light";d.dataset.type="sans";}})();
+</script>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../brand/fonts/hanken-grotesk.woff2">
+<link rel="stylesheet" href="../../brand/brand.css">
+<link rel="stylesheet" href="css/app.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
+</head>
+<body>
+<div class="app" id="app" data-mtab="panel">
+  <header class="topbar">
+    <a class="lockup" href="../../" aria-label="Entanglix Climate Intelligence, home">
+      <span class="mark"><img src="../../logo.png" alt=""></span>
+      <span class="lockup-text"><span class="lockup-parent">Entanglix</span><span class="lockup-line">Climate Intelligence</span></span>
+    </a>
+    <span class="top-sep"></span>
+    <div class="product">
+      <span class="product-name">StormTwin</span>
+      <span class="product-place">Surge at Mexico Beach, FL</span>
+    </div>
+    <div class="top-actions">
+      <a class="btn quiet" href="../" title="StormTwin: the wind field over the Panhandle">Wind twin</a>
+      <button class="btn quiet" id="btn-notes" type="button">Model notes</button>
+      <button class="btn quiet" id="btn-share" type="button" title="Copy a link to this scenario">Share</button>
+      <button class="btn quiet" id="btn-export" type="button" aria-haspopup="menu">Export</button>
+      <button class="btn pill" id="btn-theme" type="button">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5Z" fill="currentColor"/></svg>
+        <span id="theme-label">Black</span>
+      </button>
+      <a class="btn solid" href="../../#contact">Request access</a>
+      <button class="icon-btn only-narrow" id="btn-more" type="button" aria-label="More" aria-haspopup="menu">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="8" r="1.2" fill="currentColor"/><circle cx="8" cy="8" r="1.2" fill="currentColor"/><circle cx="12.5" cy="8" r="1.2" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <aside class="rail left" id="rail-left" aria-label="Scenario">
+    <div class="rail-head"><span class="rail-title">Scenario</span><span class="tag" id="grid-badge">4 m grid</span></div>
+    <div class="rail-body" id="left-body"></div>
+  </aside>
+
+  <main class="stage on-dark" id="stage">
+    <canvas id="view" tabindex="0" aria-label="3D view of Mexico Beach, Florida"></canvas>
+    <div id="labels" aria-hidden="true"></div>
+    <div class="stage-top">
+      <div class="chips" id="chips"></div>
+      <div class="stage-tools">
+        <button class="btn small over" id="btn-view" type="button" aria-expanded="false" aria-controls="view-pop">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5.2 8 2.5l6 2.7-6 2.7Z M2 8l6 2.7L14 8 M2 10.8l6 2.7 6-2.7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg>
+          <span>View</span>
+        </button>
+      </div>
+    </div>
+    <div class="popover" id="view-pop" hidden></div>
+    <div class="legend" id="legend" hidden></div>
+    <div class="draw-banner" id="draw-banner" hidden></div>
+    <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+    <div class="busy" id="busy" hidden><span class="spinner"></span><span id="busy-text">Building the model grid</span></div>
+  </main>
+
+  <section class="dock" id="dock" aria-label="Storm clock">
+    <div class="transport">
+      <button class="icon-btn play" id="btn-play" type="button" title="Run or pause (Space)" aria-label="Run">
+        <svg viewBox="0 0 16 16" id="ico-play" aria-hidden="true"><path d="M5 3.2v9.6c0 .4.4.6.7.4l7.4-4.8a.5.5 0 0 0 0-.8L5.7 2.8c-.3-.2-.7 0-.7.4Z" fill="currentColor"/></svg>
+        <svg viewBox="0 0 16 16" id="ico-pause" aria-hidden="true" hidden><rect x="4" y="3" width="2.6" height="10" rx=".6" fill="currentColor"/><rect x="9.4" y="3" width="2.6" height="10" rx=".6" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-restart" type="button" title="Restart (R)" aria-label="Restart">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v3h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="clock" id="clock">--:--<small id="clock-sub">Loading</small></div>
+      <div class="seg num speed" id="speed" role="group" aria-label="Playback speed"></div>
+    </div>
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <nav class="tabbar" id="tabs" role="tablist" aria-label="Results"></nav>
+  <aside class="rail right" id="rail-right" aria-label="Book and exposure">
+    <div class="rail-body" id="right-body"></div>
+  </aside>
+</div>
+
+<div class="hovercard on-dark" id="hovercard" hidden></div>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="notes" hidden role="dialog" aria-modal="true" aria-labelledby="notes-title">
+  <div class="drawer-head"><span class="drawer-title" id="notes-title">Model notes</span>
+    <button class="icon-btn" id="notes-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
+  <div class="drawer-body" id="notes-body"></div>
+</aside>
+<div class="dialog" id="own-book" hidden role="dialog" aria-modal="true" aria-labelledby="own-book-title"></div>
+
+<div id="loader">
+  <div class="loader-inner">
+    <span class="lockup"><span class="mark"><img src="../../logo.png" alt=""></span><span class="lockup-text"><span class="lockup-parent">Entanglix</span><span class="lockup-line">Climate Intelligence</span></span></span>
+    <h1 class="loader-title">StormTwin · Surge</h1>
+    <p class="loader-lede">Mexico Beach, Florida, on a 4 m grid: lidar terrain and buildings as they stood before Hurricane Michael, and a flood model that runs on your graphics card and prices the damage loan by loan.</p>
+    <div class="loader-bar"><i id="loader-bar"></i></div>
+    <div class="loader-status"><span id="loader-text">Starting</span><span id="loader-pct">0%</span></div>
+  </div>
+</div>
+
+<div id="fallback" hidden>
+  <div class="fallback-inner">
+    <a class="lockup" href="../../"><span class="mark"><img src="../../logo.png" alt=""></span><span class="lockup-text"><span class="lockup-parent">Entanglix</span><span class="lockup-line">Climate Intelligence</span></span></a>
+    <img class="still" src="../../media/lab/stormtwin-surge-peak.webp" alt="StormTwin: Mexico Beach at the peak of the Hurricane Michael surge replay" width="1600" height="900">
+    <h1>StormTwin cannot run in this browser</h1>
+    <p>The model solves the flood on the graphics card, which needs WebGL 2 with floating-point render targets. A recent desktop browser on a laptop or workstation will run it. The picture above is a frame from the Hurricane Michael replay.</p>
+    <p class="fallback-reason" id="fallback-reason"></p>
+    <div class="dialog-actions"><a class="btn solid" href="../../#contact">Request a walkthrough</a><a class="btn" href="../../">Back to the site</a></div>
+  </div>
+</div>
+
+<noscript><div style="position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;background:var(--bg);color:var(--fg);font:14px/1.6 var(--font-sans)">StormTwin needs JavaScript and WebGL 2.</div></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

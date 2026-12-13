@@ -560,7 +560,7 @@ def main():
 
     meta = {
         "event": "Hurricane Michael", "date": "2018-10-10", "landfall": "near Mexico Beach, Florida", "landfall_utc": "2018-10-10T17:30Z",
-        "surge": False,
+        "surge": True,  # the surge module lives in public/stormtwin/surge (tools/build_stormtwin_surge.py)
         "bbox": list(BBOX),
         "track": trk,
         "wind": {"R_km": P["R"], "r_min_km": 0.5, "asym": 0.5, "step_min": 15, "kt_ms": W.KT, "inflow_deg": INFLOW_DEG,
