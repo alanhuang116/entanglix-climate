@@ -1,9 +1,10 @@
 "use client";
 
-import { animate, useInView, useReducedMotion } from "framer-motion";
+import { animate, useInView } from "framer-motion";
 import { useEffect, useMemo, useRef, useState } from "react";
 import home from "@/data/home.json";
 import { clamp, interp, pct, usdFull } from "@/lib/format";
+import { useReducedMotionSafe } from "@/lib/motion";
 import { Key } from "../viz/tip";
 
 const ddf = home.flood.ddf;
@@ -98,8 +99,10 @@ function Curve({ depth, ratio }: { depth: number; ratio: number }) {
 export default function Chain() {
   const ref = useRef<HTMLDivElement | null>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -20% 0px" });
-  const reduce = useReducedMotion();
-  const [depth, setDepth] = useState(reduce ? 3 : 0);
+  const reduce = useReducedMotionSafe();
+  // null until the opening animation or the visitor sets a depth; with animations off it starts at three feet
+  const [depthSet, setDepth] = useState<number | null>(null);
+  const depth = depthSet ?? (reduce ? 3 : 0);
   const touched = useRef(false);
 
   // first time on screen: let the water rise to three feet

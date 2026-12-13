@@ -14,6 +14,14 @@ const types = {
   ".mp4": "video/mp4", ".webm": "video/webm", ".woff2": "font/woff2", ".txt": "text/plain; charset=utf-8",
 };
 
+// Close the file when the browser goes away mid-download (a video being scrubbed, a closed tab). An open handle
+// would otherwise keep the file locked on Windows, and the next build could not clear out/.
+const send = (stream, res) => {
+  res.on("close", () => stream.destroy());
+  stream.on("error", () => res.destroy());
+  stream.pipe(res);
+};
+
 http
   .createServer((req, res) => {
     let rel = decodeURIComponent(new URL(req.url, "http://x").pathname);
@@ -29,9 +37,9 @@ http
       const start = m[1] ? Number(m[1]) : Math.max(0, size - Number(m[2]));
       const end = m[1] && m[2] ? Math.min(Number(m[2]), size - 1) : size - 1;
       res.writeHead(206, { ...head, "Content-Range": `bytes ${start}-${end}/${size}`, "Content-Length": end - start + 1 });
-      return fs.createReadStream(file, { start, end }).pipe(res);
+      return send(fs.createReadStream(file, { start, end }), res);
     }
     res.writeHead(200, { ...head, "Content-Length": size });
-    fs.createReadStream(file).pipe(res);
+    send(fs.createReadStream(file), res);
   })
   .listen(port, "127.0.0.1", () => console.log(`Serving ${root} at http://localhost:${port}/`));

@@ -1,9 +1,10 @@
 "use client";
 
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { useRef, useState, type ReactNode } from "react";
 import scale from "@/data/scale.json";
 import { int, usd } from "@/lib/format";
+import { useReducedMotionSafe } from "@/lib/motion";
 import Reveal from "../Reveal";
 import DataTable from "../viz/table";
 import { Key, useTip } from "../viz/tip";
@@ -58,8 +59,9 @@ function Ladder() {
   const tip = useTip();
   const ref = useRef<HTMLDivElement | null>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -15% 0px" });
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const rows = LADDER.map((id) => fact("flood", id));
+  const shown = inView || reduce;
   const LO = 5.6;
   const HI = 12.4;
   const pos = (v: number) => ((Math.log10(v) - LO) / (HI - LO)) * 100;
@@ -93,17 +95,16 @@ function Ladder() {
                 ))}
                 <motion.span
                   className="absolute left-0 top-1/2 h-px -translate-y-1/2 bg-line-2"
-                  initial={reduce ? false : { width: 0 }}
-                  animate={inView ? { width: `${pos(r.value)}%` } : undefined}
-                  transition={{ duration: 0.9, delay: i * 0.06, ease: [0.2, 0.8, 0.2, 1] }}
-                  style={reduce ? { width: `${pos(r.value)}%` } : undefined}
+                  initial={{ width: 0 }}
+                  animate={shown ? { width: `${pos(r.value)}%` } : undefined}
+                  transition={reduce ? { duration: 0 } : { duration: 0.9, delay: i * 0.06, ease: [0.2, 0.8, 0.2, 1] }}
                 />
                 <motion.span
                   className="absolute top-1/2 h-[11px] w-[11px] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-panel"
-                  style={{ background: out ? "var(--fg)" : "var(--flood)", ...(reduce ? { left: `${pos(r.value)}%` } : {}) }}
-                  initial={reduce ? false : { left: "0%" }}
-                  animate={inView ? { left: `${pos(r.value)}%` } : undefined}
-                  transition={{ duration: 0.9, delay: i * 0.06, ease: [0.2, 0.8, 0.2, 1] }}
+                  style={{ background: out ? "var(--fg)" : "var(--flood)" }}
+                  initial={{ left: "0%" }}
+                  animate={shown ? { left: `${pos(r.value)}%` } : undefined}
+                  transition={reduce ? { duration: 0 } : { duration: 0.9, delay: i * 0.06, ease: [0.2, 0.8, 0.2, 1] }}
                 />
               </div>
               <span className="num text-right text-[13px] font-medium text-fg">{big(r.value)}</span>

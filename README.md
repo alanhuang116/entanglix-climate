@@ -39,10 +39,11 @@ src/app/                     layout, home page, global styles
 src/app/flood/               the flood product page
 src/components/              Nav, Hero, Footer, Logo, Theme (version switch), CountUp, Reveal
 src/components/console/      the three live panels in the hero: flood, hurricane and wildfire
-src/components/sections/     Overview + Chain, Products, Clients, Scale, Lab, Evidence, Delivery, Contact
+src/components/sections/     Overview (FlowDiagram + Chain), Products, Clients, Scale, Lab, Evidence, Delivery, Contact
 src/components/flood/        the state and county map, the sample ZIP-code reports
 src/components/viz/          shared chart pieces: hover readout, legend key, data table, small charts
-src/lib/                     site constants, number formatting, the hurricane wind field (holland.ts)
+src/lib/                     site constants, number formatting, the hurricane wind field (holland.ts),
+                             the hydration-safe reduced-motion hook (motion.ts)
 src/data/home.json           headline figures, sample tables and validation series (built by tools/)
 src/data/scale.json          how much data and computation sits behind each product (built by tools/)
 public/brand/                tokens, fonts, the contour-line motif
