@@ -1,0 +1,2780 @@
+{
+ "about": "How much data and computation sits behind each product. kind = computed: counted by tools/build_scale_data.py from the product's data files; documented: taken from the product's documentation, logs or run metadata and checked against that text at build time. Sources are paths inside each product.",
+ "flood": {
+  "name": "US residential flood loss model",
+  "facts": [
+   {
+    "id": "buildings",
+    "value": 110705909,
+    "unit": "buildings",
+    "label": "Residential buildings modelled",
+    "detail": "Single-family, manufactured and multi-family structures in the 48 contiguous states and DC (USACE NSI 2026), each with its own flood depths and loss estimate.",
+    "source": "data/outputs/summary_national.csv",
+    "kind": "computed",
+    "group": "coverage",
+    "headline": true
+   },
+   {
+    "id": "replacement_value_usd",
+    "value": 76537986979322,
+    "unit": "US$",
+    "label": "Replacement value covered",
+    "detail": "Full replacement cost of the structures and contents of those buildings, August 2025 prices.",
+    "source": "data/outputs/summary_national.csv",
+    "kind": "computed",
+    "group": "coverage",
+    "headline": true
+   },
+   {
+    "id": "housing_units",
+    "value": 152383274,
+    "unit": "housing units",
+    "label": "Housing units in those buildings",
+    "detail": "Housing units recorded for the modelled buildings.",
+    "source": "data/outputs/summary_national.csv",
+    "kind": "computed",
+    "group": "coverage"
+   },
+   {
+    "id": "zip_codes",
+    "value": 33110,
+    "unit": "ZIP codes",
+    "label": "ZIP codes with results",
+    "detail": "2020 ZIP Code Tabulation Areas holding at least one modelled building.",
+    "source": "data/outputs/zip_flood_risk_long.parquet",
+    "kind": "computed",
+    "group": "coverage",
+    "headline": true
+   },
+   {
+    "id": "counties",
+    "value": 3109,
+    "unit": "counties",
+    "label": "Counties covered",
+    "detail": "Counties and county equivalents holding at least one modelled building.",
+    "source": "data/processed/exposure/state=*/residential.parquet",
+    "kind": "computed",
+    "group": "coverage"
+   },
+   {
+    "id": "states",
+    "value": 49,
+    "unit": "states",
+    "label": "States covered",
+    "detail": "The 48 contiguous states and the District of Columbia.",
+    "source": "data/processed/exposure/state=*/residential.parquet",
+    "kind": "computed",
+    "group": "coverage"
+   },
+   {
+    "id": "census_blocks",
+    "value": 5953289,
+    "unit": "census blocks",
+    "label": "Census blocks with buildings",
+    "detail": "2020 census blocks holding at least one modelled building.",
+    "source": "data/processed/exposure/state=*/residential.parquet",
+    "kind": "computed",
+    "group": "coverage"
+   },
+   {
+    "id": "watersheds",
+    "value": 2114,
+    "unit": "watersheds",
+    "label": "Watersheds modelled",
+    "detail": "HUC-8 watersheds with hazard and loss results; each is one processing unit.",
+    "source": "data/processed/exposure/state=*/residential.parquet",
+    "kind": "computed",
+    "group": "coverage"
+   },
+   {
+    "id": "structures_screened",
+    "value": 134080468,
+    "unit": "structure records",
+    "label": "Structure records screened",
+    "detail": "All records downloaded from the National Structure Inventory for 3,244 counties, before the residential filter.",
+    "source": "data/raw/nsi/*/*.parquet",
+    "kind": "computed",
+    "group": "coverage"
+   },
+   {
+    "id": "homes_wet_100yr",
+    "value": 4353736,
+    "unit": "buildings",
+    "label": "Homes wet in the 1-in-100-year flood",
+    "detail": "Modelled buildings with a flood depth above zero at the 100-year return period, present climate, after defences.",
+    "source": "data/outputs/zip_flood_risk_long.parquet",
+    "kind": "computed",
+    "group": "outputs"
+   },
+   {
+    "id": "buildings_defended",
+    "value": 4711373,
+    "unit": "buildings",
+    "label": "Homes behind flood defences",
+    "detail": "Modelled buildings protected against river or coastal flooding by a levee, a FEMA levee zone or an implicit coastal defence.",
+    "source": "data/outputs/zip_flood_risk_long.parquet",
+    "kind": "computed",
+    "group": "defences"
+   },
+   {
+    "id": "attributes_per_building",
+    "value": 29,
+    "unit": "attributes",
+    "label": "Attributes per building",
+    "detail": "Columns of the building table: location, occupancy, foundation, storeys, size, values, ground elevation, FEMA zone, base flood elevation, census block, ZIP code and watershed.",
+    "source": "data/processed/exposure/state=*/residential.parquet",
+    "kind": "computed",
+    "group": "coverage"
+   },
+   {
+    "id": "reaches_flood_frequency",
+    "value": 2776734,
+    "unit": "river reaches",
+    "label": "River reaches with a flood-frequency curve",
+    "detail": "Reaches of the NOAA National Water Model with fitted log-Pearson III flood quantiles from 2 to 1,000 years.",
+    "source": "data/interim/nwm/flood_quantiles.parquet",
+    "kind": "computed",
+    "group": "rivers",
+    "headline": true
+   },
+   {
+    "id": "flow_record_years",
+    "value": 43,
+    "unit": "years",
+    "label": "Years of river flow behind each curve",
+    "detail": "Complete water years 1980 to 2022 used for the fit (annual maxima were extracted for 45 water years).",
+    "source": "data/interim/nwm/flood_quantiles.parquet",
+    "kind": "computed",
+    "group": "rivers"
+   },
+   {
+    "id": "reaches_rating_curve",
+    "value": 648298,
+    "unit": "river reaches",
+    "label": "River reaches with a rating curve",
+    "detail": "Reaches draining at least 50 km2 with a synthetic stage-discharge curve from the terrain and a calibrated conveyance.",
+    "source": "data/interim/hazard/fluvial/calib/*.parquet",
+    "kind": "computed",
+    "group": "rivers"
+   },
+   {
+    "id": "river_km_modelled",
+    "value": 1099788.3,
+    "unit": "km",
+    "label": "Length of rivers modelled",
+    "detail": "Summed NHDPlus length of the 648,298 rating-curve reaches found in the flowline table.",
+    "source": "data/interim/nhdplus/flowline_attributes.parquet",
+    "kind": "computed",
+    "group": "rivers"
+   },
+   {
+    "id": "reaches_fema_calibrated",
+    "value": 181102,
+    "unit": "river reaches",
+    "label": "Reaches calibrated against FEMA flood zones",
+    "detail": "Reaches whose 100-year stage was set from the buildings inside and outside the FEMA 100-year flood zone: fitted by critical success index, or set below the lowest building where none is in the zone. The other reaches use regional values.",
+    "source": "data/interim/hazard/fluvial/calib/*.parquet",
+    "kind": "computed",
+    "group": "rivers"
+   },
+   {
+    "id": "rating_curve_points",
+    "value": 75019923,
+    "unit": "points",
+    "label": "Stage-discharge points computed",
+    "detail": "Rows of the synthetic rating curves (stage, discharge, cross-section area, top width) over all watersheds.",
+    "source": "data/interim/hazard/fluvial/src/*.parquet",
+    "kind": "computed",
+    "group": "rivers"
+   },
+   {
+    "id": "river_network_flowlines",
+    "value": 2691339,
+    "unit": "flowlines",
+    "label": "Flowlines in the river network",
+    "detail": "NHDPlus V2.1 flowlines of the lower 48 states read for the network (5,192,808 km).",
+    "source": "data/interim/nhdplus/flowline_attributes.parquet",
+    "kind": "computed",
+    "group": "rivers"
+   },
+   {
+    "id": "hourly_flows_read",
+    "value": 1070997410736,
+    "unit": "hourly flow values",
+    "label": "Hourly river flows read",
+    "detail": "385,704 hourly time steps (February 1979 to January 2023) for 2,776,734 reaches of the NOAA National Water Model v3.0 retrospective, streamed and reduced to annual maxima.",
+    "source": "logs/02_nwm_annual_max.log",
+    "kind": "documented",
+    "group": "rivers",
+    "headline": true
+   },
+   {
+    "id": "flow_time_steps",
+    "value": 385704,
+    "unit": "hourly time steps",
+    "label": "Hourly time steps of river flow",
+    "detail": "Length of the National Water Model v3.0 retrospective record that was streamed.",
+    "source": "logs/02_nwm_annual_max.log",
+    "kind": "documented",
+    "group": "rivers"
+   },
+   {
+    "id": "elevation_cells",
+    "value": 15145767568,
+    "unit": "cells",
+    "label": "Elevation cells",
+    "detail": "Cells of the 1,161 USGS 3DEP one-arc-second tiles (about 30 m) as downloaded; neighbouring tiles overlap by a few cells.",
+    "source": "data/raw/dem3dep_1as/*.tif",
+    "kind": "computed",
+    "group": "terrain",
+    "headline": true
+   },
+   {
+    "id": "elevation_tiles",
+    "value": 1161,
+    "unit": "tiles",
+    "label": "Elevation tiles",
+    "detail": "USGS 3DEP one-degree tiles at one arc-second covering the contiguous US.",
+    "source": "data/raw/dem3dep_1as/*.tif",
+    "kind": "computed",
+    "group": "terrain"
+   },
+   {
+    "id": "land_cover_cells",
+    "value": 16800000000,
+    "unit": "cells",
+    "label": "Land-cover cells",
+    "detail": "Cells of the Annual NLCD 2024 grid of the contiguous US at 30 m (160,000 x 105,000, including cells outside the land area); read for land cover and for imperviousness.",
+    "source": "data/raw/nlcd/LndCov/*.tif",
+    "kind": "computed",
+    "group": "terrain"
+   },
+   {
+    "id": "terrain_cells_processed",
+    "value": 23363467063,
+    "unit": "cells",
+    "label": "Terrain cells processed for river flooding",
+    "detail": "30 m cells in the 2,114 watershed windows used for flow directions and height above drainage. Windows are rectangles with a 1.5 km buffer, so neighbouring windows overlap.",
+    "source": "data/interim/hazard/fluvial/_manifest.csv",
+    "kind": "computed",
+    "group": "terrain"
+   },
+   {
+    "id": "soil_map_units",
+    "value": 317894,
+    "unit": "soil map units",
+    "label": "Soil map units",
+    "detail": "USDA gNATSGO map units read for the hydrologic soil group.",
+    "source": "data/raw/gnatsgo/muaggatt.parquet",
+    "kind": "computed",
+    "group": "terrain"
+   },
+   {
+    "id": "rainfall_frequency_grids",
+    "value": 99,
+    "unit": "grids",
+    "label": "Rainfall-frequency grids",
+    "detail": "NOAA Atlas 14 24-hour grids downloaded: 11 regional volumes times the return periods.",
+    "source": "data/raw/atlas14/*/*",
+    "kind": "computed",
+    "group": "terrain"
+   },
+   {
+    "id": "climate_change_fields",
+    "value": 42,
+    "unit": "fields",
+    "label": "Climate-model change fields",
+    "detail": "CMIP6 ensemble fields of extreme 1-day and 5-day rainfall at 0.25 degrees (World Bank CCKP): climatologies and anomalies by scenario, period and ensemble statistic.",
+    "source": "data/raw/cckp/*/*",
+    "kind": "computed",
+    "group": "climate"
+   },
+   {
+    "id": "rain_simulations",
+    "value": 23254,
+    "unit": "simulations",
+    "label": "GPU rainfall simulations",
+    "detail": "11 design storms (2- to 1,000-year, plus 1.15 and 1.30 times the 1,000-year depth) for each of 2,114 watersheds, solved with a 2D shallow-water model.",
+    "source": "data/interim/hazard/pluvial/_manifest.csv",
+    "kind": "computed",
+    "group": "simulation",
+    "headline": true
+   },
+   {
+    "id": "rain_grid_cells",
+    "value": 2235287318,
+    "unit": "cells",
+    "label": "Grid cells in the rainfall simulations",
+    "detail": "Active cells of the 2,114 watershed grids at their run resolution (30, 60 or 90 m).",
+    "source": "data/interim/hazard/pluvial/_manifest.csv",
+    "kind": "computed",
+    "group": "simulation"
+   },
+   {
+    "id": "rain_cell_simulations",
+    "value": 24588160498,
+    "unit": "cell simulations",
+    "label": "Cell simulations of rainfall flooding",
+    "detail": "Active grid cells times the 11 design storms each one was simulated for.",
+    "source": "data/interim/hazard/pluvial/_manifest.csv",
+    "kind": "computed",
+    "group": "simulation",
+    "headline": true
+   },
+   {
+    "id": "homes_at_30m",
+    "value": 64092515,
+    "unit": "buildings",
+    "label": "Homes simulated on a 30 m grid",
+    "detail": "Buildings in the 212 densest watersheds, where rainfall flooding runs at 30 m (57.9% of all modelled buildings); the others run at 60 or 90 m.",
+    "source": "data/interim/hazard/pluvial/_manifest.csv",
+    "kind": "computed",
+    "group": "simulation"
+   },
+   {
+    "id": "rain_solver_hours",
+    "value": 144.1,
+    "unit": "hours",
+    "label": "Solver time for the rainfall simulations",
+    "detail": "Sum of the solver time logged for each watershed's final run on one NVIDIA RTX 4090. Two runs shared the GPU, so the elapsed time was shorter.",
+    "source": "data/interim/hazard/pluvial/_manifest.csv",
+    "kind": "computed",
+    "group": "simulation"
+   },
+   {
+    "id": "rain_simulated_hours",
+    "value": 697620,
+    "unit": "simulated hours",
+    "label": "Hours of flooding simulated",
+    "detail": "23,254 simulations of 30 hours each: the 24-hour design storm plus 6 hours of drainage.",
+    "source": "docs/methodology.md",
+    "kind": "documented",
+    "group": "simulation"
+   },
+   {
+    "id": "coastal_buildings",
+    "value": 32995402,
+    "unit": "buildings",
+    "label": "Buildings evaluated for storm tide",
+    "detail": "Buildings in the 265 coastal watersheds, each with a depth for 9 return periods in 5 scenario-years.",
+    "source": "data/interim/hazard/coastal/buildings/*.parquet",
+    "kind": "computed",
+    "group": "coast"
+   },
+   {
+    "id": "coastal_depths",
+    "value": 1484793090,
+    "unit": "depth values",
+    "label": "Storm-tide depths at buildings",
+    "detail": "Coastal flood depths stored: buildings times 45 combinations of scenario-year and return period.",
+    "source": "data/interim/hazard/coastal/buildings/*.parquet",
+    "kind": "computed",
+    "group": "coast"
+   },
+   {
+    "id": "tide_stations",
+    "value": 170,
+    "unit": "stations",
+    "label": "Tide stations for datum conversion",
+    "detail": "NOAA CO-OPS water-level stations with both mean sea level and NAVD88 published, used to convert storm-tide levels.",
+    "source": "data/raw/coops/station_datums.parquet",
+    "kind": "computed",
+    "group": "coast"
+   },
+   {
+    "id": "synthetic_cyclone_years",
+    "value": 10000,
+    "unit": "years",
+    "label": "Years of synthetic tropical cyclones behind the storm tide",
+    "detail": "The COAST-RP storm-tide levels used by the model come from a surge model driven by 10,000 years of synthetic tropical cyclones (third-party dataset).",
+    "source": "docs/methodology.md",
+    "kind": "documented",
+    "group": "coast"
+   },
+   {
+    "id": "levee_systems",
+    "value": 6061,
+    "unit": "levee systems",
+    "label": "Levee systems",
+    "detail": "Systems read from the USACE National Levee Database, 22,615 miles of levee in total.",
+    "source": "data/raw/nld/systems.parquet",
+    "kind": "computed",
+    "group": "defences"
+   },
+   {
+    "id": "leveed_areas",
+    "value": 6040,
+    "unit": "leveed areas",
+    "label": "Leveed areas mapped",
+    "detail": "Leveed-area polygons used to assign a protection standard to buildings, 64,448 square miles in total.",
+    "source": "data/raw/nld/leveed_areas.parquet",
+    "kind": "computed",
+    "group": "defences"
+   },
+   {
+    "id": "loss_evaluations",
+    "value": 14945297715,
+    "unit": "loss evaluations",
+    "label": "Building-level loss evaluations",
+    "detail": "110,705,909 buildings x 3 perils x 5 scenario-years x 9 return periods. Not counted: the combined peril, the raised-defence variant and the calibration runs.",
+    "source": "config/settings.yaml; data/outputs/summary_national.csv",
+    "kind": "computed",
+    "group": "outputs",
+    "headline": true
+   },
+   {
+    "id": "building_results_stored",
+    "value": 9082618624,
+    "unit": "values",
+    "label": "Building-level results stored",
+    "detail": "110,705,909 buildings x 80 results (annual loss, 1-in-100 and 1-in-1,000 loss and 1-in-100 depth, by peril and scenario-year), plus 4,711,373 defended buildings x 48 results for the raised-defence variant.",
+    "source": "data/processed/risk/buildings/*.parquet; data/processed/risk/buildings_adapt/*.parquet",
+    "kind": "computed",
+    "group": "outputs"
+   },
+   {
+    "id": "product_rows",
+    "value": 1324400,
+    "unit": "rows",
+    "label": "Rows in the ZIP-level product",
+    "detail": "33,110 ZIP codes x 2 defence scenarios x 5 scenario-years x 4 perils (three perils and the combined result).",
+    "source": "data/outputs/zip_flood_risk_long.parquet",
+    "kind": "computed",
+    "group": "outputs"
+   },
+   {
+    "id": "exceedance_points",
+    "value": 10461024,
+    "unit": "points",
+    "label": "Loss-exceedance points behind the ZIP curves",
+    "detail": "Losses summed by ZIP code, watershed, peril, scenario-year and return period, from which each ZIP code's loss-exceedance curve is built.",
+    "source": "data/processed/risk/zcta_rp/*.parquet",
+    "kind": "computed",
+    "group": "outputs"
+   },
+   {
+    "id": "return_periods",
+    "value": 9,
+    "unit": "return periods",
+    "label": "Return periods modelled",
+    "detail": "From 1-in-2 to 1-in-1,000 years: 2, 5, 10, 25, 50, 100, 250, 500, 1000.",
+    "source": "config/settings.yaml",
+    "kind": "computed",
+    "group": "outputs"
+   },
+   {
+    "id": "scenario_years",
+    "value": 5,
+    "unit": "scenario-years",
+    "label": "Climate scenario-years",
+    "detail": "Present climate, and SSP2-4.5 and SSP5-8.5 at 2030 and 2060; each future one with fixed and with raised defences.",
+    "source": "config/settings.yaml",
+    "kind": "computed",
+    "group": "outputs"
+   },
+   {
+    "id": "claims_calibration",
+    "value": 2357623,
+    "unit": "claims",
+    "label": "Insurance claims behind the calibration",
+    "detail": "NFIP residential claims with year of loss 1980 to 2024, from 2,714,622 claims downloaded for 56 states and territories.",
+    "source": "data/raw/nfip/state/*.parquet",
+    "kind": "computed",
+    "group": "calibration",
+    "headline": true
+   },
+   {
+    "id": "claims_damage_usd_2025",
+    "value": 136036585688,
+    "unit": "US$ of 2025",
+    "label": "Claimed damage behind the calibration",
+    "detail": "Building and contents damage assessed on those claims, CPI-adjusted to 2025 dollars.",
+    "source": "data/raw/nfip/state/*.parquet; scripts/12_validate_nfip.py",
+    "kind": "computed",
+    "group": "calibration"
+   },
+   {
+    "id": "claim_years",
+    "value": 45,
+    "unit": "years",
+    "label": "Years of claims",
+    "detail": "Loss years 1980 to 2024, each with claims.",
+    "source": "data/raw/nfip/state/*.parquet; scripts/14_calibrate_nfip.py",
+    "kind": "computed",
+    "group": "calibration"
+   },
+   {
+    "id": "calibration_counties",
+    "value": 2708,
+    "unit": "counties",
+    "label": "Counties in the calibration",
+    "detail": "Counties with at least 1,000 residential buildings and at least 99% of them computed, compared with their claims.",
+    "source": "data/outputs/validation/nfip_calibration_best_by_county.csv",
+    "kind": "computed",
+    "group": "calibration"
+   },
+   {
+    "id": "calibration_runs",
+    "value": 72,
+    "unit": "national runs",
+    "label": "National loss runs for calibration",
+    "detail": "Parameter combinations, each evaluated with the full loss engine for all 110,705,909 buildings under present climate.",
+    "source": "data/interim/calibration/grid_v4/*.parquet",
+    "kind": "computed",
+    "group": "calibration"
+   },
+   {
+    "id": "calibration_building_runs",
+    "value": 7970825448,
+    "unit": "building runs",
+    "label": "Building loss runs for calibration",
+    "detail": "Buildings times parameter combinations in the calibration grid.",
+    "source": "data/interim/calibration/grid_v4/*.parquet",
+    "kind": "computed",
+    "group": "calibration"
+   },
+   {
+    "id": "policies_elevation",
+    "value": 1915439,
+    "unit": "policies",
+    "label": "Insurance policies behind building elevation",
+    "detail": "NFIP residential policies in A and V zones effective in 2019 (1,866,715 in A zones, 48,724 in V zones), used for the share and height of elevated homes.",
+    "source": "data/raw/nfip/policies_sfha_2019/*.parquet",
+    "kind": "computed",
+    "group": "calibration"
+   },
+   {
+    "id": "block_groups_elevation",
+    "value": 91896,
+    "unit": "block groups",
+    "label": "Census block groups with an elevation profile",
+    "detail": "Block groups holding the 4,122,071 homes in FEMA flood zones, each with its own share of elevated homes.",
+    "source": "data/interim/postfirm/bg_postfirm.parquet",
+    "kind": "computed",
+    "group": "calibration"
+   },
+   {
+    "id": "bootstrap_samples",
+    "value": 4000,
+    "unit": "samples",
+    "label": "Bootstrap samples for the state factors",
+    "detail": "Resamples of the 45 loss years used to measure how noisy each state's claims record is.",
+    "source": "docs/methodology.md",
+    "kind": "documented",
+    "group": "calibration"
+   },
+   {
+    "id": "workstation_gpus",
+    "value": 1,
+    "unit": "GPU",
+    "label": "GPUs used for the national run",
+    "detail": "The national model was computed on one workstation: 32 cores, 64 GB RAM and one NVIDIA RTX 4090.",
+    "source": "README.md",
+    "kind": "documented",
+    "group": "simulation"
+   },
+   {
+    "id": "input_bytes",
+    "value": 83410732310,
+    "unit": "bytes",
+    "label": "Input data on disk",
+    "detail": "Size of the raw input folders, without the 13.8 GB of downloaded archives whose unpacked copies are counted. The hourly river-flow record was streamed and is not included.",
+    "source": "data/raw/*",
+    "kind": "computed",
+    "group": "inputs"
+   },
+   {
+    "id": "input_files",
+    "value": 11151,
+    "unit": "files",
+    "label": "Input files",
+    "detail": "Files in the raw input folders, archives included.",
+    "source": "data/raw/*",
+    "kind": "computed",
+    "group": "inputs"
+   },
+   {
+    "id": "input_sources",
+    "value": 17,
+    "unit": "datasets",
+    "label": "Public datasets combined",
+    "detail": "Input datasets: Annual NLCD land cover, CMIP6 change in extreme rainfall, COAST-RP storm tide, Census blocks and ZIP code areas, Depth-damage functions, FEMA NFIP claims and policies, IPCC AR6 sea-level projections, NHDPlus river network, NOAA Atlas 14 rainfall frequency, NOAA Atlas 2 rainfall (Pacific Northwest), NOAA tide-station datums, USACE National Levee Database, USACE National Structure Inventory, USDA gNATSGO soils, USGS 3DEP elevation, USGS watershed boundaries; and the streamed NOAA National Water Model record.",
+    "source": "data/raw/*",
+    "kind": "computed",
+    "group": "inputs"
+   }
+  ],
+  "series": {
+   "buildings_by_state": {
+    "label": "Modelled residential buildings and replacement value by state",
+    "unit": "buildings; US$",
+    "source": "data/outputs/summary_state.csv",
+    "kind": "computed",
+    "rows": [
+     {
+      "fips": "06",
+      "abbr": "CA",
+      "name": "California",
+      "buildings": 9984404,
+      "value_usd": 7949269727745
+     },
+     {
+      "fips": "48",
+      "abbr": "TX",
+      "name": "Texas",
+      "buildings": 9407806,
+      "value_usd": 6294561826751
+     },
+     {
+      "fips": "12",
+      "abbr": "FL",
+      "name": "Florida",
+      "buildings": 7467437,
+      "value_usd": 4582138689228
+     },
+     {
+      "fips": "42",
+      "abbr": "PA",
+      "name": "Pennsylvania",
+      "buildings": 4697885,
+      "value_usd": 3114480036907
+     },
+     {
+      "fips": "36",
+      "abbr": "NY",
+      "name": "New York",
+      "buildings": 4482281,
+      "value_usd": 4459179596820
+     },
+     {
+      "fips": "39",
+      "abbr": "OH",
+      "name": "Ohio",
+      "buildings": 4447393,
+      "value_usd": 2833974858713
+     },
+     {
+      "fips": "37",
+      "abbr": "NC",
+      "name": "North Carolina",
+      "buildings": 4150331,
+      "value_usd": 2280699934452
+     },
+     {
+      "fips": "26",
+      "abbr": "MI",
+      "name": "Michigan",
+      "buildings": 4019621,
+      "value_usd": 2555428150471
+     },
+     {
+      "fips": "17",
+      "abbr": "IL",
+      "name": "Illinois",
+      "buildings": 3880309,
+      "value_usd": 3484556327953
+     },
+     {
+      "fips": "13",
+      "abbr": "GA",
+      "name": "Georgia",
+      "buildings": 3805681,
+      "value_usd": 2452736951968
+     },
+     {
+      "fips": "51",
+      "abbr": "VA",
+      "name": "Virginia",
+      "buildings": 3021846,
+      "value_usd": 2284591507688
+     },
+     {
+      "fips": "47",
+      "abbr": "TN",
+      "name": "Tennessee",
+      "buildings": 2637767,
+      "value_usd": 1565893929355
+     },
+     {
+      "fips": "04",
+      "abbr": "AZ",
+      "name": "Arizona",
+      "buildings": 2633839,
+      "value_usd": 1552013948752
+     },
+     {
+      "fips": "34",
+      "abbr": "NJ",
+      "name": "New Jersey",
+      "buildings": 2613446,
+      "value_usd": 2450949739888
+     },
+     {
+      "fips": "53",
+      "abbr": "WA",
+      "name": "Washington",
+      "buildings": 2597261,
+      "value_usd": 1923637232840
+     },
+     {
+      "fips": "18",
+      "abbr": "IN",
+      "name": "Indiana",
+      "buildings": 2544804,
+      "value_usd": 1576787647085
+     },
+     {
+      "fips": "29",
+      "abbr": "MO",
+      "name": "Missouri",
+      "buildings": 2454893,
+      "value_usd": 1529539959991
+     },
+     {
+      "fips": "27",
+      "abbr": "MN",
+      "name": "Minnesota",
+      "buildings": 2259319,
+      "value_usd": 1832471307638
+     },
+     {
+      "fips": "55",
+      "abbr": "WI",
+      "name": "Wisconsin",
+      "buildings": 2228310,
+      "value_usd": 1763848192161
+     },
+     {
+      "fips": "01",
+      "abbr": "AL",
+      "name": "Alabama",
+      "buildings": 2143574,
+      "value_usd": 1153891571864
+     },
+     {
+      "fips": "45",
+      "abbr": "SC",
+      "name": "South Carolina",
+      "buildings": 2136680,
+      "value_usd": 1168419055825
+     },
+     {
+      "fips": "08",
+      "abbr": "CO",
+      "name": "Colorado",
+      "buildings": 2010398,
+      "value_usd": 1518798056349
+     },
+     {
+      "fips": "22",
+      "abbr": "LA",
+      "name": "Louisiana",
+      "buildings": 1877042,
+      "value_usd": 989064638039
+     },
+     {
+      "fips": "25",
+      "abbr": "MA",
+      "name": "Massachusetts",
+      "buildings": 1845443,
+      "value_usd": 1698944750863
+     },
+     {
+      "fips": "21",
+      "abbr": "KY",
+      "name": "Kentucky",
+      "buildings": 1834616,
+      "value_usd": 1041838756027
+     },
+     {
+      "fips": "24",
+      "abbr": "MD",
+      "name": "Maryland",
+      "buildings": 1801874,
+      "value_usd": 1649991048912
+     },
+     {
+      "fips": "41",
+      "abbr": "OR",
+      "name": "Oregon",
+      "buildings": 1543260,
+      "value_usd": 954198896691
+     },
+     {
+      "fips": "40",
+      "abbr": "OK",
+      "name": "Oklahoma",
+      "buildings": 1504296,
+      "value_usd": 822856376803
+     },
+     {
+      "fips": "28",
+      "abbr": "MS",
+      "name": "Mississippi",
+      "buildings": 1341941,
+      "value_usd": 646338464048
+     },
+     {
+      "fips": "19",
+      "abbr": "IA",
+      "name": "Iowa",
+      "buildings": 1277662,
+      "value_usd": 805551264766
+     },
+     {
+      "fips": "05",
+      "abbr": "AR",
+      "name": "Arkansas",
+      "buildings": 1242771,
+      "value_usd": 572341223973
+     },
+     {
+      "fips": "20",
+      "abbr": "KS",
+      "name": "Kansas",
+      "buildings": 1119898,
+      "value_usd": 669136448941
+     },
+     {
+      "fips": "49",
+      "abbr": "UT",
+      "name": "Utah",
+      "buildings": 1039177,
+      "value_usd": 727346175551
+     },
+     {
+      "fips": "09",
+      "abbr": "CT",
+      "name": "Connecticut",
+      "buildings": 1027066,
+      "value_usd": 865893675784
+     },
+     {
+      "fips": "32",
+      "abbr": "NV",
+      "name": "Nevada",
+      "buildings": 993141,
+      "value_usd": 677124227175
+     },
+     {
+      "fips": "35",
+      "abbr": "NM",
+      "name": "New Mexico",
+      "buildings": 853368,
+      "value_usd": 410710801070
+     },
+     {
+      "fips": "54",
+      "abbr": "WV",
+      "name": "West Virginia",
+      "buildings": 782599,
+      "value_usd": 362898802882
+     },
+     {
+      "fips": "16",
+      "abbr": "ID",
+      "name": "Idaho",
+      "buildings": 762568,
+      "value_usd": 450910806592
+     },
+     {
+      "fips": "31",
+      "abbr": "NE",
+      "name": "Nebraska",
+      "buildings": 726617,
+      "value_usd": 462537293480
+     },
+     {
+      "fips": "23",
+      "abbr": "ME",
+      "name": "Maine",
+      "buildings": 580330,
+      "value_usd": 326343905026
+     },
+     {
+      "fips": "33",
+      "abbr": "NH",
+      "name": "New Hampshire",
+      "buildings": 486850,
+      "value_usd": 354296749874
+     },
+     {
+      "fips": "46",
+      "abbr": "SD",
+      "name": "South Dakota",
+      "buildings": 393076,
+      "value_usd": 250286130374
+     },
+     {
+      "fips": "10",
+      "abbr": "DE",
+      "name": "Delaware",
+      "buildings": 379295,
+      "value_usd": 286192541426
+     },
+     {
+      "fips": "30",
+      "abbr": "MT",
+      "name": "Montana",
+      "buildings": 375694,
+      "value_usd": 242338183765
+     },
+     {
+      "fips": "44",
+      "abbr": "RI",
+      "name": "Rhode Island",
+      "buildings": 316854,
+      "value_usd": 226468241042
+     },
+     {
+      "fips": "38",
+      "abbr": "ND",
+      "name": "North Dakota",
+      "buildings": 308090,
+      "value_usd": 241707063613
+     },
+     {
+      "fips": "50",
+      "abbr": "VT",
+      "name": "Vermont",
+      "buildings": 287208,
+      "value_usd": 164378724417
+     },
+     {
+      "fips": "56",
+      "abbr": "WY",
+      "name": "Wyoming",
+      "buildings": 263355,
+      "value_usd": 153168921276
+     },
+     {
+      "fips": "11",
+      "abbr": "DC",
+      "name": "District of Columbia",
+      "buildings": 116533,
+      "value_usd": 157254616467
+     }
+    ]
+   },
+   "buildings_by_type": {
+    "label": "Modelled buildings by occupancy type",
+    "unit": "buildings",
+    "source": "data/processed/exposure/state=*/residential.parquet",
+    "kind": "computed",
+    "rows": [
+     {
+      "code": "RES1",
+      "label": "Single-family homes",
+      "buildings": 94364936
+     },
+     {
+      "code": "RES3A",
+      "label": "Duplexes",
+      "buildings": 7581565
+     },
+     {
+      "code": "RES2",
+      "label": "Manufactured homes",
+      "buildings": 4670221
+     },
+     {
+      "code": "RES3B",
+      "label": "Multi-family, 3 to 4 units",
+      "buildings": 1932232
+     },
+     {
+      "code": "RES3C",
+      "label": "Multi-family, 5 to 9 units",
+      "buildings": 1166115
+     },
+     {
+      "code": "RES3D",
+      "label": "Multi-family, 10 to 19 units",
+      "buildings": 611205
+     },
+     {
+      "code": "RES3E",
+      "label": "Multi-family, 20 to 49 units",
+      "buildings": 282829
+     },
+     {
+      "code": "RES3F",
+      "label": "Multi-family, 50 or more units",
+      "buildings": 96806
+     }
+    ]
+   },
+   "rain_resolution": {
+    "label": "Rainfall-flood simulations by grid resolution",
+    "unit": "watersheds; buildings; cells",
+    "source": "data/interim/hazard/pluvial/_manifest.csv",
+    "kind": "computed",
+    "rows": [
+     {
+      "resolution_m": 30,
+      "watersheds": 212,
+      "buildings": 64092515,
+      "cells": 853621855
+     },
+     {
+      "resolution_m": 60,
+      "watersheds": 938,
+      "buildings": 41822260,
+      "cells": 850622722
+     },
+     {
+      "resolution_m": 90,
+      "watersheds": 964,
+      "buildings": 4791134,
+      "cells": 531042741
+     }
+    ]
+   },
+   "claims_by_year": {
+    "label": "NFIP residential claims used for calibration, by year of loss",
+    "unit": "claims; US$ of 2025",
+    "source": "data/raw/nfip/state/*.parquet",
+    "kind": "computed",
+    "rows": [
+     {
+      "year": 1980,
+      "claims": 45743,
+      "damage_usd_2025": 877674384
+     },
+     {
+      "year": 1981,
+      "claims": 26305,
+      "damage_usd_2025": 425471384
+     },
+     {
+      "year": 1982,
+      "claims": 35947,
+      "damage_usd_2025": 643196431
+     },
+     {
+      "year": 1983,
+      "claims": 59945,
+      "damage_usd_2025": 1542190531
+     },
+     {
+      "year": 1984,
+      "claims": 31881,
+      "damage_usd_2025": 743868126
+     },
+     {
+      "year": 1985,
+      "claims": 45199,
+      "damage_usd_2025": 1185962201
+     },
+     {
+      "year": 1986,
+      "claims": 16003,
+      "damage_usd_2025": 683540240
+     },
+     {
+      "year": 1987,
+      "claims": 16139,
+      "damage_usd_2025": 924271377
+     },
+     {
+      "year": 1988,
+      "claims": 10434,
+      "damage_usd_2025": 316120596
+     },
+     {
+      "year": 1989,
+      "claims": 44733,
+      "damage_usd_2025": 2720539781
+     },
+     {
+      "year": 1990,
+      "claims": 16816,
+      "damage_usd_2025": 1396005351
+     },
+     {
+      "year": 1991,
+      "claims": 33424,
+      "damage_usd_2025": 1147502667
+     },
+     {
+      "year": 1992,
+      "claims": 57104,
+      "damage_usd_2025": 1765087587
+     },
+     {
+      "year": 1993,
+      "claims": 40827,
+      "damage_usd_2025": 1549403170
+     },
+     {
+      "year": 1994,
+      "claims": 25970,
+      "damage_usd_2025": 964377696
+     },
+     {
+      "year": 1995,
+      "claims": 73125,
+      "damage_usd_2025": 2840589526
+     },
+     {
+      "year": 1996,
+      "claims": 61189,
+      "damage_usd_2025": 5256615003
+     },
+     {
+      "year": 1997,
+      "claims": 34385,
+      "damage_usd_2025": 1013021349
+     },
+     {
+      "year": 1998,
+      "claims": 76531,
+      "damage_usd_2025": 2056306395
+     },
+     {
+      "year": 1999,
+      "claims": 62935,
+      "damage_usd_2025": 1251214880
+     },
+     {
+      "year": 2000,
+      "claims": 20990,
+      "damage_usd_2025": 386494743
+     },
+     {
+      "year": 2001,
+      "claims": 50914,
+      "damage_usd_2025": 2190470231
+     },
+     {
+      "year": 2002,
+      "claims": 31726,
+      "damage_usd_2025": 700379347
+     },
+     {
+      "year": 2003,
+      "claims": 44120,
+      "damage_usd_2025": 1167844310
+     },
+     {
+      "year": 2004,
+      "claims": 68871,
+      "damage_usd_2025": 3506566707
+     },
+     {
+      "year": 2005,
+      "claims": 261996,
+      "damage_usd_2025": 32321809426
+     },
+     {
+      "year": 2006,
+      "claims": 26767,
+      "damage_usd_2025": 833619101
+     },
+     {
+      "year": 2007,
+      "claims": 25410,
+      "damage_usd_2025": 745774439
+     },
+     {
+      "year": 2008,
+      "claims": 88869,
+      "damage_usd_2025": 4836357306
+     },
+     {
+      "year": 2009,
+      "claims": 34766,
+      "damage_usd_2025": 1016227971
+     },
+     {
+      "year": 2010,
+      "claims": 33971,
+      "damage_usd_2025": 869342526
+     },
+     {
+      "year": 2011,
+      "claims": 87334,
+      "damage_usd_2025": 2890900508
+     },
+     {
+      "year": 2012,
+      "claims": 167470,
+      "damage_usd_2025": 12396573973
+     },
+     {
+      "year": 2013,
+      "claims": 21656,
+      "damage_usd_2025": 577634178
+     },
+     {
+      "year": 2014,
+      "claims": 16944,
+      "damage_usd_2025": 442672886
+     },
+     {
+      "year": 2015,
+      "claims": 31419,
+      "damage_usd_2025": 1250572538
+     },
+     {
+      "year": 2016,
+      "claims": 79726,
+      "damage_usd_2025": 5535584875
+     },
+     {
+      "year": 2017,
+      "claims": 134367,
+      "damage_usd_2025": 13377309965
+     },
+     {
+      "year": 2018,
+      "claims": 39246,
+      "damage_usd_2025": 1742084117
+     },
+     {
+      "year": 2019,
+      "claims": 31545,
+      "damage_usd_2025": 1418326280
+     },
+     {
+      "year": 2020,
+      "claims": 30297,
+      "damage_usd_2025": 1012936211
+     },
+     {
+      "year": 2021,
+      "claims": 42767,
+      "damage_usd_2025": 2104720653
+     },
+     {
+      "year": 2022,
+      "claims": 56387,
+      "damage_usd_2025": 5604701670
+     },
+     {
+      "year": 2023,
+      "claims": 19638,
+      "damage_usd_2025": 982171909
+     },
+     {
+      "year": 2024,
+      "claims": 95792,
+      "damage_usd_2025": 8822551144
+     }
+    ],
+    "note": "Damage is the building and contents damage assessed by the adjuster, CPI-adjusted to 2025 dollars."
+   },
+   "inputs_by_source": {
+    "label": "Input data on disk by source",
+    "unit": "bytes; files",
+    "source": "data/raw/*",
+    "kind": "computed",
+    "rows": [
+     {
+      "id": "dem3dep_1as",
+      "label": "USGS 3DEP elevation",
+      "bytes": 51017143332,
+      "files": 1162,
+      "archive_bytes": 0
+     },
+     {
+      "id": "nhdplus",
+      "label": "NHDPlus river network",
+      "bytes": 15477253804,
+      "files": 176,
+      "archive_bytes": 7812330106
+     },
+     {
+      "id": "nsi",
+      "label": "USACE National Structure Inventory",
+      "bytes": 8214762523,
+      "files": 3245,
+      "archive_bytes": 0
+     },
+     {
+      "id": "wbd",
+      "label": "USGS watershed boundaries",
+      "bytes": 3414563388,
+      "files": 162,
+      "archive_bytes": 2780922634
+     },
+     {
+      "id": "nlcd",
+      "label": "Annual NLCD land cover",
+      "bytes": 2448296885,
+      "files": 8,
+      "archive_bytes": 2418530055
+     },
+     {
+      "id": "census",
+      "label": "Census blocks and ZIP code areas",
+      "bytes": 1057823783,
+      "files": 4,
+      "archive_bytes": 538760775
+     },
+     {
+      "id": "nld",
+      "label": "USACE National Levee Database",
+      "bytes": 780428316,
+      "files": 6064,
+      "archive_bytes": 0
+     },
+     {
+      "id": "atlas2",
+      "label": "NOAA Atlas 2 rainfall (Pacific Northwest)",
+      "bytes": 433828882,
+      "files": 5,
+      "archive_bytes": 66416108
+     },
+     {
+      "id": "cckp",
+      "label": "CMIP6 change in extreme rainfall",
+      "bytes": 226511012,
+      "files": 42,
+      "archive_bytes": 0
+     },
+     {
+      "id": "ar6_slr",
+      "label": "IPCC AR6 sea-level projections",
+      "bytes": 147912386,
+      "files": 2,
+      "archive_bytes": 0
+     },
+     {
+      "id": "nfip",
+      "label": "FEMA NFIP claims and policies",
+      "bytes": 123472502,
+      "files": 163,
+      "archive_bytes": 0
+     },
+     {
+      "id": "gnatsgo",
+      "label": "USDA gNATSGO soils",
+      "bytes": 61018431,
+      "files": 2,
+      "archive_bytes": 0
+     },
+     {
+      "id": "coast_rp",
+      "label": "COAST-RP storm tide",
+      "bytes": 6798509,
+      "files": 4,
+      "archive_bytes": 0
+     },
+     {
+      "id": "ddf",
+      "label": "Depth-damage functions",
+      "bytes": 906485,
+      "files": 12,
+      "archive_bytes": 0
+     },
+     {
+      "id": "coops",
+      "label": "NOAA tide-station datums",
+      "bytes": 12072,
+      "files": 1,
+      "archive_bytes": 0
+     },
+     {
+      "id": "atlas14",
+      "label": "NOAA Atlas 14 rainfall frequency",
+      "bytes": 0,
+      "files": 99,
+      "archive_bytes": 226434021
+     }
+    ],
+    "note": "bytes excludes downloaded archive files (.zip, .7z, .gz) so that unpacked copies are not counted twice; archive_bytes gives them. The river-flow record was streamed and is not on disk."
+   },
+   "volume_ladder": {
+    "label": "Record counts from raw inputs to the delivered product",
+    "unit": "records",
+    "source": "see the fact with the same id",
+    "kind": "mixed",
+    "rows": [
+     {
+      "id": "hourly_flows_read",
+      "stage": "River flows read",
+      "records": 1070997410736,
+      "unit": "hourly flow values",
+      "kind": "documented"
+     },
+     {
+      "id": "rain_cell_simulations",
+      "stage": "Rainfall-flood cell simulations",
+      "records": 24588160498,
+      "unit": "cell simulations",
+      "kind": "computed"
+     },
+     {
+      "id": "terrain_cells_processed",
+      "stage": "Terrain cells processed",
+      "records": 23363467063,
+      "unit": "cells",
+      "kind": "computed"
+     },
+     {
+      "id": "elevation_cells",
+      "stage": "Elevation cells",
+      "records": 15145767568,
+      "unit": "cells",
+      "kind": "computed"
+     },
+     {
+      "id": "loss_evaluations",
+      "stage": "Building loss evaluations",
+      "records": 14945297715,
+      "unit": "loss evaluations",
+      "kind": "computed"
+     },
+     {
+      "id": "building_results_stored",
+      "stage": "Building results stored",
+      "records": 9082618624,
+      "unit": "values",
+      "kind": "computed"
+     },
+     {
+      "id": "structures_screened",
+      "stage": "Structure records screened",
+      "records": 134080468,
+      "unit": "structure records",
+      "kind": "computed"
+     },
+     {
+      "id": "buildings",
+      "stage": "Buildings modelled",
+      "records": 110705909,
+      "unit": "buildings",
+      "kind": "computed"
+     },
+     {
+      "id": "claims_calibration",
+      "stage": "Insurance claims for calibration",
+      "records": 2357623,
+      "unit": "claims",
+      "kind": "computed"
+     },
+     {
+      "id": "product_rows",
+      "stage": "Rows in the ZIP product",
+      "records": 1324400,
+      "unit": "rows",
+      "kind": "computed"
+     }
+    ],
+    "note": "Different kinds of record; meant for a log-scale chart, not for adding up."
+   },
+   "exposure_funnel": {
+    "label": "From the national inventory to the buildings at risk",
+    "unit": "buildings",
+    "source": "see the fact with the same id",
+    "kind": "computed",
+    "rows": [
+     {
+      "stage": "Structure records screened",
+      "buildings": 134080468
+     },
+     {
+      "stage": "Residential buildings, all states",
+      "buildings": 111268406
+     },
+     {
+      "stage": "Modelled (48 states and DC)",
+      "buildings": 110705909
+     },
+     {
+      "stage": "Behind flood defences",
+      "buildings": 4711373
+     },
+     {
+      "stage": "Wet in the 1-in-100-year flood",
+      "buildings": 4353736
+     },
+     {
+      "stage": "In FEMA flood zones (A and V)",
+      "buildings": 4122071
+     }
+    ],
+    "note": "The last three rows are subsets of the modelled buildings and overlap each other."
+   }
+  }
+ },
+ "floodtwin": {
+  "name": "FloodTwin (Hoboken and Manhattan West Side)",
+  "facts": [
+   {
+    "id": "grid_cells",
+    "value": 940992,
+    "unit": "cells",
+    "label": "Grid cells solved",
+    "detail": "1,014 x 928 cells at 4 m over Hoboken and Manhattan's West Side, solved on the GPU in the browser.",
+    "source": "data/meta.json",
+    "kind": "computed",
+    "headline": true
+   },
+   {
+    "id": "cell_updates_per_replay",
+    "value": 126412865280,
+    "unit": "cell updates",
+    "label": "Cell updates in one Hurricane Sandy replay",
+    "detail": "134,340 time steps x 940,992 cells for the 9-hour replay used for validation.",
+    "source": "data/validation.json",
+    "kind": "documented",
+    "headline": true
+   },
+   {
+    "id": "time_steps_per_replay",
+    "value": 134340,
+    "unit": "time steps",
+    "label": "Time steps in one Hurricane Sandy replay",
+    "detail": "Steps of the validation run; the mean step is 0.24 s of storm time.",
+    "source": "data/validation.json",
+    "kind": "documented"
+   },
+   {
+    "id": "simulated_hours_per_replay",
+    "value": 9,
+    "unit": "hours",
+    "label": "Storm hours in the replay",
+    "detail": "Length of the Hurricane Sandy replay driven by the NOAA Battery water-level record.",
+    "source": "data/validation.json",
+    "kind": "documented"
+   },
+   {
+    "id": "area_km2",
+    "value": 15.06,
+    "unit": "km2",
+    "label": "Area modelled",
+    "detail": "4,056 m x 3,712 m model domain.",
+    "source": "data/meta.json",
+    "kind": "computed"
+   },
+   {
+    "id": "terrain_cells",
+    "value": 3763968,
+    "unit": "cells",
+    "label": "Terrain cells",
+    "detail": "2 m terrain grid built from USGS 1 m lidar elevation (2,028 x 1,856).",
+    "source": "data/meta.json",
+    "kind": "computed"
+   },
+   {
+    "id": "buildings",
+    "value": 13152,
+    "unit": "buildings",
+    "label": "Buildings in the scene",
+    "detail": "Building footprints in the model; 13,042 have a height measured from lidar.",
+    "source": "data/buildings.json",
+    "kind": "computed",
+    "headline": true
+   },
+   {
+    "id": "buildings_with_value",
+    "value": 8901,
+    "unit": "buildings",
+    "label": "Buildings with a value and a damage curve",
+    "detail": "Buildings matched to the National Structure Inventory, each with a structure value, contents value and damage curve.",
+    "source": "data/buildings.json",
+    "kind": "computed"
+   },
+   {
+    "id": "structure_value_usd",
+    "value": 34509231912,
+    "unit": "US$",
+    "label": "Structure value in the scene",
+    "detail": "Summed National Structure Inventory structure value of the matched buildings.",
+    "source": "data/buildings.json",
+    "kind": "computed"
+   },
+   {
+    "id": "residents",
+    "value": 176034,
+    "unit": "people",
+    "label": "Night-time residents",
+    "detail": "Summed night-time population of the matched buildings (National Structure Inventory).",
+    "source": "data/buildings.json",
+    "kind": "computed"
+   },
+   {
+    "id": "trees",
+    "value": 13209,
+    "unit": "trees",
+    "label": "Trees placed from lidar",
+    "detail": "Individual trees detected in the lidar canopy.",
+    "source": "data/trees.json",
+    "kind": "computed"
+   },
+   {
+    "id": "high_water_marks",
+    "value": 10,
+    "unit": "high-water marks",
+    "label": "Surveyed high-water marks reproduced",
+    "detail": "USGS high-water marks of Hurricane Sandy compared with the simulated peak; mean absolute error 0.17 m with the waterfront correction, 0.29 m without.",
+    "source": "data/validation.json",
+    "kind": "computed",
+    "headline": true
+   },
+   {
+    "id": "high_water_mark_mae_m",
+    "value": 0.172,
+    "unit": "m",
+    "label": "Mean error at the high-water marks",
+    "detail": "Mean absolute difference between observed and simulated peak level at the 10 marks, with the waterfront correction.",
+    "source": "data/validation.json",
+    "kind": "computed"
+   },
+   {
+    "id": "peak_flooded_area_km2",
+    "value": 2.767,
+    "unit": "km2",
+    "label": "Flooded area at the peak of Sandy",
+    "detail": "Simulated flooded area at the peak of the Hurricane Sandy replay.",
+    "source": "data/validation.json",
+    "kind": "documented"
+   },
+   {
+    "id": "damage_curve_claims",
+    "value": 1861852,
+    "unit": "claims",
+    "label": "Insurance claims behind the damage curves",
+    "detail": "NFIP claims the FloodVuln Global damage curves (1.0.0) were fitted to.",
+    "source": "data/events.json",
+    "kind": "documented"
+   },
+   {
+    "id": "data_sources",
+    "value": 10,
+    "unit": "datasets",
+    "label": "Public datasets combined",
+    "detail": "Sources listed in the model metadata: USGS 3DEP bare-earth elevation, 1 m lidar; USGS 3DEP lidar point clouds (NJ 2014, NYC 2017); USDA NAIP orthoimagery, 0.5 m; OpenStreetMap contributors (ODbL); USACE National Structure Inventory; NOAA CO-OPS 8518750 The Battery; USGS Short-Term Network, Hurricane Sandy high-water marks; NOAA Atlas 14 precipitation frequency; FEMA National Flood Hazard Layer; FloodVuln Global (Entanglix).",
+    "source": "data/meta.json",
+    "kind": "computed"
+   },
+   {
+    "id": "data_bytes",
+    "value": 12482417,
+    "unit": "bytes",
+    "label": "Model data shipped to the browser",
+    "detail": "Size of the 12 prepared data files: terrain, imagery, buildings, events and validation.",
+    "source": "data/*",
+    "kind": "computed"
+   }
+  ],
+  "series": {
+   "building_height_sources": {
+    "label": "Where each building height comes from",
+    "unit": "buildings",
+    "source": "data/buildings.json",
+    "kind": "computed",
+    "rows": [
+     {
+      "source": "Lidar point cloud",
+      "buildings": 13042
+     },
+     {
+      "source": "OpenStreetMap height tag",
+      "buildings": 44
+     },
+     {
+      "source": "Default height",
+      "buildings": 41
+     },
+     {
+      "source": "OpenStreetMap storeys",
+      "buildings": 13
+     },
+     {
+      "source": "Storeys in the structure inventory",
+      "buildings": 12
+     }
+    ]
+   },
+   "flood_growth": {
+    "label": "Flooded area and water level through the Sandy replay",
+    "unit": "km2; m NAVD88",
+    "source": "data/validation.json",
+    "kind": "documented",
+    "rows": [
+     {
+      "t_s": 1,
+      "stage_m": 1.485,
+      "area_km2": 0.0,
+      "volume_hm3": 0.0
+     },
+     {
+      "t_s": 901,
+      "stage_m": 1.575,
+      "area_km2": 0.044,
+      "volume_hm3": 0.023
+     },
+     {
+      "t_s": 1801,
+      "stage_m": 1.679,
+      "area_km2": 0.054,
+      "volume_hm3": 0.03
+     },
+     {
+      "t_s": 2700,
+      "stage_m": 1.792,
+      "area_km2": 0.071,
+      "volume_hm3": 0.04
+     },
+     {
+      "t_s": 3600,
+      "stage_m": 1.904,
+      "area_km2": 0.108,
+      "volume_hm3": 0.054
+     },
+     {
+      "t_s": 4500,
+      "stage_m": 2.028,
+      "area_km2": 0.168,
+      "volume_hm3": 0.08
+     },
+     {
+      "t_s": 5400,
+      "stage_m": 2.141,
+      "area_km2": 0.277,
+      "volume_hm3": 0.126
+     },
+     {
+      "t_s": 6300,
+      "stage_m": 2.264,
+      "area_km2": 0.419,
+      "volume_hm3": 0.202
+     },
+     {
+      "t_s": 7200,
+      "stage_m": 2.407,
+      "area_km2": 0.609,
+      "volume_hm3": 0.32
+     },
+     {
+      "t_s": 8100,
+      "stage_m": 2.561,
+      "area_km2": 0.866,
+      "volume_hm3": 0.504
+     },
+     {
+      "t_s": 9000,
+      "stage_m": 2.743,
+      "area_km2": 1.197,
+      "volume_hm3": 0.795
+     },
+     {
+      "t_s": 9900,
+      "stage_m": 2.901,
+      "area_km2": 1.496,
+      "volume_hm3": 1.166
+     },
+     {
+      "t_s": 10800,
+      "stage_m": 2.994,
+      "area_km2": 1.781,
+      "volume_hm3": 1.533
+     },
+     {
+      "t_s": 11700,
+      "stage_m": 3.043,
+      "area_km2": 2.053,
+      "volume_hm3": 1.827
+     },
+     {
+      "t_s": 12600,
+      "stage_m": 3.091,
+      "area_km2": 2.288,
+      "volume_hm3": 2.105
+     },
+     {
+      "t_s": 13500,
+      "stage_m": 3.16,
+      "area_km2": 2.47,
+      "volume_hm3": 2.417
+     },
+     {
+      "t_s": 14400,
+      "stage_m": 3.201,
+      "area_km2": 2.6,
+      "volume_hm3": 2.719
+     },
+     {
+      "t_s": 15300,
+      "stage_m": 3.218,
+      "area_km2": 2.685,
+      "volume_hm3": 2.984
+     },
+     {
+      "t_s": 16200,
+      "stage_m": 3.192,
+      "area_km2": 2.722,
+      "volume_hm3": 3.17
+     },
+     {
+      "t_s": 17100,
+      "stage_m": 3.131,
+      "area_km2": 2.719,
+      "volume_hm3": 3.229
+     },
+     {
+      "t_s": 18000,
+      "stage_m": 3.043,
+      "area_km2": 2.69,
+      "volume_hm3": 3.179
+     },
+     {
+      "t_s": 18900,
+      "stage_m": 2.926,
+      "area_km2": 2.62,
+      "volume_hm3": 3.02
+     },
+     {
+      "t_s": 19800,
+      "stage_m": 2.793,
+      "area_km2": 2.531,
+      "volume_hm3": 2.805
+     },
+     {
+      "t_s": 20700,
+      "stage_m": 2.63,
+      "area_km2": 2.411,
+      "volume_hm3": 2.551
+     },
+     {
+      "t_s": 21600,
+      "stage_m": 2.429,
+      "area_km2": 2.256,
+      "volume_hm3": 2.296
+     },
+     {
+      "t_s": 22500,
+      "stage_m": 2.215,
+      "area_km2": 2.101,
+      "volume_hm3": 2.071
+     },
+     {
+      "t_s": 23400,
+      "stage_m": 1.964,
+      "area_km2": 1.952,
+      "volume_hm3": 1.892
+     },
+     {
+      "t_s": 24300,
+      "stage_m": 1.734,
+      "area_km2": 1.855,
+      "volume_hm3": 1.767
+     },
+     {
+      "t_s": 25200,
+      "stage_m": 1.509,
+      "area_km2": 1.799,
+      "volume_hm3": 1.673
+     },
+     {
+      "t_s": 26100,
+      "stage_m": 1.303,
+      "area_km2": 1.757,
+      "volume_hm3": 1.596
+     },
+     {
+      "t_s": 27000,
+      "stage_m": 1.153,
+      "area_km2": 1.723,
+      "volume_hm3": 1.533
+     },
+     {
+      "t_s": 27900,
+      "stage_m": 1.028,
+      "area_km2": 1.694,
+      "volume_hm3": 1.478
+     },
+     {
+      "t_s": 28800,
+      "stage_m": 0.908,
+      "area_km2": 1.667,
+      "volume_hm3": 1.43
+     },
+     {
+      "t_s": 29700,
+      "stage_m": 0.801,
+      "area_km2": 1.642,
+      "volume_hm3": 1.387
+     },
+     {
+      "t_s": 30600,
+      "stage_m": 0.712,
+      "area_km2": 1.621,
+      "volume_hm3": 1.349
+     },
+     {
+      "t_s": 31500,
+      "stage_m": 0.603,
+      "area_km2": 1.598,
+      "volume_hm3": 1.315
+     },
+     {
+      "t_s": 32400,
+      "stage_m": 0.485,
+      "area_km2": 1.58,
+      "volume_hm3": 1.284
+     }
+    ]
+   }
+  }
+ },
+ "hurricane": {
+  "name": "Hurricane vulnerability model",
+  "facts": [
+   {
+    "id": "homes_inspected",
+    "value": 888168,
+    "unit": "homes",
+    "label": "Inspected homes in the loss model",
+    "detail": "Owner-occupied primary residences with a FEMA inspection, 19 storms from 2016 to 2024.",
+    "source": "data/processed/household_loss.csv",
+    "kind": "computed",
+    "headline": true
+   },
+   {
+    "id": "storms",
+    "value": 19,
+    "unit": "storms",
+    "label": "Hurricanes in the loss model",
+    "detail": "Matthew 2016, Harvey 2017, Irma 2017, Maria 2017, Florence 2018, Michael 2018, Delta 2020, Laura 2020, Sally 2020, Zeta 2020, Ida 2021, Fiona 2022, Ian 2022, Nicole 2022, Idalia 2023, Beryl 2024, Francine 2024, Helene 2024, Milton 2024.",
+    "source": "data/processed/household_loss.csv",
+    "kind": "computed",
+    "headline": true
+   },
+   {
+    "id": "buildings_observed",
+    "value": 130744,
+    "unit": "buildings",
+    "label": "Buildings with an observed outcome",
+    "detail": "Buildings in Hurricane Michael's FEMA-assessed footprint (13 counties), each recorded as damaged or not: 23,898 with a FEMA damage record, 637 of them Major or Destroyed.",
+    "source": "data/processed/fragility.csv",
+    "kind": "computed",
+    "headline": true
+   },
+   {
+    "id": "inspections_available",
+    "value": 2308297,
+    "unit": "inspections",
+    "label": "FEMA home inspections available",
+    "detail": "Owner-occupied registrations with a returned inspection in 31 disaster declarations; 932,446 were pulled (at most 60,000 per declaration).",
+    "source": "data/raw/ihp_counts.json",
+    "kind": "documented"
+   },
+   {
+    "id": "disaster_declarations",
+    "value": 31,
+    "unit": "declarations",
+    "label": "Disaster declarations covered",
+    "detail": "FEMA major disaster declarations whose home inspections were pulled for the storms in the model.",
+    "source": "data/raw/ihp_counts.json",
+    "kind": "documented"
+   },
+   {
+    "id": "verified_loss_usd",
+    "value": 4120103505,
+    "unit": "US$ of 2024",
+    "label": "FEMA-verified loss in the data",
+    "detail": "Summed FEMA-verified repair cost of the inspected homes, CPI-adjusted to 2024 dollars.",
+    "source": "data/processed/household_loss.csv",
+    "kind": "computed"
+   },
+   {
+    "id": "wind_evaluations",
+    "value": 174149221,
+    "unit": "wind evaluations",
+    "label": "Wind-field evaluations",
+    "detail": "Peak wind is the maximum over 15-minute track steps at every site: 130,744 buildings x 865 steps for Michael, plus every census block group with inspected homes x the steps of its storm.",
+    "source": "hurricanevuln/windfield.py; data/processed/*.csv",
+    "kind": "computed",
+    "headline": true
+   },
+   {
+    "id": "track_steps",
+    "value": 18787,
+    "unit": "track steps",
+    "label": "Storm positions evaluated",
+    "detail": "15-minute positions interpolated from 861 best-track fixes of the 19 storms.",
+    "source": "data/raw/hurdat2_atlantic.txt",
+    "kind": "computed"
+   },
+   {
+    "id": "best_track_fixes",
+    "value": 55524,
+    "unit": "track fixes",
+    "label": "Best-track fixes read",
+    "detail": "Six-hourly and landfall fixes of 1,988 Atlantic storms, 1851 to 2025 (NOAA HURDAT2).",
+    "source": "data/raw/hurdat2_atlantic.txt",
+    "kind": "computed"
+   },
+   {
+    "id": "block_groups",
+    "value": 35194,
+    "unit": "block groups",
+    "label": "Census block groups with inspected homes",
+    "detail": "Block groups in 482 counties and 9 states and territories.",
+    "source": "data/processed/household_loss.csv",
+    "kind": "computed"
+   },
+   {
+    "id": "damage_points",
+    "value": 95142,
+    "unit": "damage points",
+    "label": "FEMA damage assessment points",
+    "detail": "FEMA remote-sensing wind damage points; 24,837 of the 25,835 in Michael's tiles were matched to a building (median distance 3.2 m).",
+    "source": "data/raw/fema_rs_wind_points.csv; reports/fragility_matching.json",
+    "kind": "computed"
+   },
+   {
+    "id": "parcels",
+    "value": 310987,
+    "unit": "parcels",
+    "label": "Florida parcel records joined",
+    "detail": "Parcel-roll records of the Florida Panhandle counties, giving each building its own year built and use.",
+    "source": "web/bundle.json",
+    "kind": "documented"
+   },
+   {
+    "id": "structure_records",
+    "value": 156313,
+    "unit": "structure records",
+    "label": "Structure records in the assessed area",
+    "detail": "National Structure Inventory records in Michael's assessed map tiles.",
+    "source": "data/raw/nsi_structures.csv",
+    "kind": "computed"
+   },
+   {
+    "id": "fields_per_building",
+    "value": 22,
+    "unit": "fields",
+    "label": "Fields per building record",
+    "detail": "Columns of the building table: location, construction, occupancy, storeys, foundation, era, size, value, wind and outcome.",
+    "source": "data/processed/fragility.csv",
+    "kind": "computed"
+   },
+   {
+    "id": "storms_inside_range",
+    "value": 15,
+    "unit": "storms",
+    "label": "Withheld storms inside the predicted range",
+    "detail": "Of 19 storms, each predicted by a model fitted without it, the number whose mean verified loss fell inside the 80% range.",
+    "source": "web/bundle.json",
+    "kind": "computed"
+   }
+  ],
+  "series": {
+   "homes_by_storm": {
+    "label": "Inspected homes by storm",
+    "unit": "homes",
+    "source": "data/processed/household_loss.csv",
+    "kind": "computed",
+    "rows": [
+     {
+      "storm": "Matthew",
+      "year": 2016,
+      "homes": 41953,
+      "block_groups": 2619,
+      "states": 3,
+      "track_fixes": 50,
+      "track_steps": 1105,
+      "verified_loss_usd": 87724654
+     },
+     {
+      "storm": "Harvey",
+      "year": 2017,
+      "homes": 59932,
+      "block_groups": 3897,
+      "states": 1,
+      "track_fixes": 74,
+      "track_steps": 1657,
+      "verified_loss_usd": 461728481
+     },
+     {
+      "storm": "Irma",
+      "year": 2017,
+      "homes": 65518,
+      "block_groups": 9594,
+      "states": 3,
+      "track_fixes": 66,
+      "track_steps": 1393,
+      "verified_loss_usd": 82619274
+     },
+     {
+      "storm": "Maria",
+      "year": 2017,
+      "homes": 56681,
+      "block_groups": 2244,
+      "states": 1,
+      "track_fixes": 68,
+      "track_steps": 1537,
+      "verified_loss_usd": 146750652
+     },
+     {
+      "storm": "Florence",
+      "year": 2018,
+      "homes": 68367,
+      "block_groups": 2189,
+      "states": 2,
+      "track_fixes": 79,
+      "track_steps": 1849,
+      "verified_loss_usd": 244566064
+     },
+     {
+      "storm": "Michael",
+      "year": 2018,
+      "homes": 48947,
+      "block_groups": 817,
+      "states": 2,
+      "track_fixes": 38,
+      "track_steps": 865,
+      "verified_loss_usd": 230415958
+     },
+     {
+      "storm": "Delta",
+      "year": 2020,
+      "homes": 11140,
+      "block_groups": 1157,
+      "states": 1,
+      "track_fixes": 31,
+      "track_steps": 673,
+      "verified_loss_usd": 61680469
+     },
+     {
+      "storm": "Laura",
+      "year": 2020,
+      "homes": 31811,
+      "block_groups": 1245,
+      "states": 1,
+      "track_fixes": 42,
+      "track_steps": 889,
+      "verified_loss_usd": 226712324
+     },
+     {
+      "storm": "Sally",
+      "year": 2020,
+      "homes": 23704,
+      "block_groups": 1068,
+      "states": 2,
+      "track_fixes": 28,
+      "track_steps": 625,
+      "verified_loss_usd": 139136826
+     },
+     {
+      "storm": "Zeta",
+      "year": 2020,
+      "homes": 14296,
+      "block_groups": 1484,
+      "states": 3,
+      "track_fixes": 25,
+      "track_steps": 529,
+      "verified_loss_usd": 57484285
+     },
+     {
+      "storm": "Ida",
+      "year": 2021,
+      "homes": 63000,
+      "block_groups": 2609,
+      "states": 2,
+      "track_fixes": 40,
+      "track_steps": 889,
+      "verified_loss_usd": 296997538
+     },
+     {
+      "storm": "Fiona",
+      "year": 2022,
+      "homes": 30801,
+      "block_groups": 1804,
+      "states": 1,
+      "track_fixes": 61,
+      "track_steps": 1297,
+      "verified_loss_usd": 27955044
+     },
+     {
+      "storm": "Ian",
+      "year": 2022,
+      "homes": 61374,
+      "block_groups": 6456,
+      "states": 2,
+      "track_fixes": 40,
+      "track_steps": 817,
+      "verified_loss_usd": 619255821
+     },
+     {
+      "storm": "Nicole",
+      "year": 2022,
+      "homes": 2142,
+      "block_groups": 686,
+      "states": 1,
+      "track_fixes": 26,
+      "track_steps": 505,
+      "verified_loss_usd": 7577957
+     },
+     {
+      "storm": "Idalia",
+      "year": 2023,
+      "homes": 23915,
+      "block_groups": 2028,
+      "states": 2,
+      "track_fixes": 54,
+      "track_steps": 1225,
+      "verified_loss_usd": 73722936
+     },
+     {
+      "storm": "Beryl",
+      "year": 2024,
+      "homes": 56002,
+      "block_groups": 4277,
+      "states": 1,
+      "track_fixes": 57,
+      "track_steps": 1249,
+      "verified_loss_usd": 156665487
+     },
+     {
+      "storm": "Francine",
+      "year": 2024,
+      "homes": 17914,
+      "block_groups": 670,
+      "states": 1,
+      "track_fixes": 23,
+      "track_steps": 505,
+      "verified_loss_usd": 53763983
+     },
+     {
+      "storm": "Helene",
+      "year": 2024,
+      "homes": 152503,
+      "block_groups": 7900,
+      "states": 3,
+      "track_fixes": 25,
+      "track_steps": 505,
+      "verified_loss_usd": 894373409
+     },
+     {
+      "storm": "Milton",
+      "year": 2024,
+      "homes": 58168,
+      "block_groups": 6485,
+      "states": 1,
+      "track_fixes": 34,
+      "track_steps": 673,
+      "verified_loss_usd": 250972343
+     }
+    ]
+   },
+   "fragility_funnel": {
+    "label": "From raw records to the building table (Hurricane Michael)",
+    "unit": "records",
+    "source": "reports/qa_fragility.csv",
+    "kind": "documented",
+    "rows": [
+     {
+      "step": "NSI structure records in assessed tiles",
+      "records": 156313
+     },
+     {
+      "step": "FEMA remote-sensing wind damage points",
+      "records": 95142
+     },
+     {
+      "step": "unique buildings (NSI building id)",
+      "records": 137685
+     },
+     {
+      "step": "Florida parcels on the 2026 roll without a polygon (not joinable)",
+      "records": 7501
+     },
+     {
+      "step": "Florida buildings inside a parcel",
+      "records": 111946
+     },
+     {
+      "step": "Georgia buildings (no parcel roll; parcel fields unknown)",
+      "records": 22101
+     },
+     {
+      "step": "rebuilt after a damage record: attributes set to unknown",
+      "records": 1349
+     },
+     {
+      "step": "built 2019 or later with no damage record: removed (not there in 2018)",
+      "records": 6941
+     },
+     {
+      "step": "buildings in fragility table",
+      "records": 130744
+     }
+    ]
+   },
+   "loss_funnel": {
+    "label": "From inspections to the household loss table",
+    "unit": "records",
+    "source": "reports/qa_loss.csv",
+    "kind": "documented",
+    "rows": [
+     {
+      "step": "owner-occupied registrations with a returned inspection (pulled)",
+      "records": 932446
+     },
+     {
+      "step": "primary residence",
+      "records": 931539
+     },
+     {
+      "step": "located to a census block group",
+      "records": 931539
+     },
+     {
+      "step": "block group found in the Census centroid file",
+      "records": 888168
+     },
+     {
+      "step": "household loss table",
+      "records": 888168
+     }
+    ]
+   },
+   "damage_levels": {
+    "label": "Observed outcome of the Michael buildings",
+    "unit": "buildings",
+    "source": "data/processed/fragility.csv",
+    "kind": "computed",
+    "rows": [
+     {
+      "level": "No FEMA damage record",
+      "buildings": 106846
+     },
+     {
+      "level": "Affected or Minor",
+      "buildings": 23261
+     },
+     {
+      "level": "Major or Destroyed",
+      "buildings": 637
+     }
+    ]
+   }
+  }
+ },
+ "wildfire": {
+  "name": "Wildfire vulnerability model",
+  "facts": [
+   {
+    "id": "structures",
+    "value": 83900,
+    "unit": "structures",
+    "label": "Inspected structures in the model",
+    "detail": "Structures with an assessed outcome after a wildfire: 77,682 homes and 6,218 commercial, institutional and infrastructure buildings (CAL FIRE damage inspections).",
+    "source": "data/processed/dins_structures.csv",
+    "kind": "computed",
+    "headline": true
+   },
+   {
+    "id": "fires",
+    "value": 351,
+    "unit": "fires",
+    "label": "Wildfires covered",
+    "detail": "California fires from 2018 to 2025 with inspected structures, in 51 counties.",
+    "source": "data/processed/dins_structures.csv",
+    "kind": "computed",
+    "headline": true
+   },
+   {
+    "id": "structures_destroyed",
+    "value": 39781,
+    "unit": "structures",
+    "label": "Structures recorded as destroyed",
+    "detail": "Inspected structures in the band Destroyed (over 50%); the other 44,119 survived with no, light or major damage.",
+    "source": "data/processed/dins_structures.csv",
+    "kind": "computed",
+    "headline": true
+   },
+   {
+    "id": "homes",
+    "value": 77682,
+    "unit": "homes",
+    "label": "Homes inspected",
+    "detail": "Residential structures in the analysis table; 37,760 of them were destroyed.",
+    "source": "data/processed/dins_structures.csv",
+    "kind": "computed"
+   },
+   {
+    "id": "commercial_buildings",
+    "value": 6218,
+    "unit": "buildings",
+    "label": "Commercial buildings inspected",
+    "detail": "Commercial, institutional, mixed-use and infrastructure buildings in the analysis table.",
+    "source": "data/processed/dins_structures.csv",
+    "kind": "computed"
+   },
+   {
+    "id": "counties",
+    "value": 51,
+    "unit": "counties",
+    "label": "California counties with inspected structures",
+    "detail": "Counties named on the inspection records in the analysis table.",
+    "source": "data/processed/dins_structures.csv",
+    "kind": "computed"
+   },
+   {
+    "id": "records_pulled",
+    "value": 132522,
+    "unit": "inspection records",
+    "label": "Inspection records pulled",
+    "detail": "All records of the CAL FIRE damage inspection service, 38 fields each, before filtering to fires from 2018 and to buildings.",
+    "source": "data/raw/dins.csv",
+    "kind": "computed"
+   },
+   {
+    "id": "fields_per_record",
+    "value": 38,
+    "unit": "fields",
+    "label": "Fields per inspection record",
+    "detail": "Columns of the inspection record as downloaded: damage, structure type, roof, eaves, vents, siding, windows, decks, fences, year built and more. Street addresses and parcel numbers are dropped at download.",
+    "source": "data/raw/dins.csv",
+    "kind": "computed"
+   },
+   {
+    "id": "fire_years",
+    "value": 8,
+    "unit": "years",
+    "label": "Fire seasons covered",
+    "detail": "Incident years 2018 to 2025.",
+    "source": "data/processed/dins_structures.csv",
+    "kind": "computed"
+   },
+   {
+    "id": "credits_tested",
+    "value": 21,
+    "unit": "feature levels",
+    "label": "Mitigation features tested",
+    "detail": "Feature levels estimated three ways (full survey, complete records, standing homes): 8 supported, 8 contested, 5 not identifiable from post-fire surveys.",
+    "source": "data/processed/credits.json",
+    "kind": "computed",
+    "headline": true
+   },
+   {
+    "id": "credits_supported",
+    "value": 8,
+    "unit": "feature levels",
+    "label": "Mitigation features supported by the evidence",
+    "detail": "Feature levels whose effect holds across the three estimates.",
+    "source": "data/processed/credits.json",
+    "kind": "computed"
+   },
+   {
+    "id": "fires_withheld",
+    "value": 31,
+    "unit": "fires",
+    "label": "Fires withheld for testing",
+    "detail": "Each fire was predicted by a model fitted without it; the destroyed share of 26 fires fell inside the 80% range.",
+    "source": "web/bundle.json",
+    "kind": "computed"
+   },
+   {
+    "id": "out_of_sample_predictions",
+    "value": 69418,
+    "unit": "predictions",
+    "label": "Out-of-sample predictions scored",
+    "detail": "Structures scored by a model that never saw their fire.",
+    "source": "data/processed/oos_predictions.csv",
+    "kind": "computed"
+   },
+   {
+    "id": "bootstrap_replicates",
+    "value": 100,
+    "unit": "replicates",
+    "label": "Bootstrap replicates for the credits",
+    "detail": "Fire-clustered resamples behind the interval of each feature effect.",
+    "source": "data/processed/credits.json",
+    "kind": "documented"
+   },
+   {
+    "id": "homes_complete_records",
+    "value": 40980,
+    "unit": "homes",
+    "label": "Homes with complete records",
+    "detail": "Homes with every graded feature recorded; one of the three samples each credit is estimated on.",
+    "source": "data/processed/credits.json",
+    "kind": "documented"
+   }
+  ],
+  "series": {
+   "structures_by_fire": {
+    "label": "Inspected structures by fire, largest first",
+    "unit": "structures",
+    "source": "data/processed/dins_structures.csv",
+    "kind": "computed",
+    "rows": [
+     {
+      "fire": "Camp",
+      "year": 2018,
+      "structures": 18666,
+      "destroyed": 14518
+     },
+     {
+      "fire": "Eaton",
+      "year": 2025,
+      "structures": 12707,
+      "destroyed": 6280
+     },
+     {
+      "fire": "Palisades",
+      "year": 2025,
+      "structures": 10288,
+      "destroyed": 5725
+     },
+     {
+      "fire": "CZU Lightning Cmplx",
+      "year": 2020,
+      "structures": 3684,
+      "destroyed": 1106
+     },
+     {
+      "fire": "Caldor",
+      "year": 2021,
+      "structures": 3544,
+      "destroyed": 804
+     },
+     {
+      "fire": "Glass",
+      "year": 2020,
+      "structures": 3311,
+      "destroyed": 1017
+     },
+     {
+      "fire": "LNU Lightning Cmplx",
+      "year": 2020,
+      "structures": 2924,
+      "destroyed": 811
+     },
+     {
+      "fire": "Dixie",
+      "year": 2021,
+      "structures": 2460,
+      "destroyed": 872
+     },
+     {
+      "fire": "Creek",
+      "year": 2020,
+      "structures": 2406,
+      "destroyed": 587
+     },
+     {
+      "fire": "North Complex",
+      "year": 2020,
+      "structures": 2100,
+      "destroyed": 1592
+     },
+     {
+      "fire": "Woolsey",
+      "year": 2018,
+      "structures": 1581,
+      "destroyed": 1286
+     },
+     {
+      "fire": "Mountain",
+      "year": 2024,
+      "structures": 1337,
+      "destroyed": 185
+     },
+     {
+      "fire": "Carr",
+      "year": 2018,
+      "structures": 1322,
+      "destroyed": 1104
+     },
+     {
+      "fire": "Silverado",
+      "year": 2020,
+      "structures": 1288,
+      "destroyed": 3
+     },
+     {
+      "fire": "Park",
+      "year": 2024,
+      "structures": 1230,
+      "destroyed": 438
+     },
+     {
+      "fire": "Kincade",
+      "year": 2019,
+      "structures": 1211,
+      "destroyed": 185
+     },
+     {
+      "fire": "SQF Complex",
+      "year": 2020,
+      "structures": 628,
+      "destroyed": 177
+     },
+     {
+      "fire": "Bridge",
+      "year": 2024,
+      "structures": 603,
+      "destroyed": 46
+     },
+     {
+      "fire": "Franklin",
+      "year": 2024,
+      "structures": 570,
+      "destroyed": 9
+     },
+     {
+      "fire": "SCU Lightning Cmplx",
+      "year": 2020,
+      "structures": 512,
+      "destroyed": 139
+     },
+     {
+      "fire": "331 other fires",
+      "year": null,
+      "structures": 11528,
+      "destroyed": 2897
+     }
+    ]
+   },
+   "structures_by_year": {
+    "label": "Inspected structures by incident year",
+    "unit": "structures",
+    "source": "data/processed/dins_structures.csv",
+    "kind": "computed",
+    "rows": [
+     {
+      "year": 2018,
+      "fires": 35,
+      "structures": 22084,
+      "destroyed": 17276
+     },
+     {
+      "year": 2019,
+      "fires": 15,
+      "structures": 1666,
+      "destroyed": 330
+     },
+     {
+      "year": 2020,
+      "fires": 39,
+      "structures": 19788,
+      "destroyed": 6166
+     },
+     {
+      "year": 2021,
+      "fires": 31,
+      "structures": 8612,
+      "destroyed": 2269
+     },
+     {
+      "year": 2022,
+      "fires": 28,
+      "structures": 2058,
+      "destroyed": 515
+     },
+     {
+      "year": 2023,
+      "fires": 25,
+      "structures": 165,
+      "destroyed": 35
+     },
+     {
+      "year": 2024,
+      "fires": 45,
+      "structures": 5478,
+      "destroyed": 1053
+     },
+     {
+      "year": 2025,
+      "fires": 133,
+      "structures": 24049,
+      "destroyed": 12137
+     }
+    ]
+   },
+   "damage_levels": {
+    "label": "Recorded damage band",
+    "unit": "structures",
+    "source": "data/processed/dins_structures.csv",
+    "kind": "computed",
+    "rows": [
+     {
+      "level": "No damage",
+      "structures": 39676
+     },
+     {
+      "level": "Affected (up to 10%)",
+      "structures": 3397
+     },
+     {
+      "level": "Minor (10 to 25%)",
+      "structures": 721
+     },
+     {
+      "level": "Major (25 to 50%)",
+      "structures": 325
+     },
+     {
+      "level": "Destroyed (over 50%)",
+      "structures": 39781
+     }
+    ]
+   },
+   "ingestion_funnel": {
+    "label": "From the inspection service to the analysis table",
+    "unit": "records",
+    "source": "reports/qa_ingestion.csv",
+    "kind": "documented",
+    "rows": [
+     {
+      "step": "pulled from CAL FIRE DINS",
+      "records": 132522
+     },
+     {
+      "step": "hazard type = fire",
+      "records": 132520
+     },
+     {
+      "step": "coordinates inside California",
+      "records": 132520
+     },
+     {
+      "step": "incident start 2018 or later",
+      "records": 115038
+     },
+     {
+      "step": "residential, commercial or infrastructure",
+      "records": 84234
+     },
+     {
+      "step": "damage assessed (Inaccessible dropped)",
+      "records": 83900
+     },
+     {
+      "step": "analysis table",
+      "records": 83900
+     }
+    ]
+   },
+   "credit_grades": {
+    "label": "Mitigation feature levels by grade",
+    "unit": "feature levels",
+    "source": "data/processed/credits.json",
+    "kind": "computed",
+    "rows": [
+     {
+      "grade": "Supported",
+      "levels": 8
+     },
+     {
+      "grade": "Contested",
+      "levels": 8
+     },
+     {
+      "grade": "Not identifiable",
+      "levels": 5
+     }
+    ]
+   }
+  }
+ }
+}

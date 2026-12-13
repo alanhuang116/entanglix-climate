@@ -13,14 +13,16 @@ export const SITE = {
   location: "Atlanta, Georgia, USA",
   /** demo requests are posted here (FormSubmit relays them to the mailbox; the first post triggers a one-time activation email) */
   formEndpoint: "https://formsubmit.co/ajax/info@entanglix.tech",
-  /** the existing public FloodTwin; replaced by the in-site Scenario Lab when it ships */
+  /** FloodTwin: the earlier public build until the finance edition in public/floodtwin ships, then asset("floodtwin/") */
   floodTwinUrl: "https://alanhuang116.github.io/floodtwin/",
+  /** the flood product page; empty until it ships, then asset("flood/") */
+  floodPageUrl: "",
 };
 
 export type Peril = "flood" | "hurricane" | "wildfire";
 
-export const PERILS: Record<Peril, { label: string; color: string; soft: string }> = {
-  flood: { label: "Flood", color: "var(--flood)", soft: "rgba(47, 212, 245, 0.16)" },
-  hurricane: { label: "Hurricane", color: "var(--hurricane)", soft: "rgba(142, 132, 255, 0.18)" },
-  wildfire: { label: "Wildfire", color: "var(--wildfire)", soft: "rgba(255, 122, 61, 0.18)" },
+export const PERILS: Record<Peril, { label: string; color: string }> = {
+  flood: { label: "Flood", color: "var(--flood)" },
+  hurricane: { label: "Hurricane", color: "var(--hurricane)" },
+  wildfire: { label: "Wildfire", color: "var(--wildfire)" },
 };

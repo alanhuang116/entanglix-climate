@@ -1,0 +1,113 @@
+/* Entanglix Climate Intelligence: brand tokens and fonts.
+   One file for the site and for the static apps under /floodtwin, /stormtwin and /firetwin.
+   Theme:  <html data-theme="dark|light">       (white version is the default)
+   Type:   <html data-type="sans|serif">        (headline face; sans is the default)
+   Names are stable. Values may change. */
+
+@font-face {
+  font-family: "ECI Sans";
+  src: url("./fonts/hanken-grotesk.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ECI Serif";
+  src: url("./fonts/source-serif-4.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ECI Mono";
+  src: url("./fonts/geist-mono.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-sans: "ECI Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "ECI Mono", ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+  --font-display: var(--font-sans);
+  --display-weight: 500;
+  --display-tracking: -0.04em;
+  --radius: 14px;
+  --radius-sm: 8px;
+}
+[data-type="serif"] {
+  --font-display: "ECI Serif", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --display-weight: 400;
+  --display-tracking: -0.024em;
+}
+
+/* ───────── White version (the default) ───────── */
+:root,
+[data-theme="light"],
+.on-light,
+[data-theme="dark"] .on-light {
+  color-scheme: light;
+  --bg: #fbfaf7;
+  --bg-2: #f3f1eb;
+  --panel: #ffffff;
+  --panel-2: #f7f6f1;
+  --line: #e4e1d8;
+  --line-2: #c9c5b8;
+  --fg: #111110;
+  --fg-2: #4a4944;
+  --fg-3: #75736b;
+  --accent: #86652a;
+  --accent-fg: #ffffff;
+  --ink: #111110;
+  --ink-fg: #ffffff;
+  --flood: #245bab;
+  --hurricane: #0f8774;
+  --wildfire: #c95b0a;
+  --loss: #c23a35;
+  --gain: #1c7f4c;
+  --warn: #a8740a;
+  --flood-1: #e1ecfc; --flood-2: #c0d6f6; --flood-3: #9bbdee; --flood-4: #75a0df; --flood-5: #4f80ca; --flood-6: #2a5fab; --flood-7: #114081;
+  --hurricane-1: #ddf0ea; --hurricane-2: #b8ded3; --hurricane-3: #8cc9b8; --hurricane-4: #5cb19b; --hurricane-5: #1d957d; --hurricane-6: #00755d; --hurricane-7: #00533f;
+  --wildfire-1: #fae7dd; --wildfire-2: #f1cbb8; --wildfire-3: #e6ac8e; --wildfire-4: #d48a63; --wildfire-5: #bb6637; --wildfire-6: #9b4200; --wildfire-7: #722700;
+  --shadow-1: 0 1px 2px rgba(17, 17, 16, 0.04);
+  --shadow-2: 0 1px 2px rgba(17, 17, 16, 0.05), 0 28px 56px -32px rgba(17, 17, 16, 0.28);
+}
+
+/* ───────── Black version ───────── */
+[data-theme="dark"],
+.on-dark,
+[data-theme="light"] .on-dark {
+  color-scheme: dark;
+  /* surfaces, from the page plane upward */
+  --bg: #0a0a0a;
+  --bg-2: #101010;
+  --panel: #151514;
+  --panel-2: #1c1c1a;
+  --line: #262624;
+  --line-2: #3b3b37;
+  /* text */
+  --fg: #f5f4f0;
+  --fg-2: #b8b6ae;
+  --fg-3: #8b8982;
+  /* brand accent: champagne, used sparingly */
+  --accent: #c9b07a;
+  --accent-fg: #0a0a0a;
+  /* solid button */
+  --ink: #f5f4f0;
+  --ink-fg: #0a0a0a;
+  /* one colour per peril (checked as a set for colour-blind separation on this surface) */
+  --flood: #588cda;
+  --hurricane: #45b395;
+  --wildfire: #df823e;
+  /* financial meaning */
+  --loss: #ee6f66;
+  --gain: #4fc08d;
+  --warn: #e0b24a;
+  /* one-hue ramps for magnitude: 1 sits next to the surface, 7 is the strongest */
+  --flood-1: #18273c; --flood-2: #223b5f; --flood-3: #2f5286; --flood-4: #426fb1; --flood-5: #5a8dd7; --flood-6: #82b0f3; --flood-7: #b6d6ff;
+  --hurricane-1: #0f2d25; --hurricane-2: #0d4439; --hurricane-3: #076150; --hurricane-4: #12816b; --hurricane-5: #30a188; --hurricane-6: #68c2ab; --hurricane-7: #a8e3d2;
+  --wildfire-1: #381f12; --wildfire-2: #572e17; --wildfire-3: #7c401e; --wildfire-4: #a3572c; --wildfire-5: #c87243; --wildfire-6: #e7986f; --wildfire-7: #fec6aa;
+  /* depth */
+  --shadow-1: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+  --shadow-2: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 30px 70px -40px rgba(0, 0, 0, 0.9);
+}

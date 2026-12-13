@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { clamp, int, lerp, pct } from "@/lib/format";
 import { asset } from "@/lib/site";
-import { MetricRow, Skeleton, Tag, useJson, type Metric } from "./parts";
+import { Panel, Skeleton, Tag, useJson, useOnScreen, type Metric } from "./parts";
 
 /** public/data/hero/wildfire.json, written by tools/build_hero_wildfire.py from the fitted wildfire model. */
 type WildfireData = {
@@ -17,13 +17,13 @@ type WildfireData = {
   perimeter?: number[][][];
 };
 
-/** Sequential ramp for the share of structures destroyed: standing (slate) to lost (ember). */
+/** Ramp for the share of structures destroyed: standing (neutral grey) through the wildfire hue to pale ember. */
 const RAMP: [number, number, number][] = [
-  [92, 108, 128],
-  [140, 86, 58],
-  [217, 84, 30],
-  [255, 138, 61],
-  [255, 221, 150],
+  [118, 117, 112],
+  [146, 84, 48],
+  [200, 114, 67],
+  [223, 130, 62],
+  [254, 208, 176],
 ];
 function fireColor(p: number, alpha: number): string {
   const k = clamp(p, 0, 1) * (RAMP.length - 1);
@@ -35,8 +35,9 @@ function fireColor(p: number, alpha: number): string {
 
 type Mode = "observed" | "model";
 
-export default function WildfireView({ active }: { active: boolean }) {
+export default function WildfireView() {
   const data = useJson<WildfireData>("data/hero/wildfire.json");
+  const [ref, active] = useOnScreen<HTMLElement>("120px");
   const canvas = useRef<HTMLCanvasElement | null>(null);
   const img = useRef<HTMLImageElement | null>(null);
   const [mode, setMode] = useState<Mode>("model");
@@ -59,10 +60,14 @@ export default function WildfireView({ active }: { active: boolean }) {
   useEffect(() => {
     if (!active || touched || !data || mode !== "model") return;
     let raf = 0;
+    let n = 0;
     const t0 = performance.now();
     const tick = (now: number) => {
-      const ph = ((now - t0) / 1000 / 11) % 1;
-      setShare(0.5 - 0.5 * Math.cos(ph * Math.PI * 2));
+      n += 1;
+      if (n % 2 === 0) {
+        const ph = ((now - t0) / 1000 / 11) % 1;
+        setShare(0.5 - 0.5 * Math.cos(ph * Math.PI * 2));
+      }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
@@ -92,16 +97,19 @@ export default function WildfireView({ active }: { active: boolean }) {
       const X = (lon: number) => ox + (lon - w) * kx * scale;
       const Y = (lat: number) => oy + (n - lat) * scale;
 
-      ctx.fillStyle = "#0a0d13";
+      ctx.fillStyle = "#0b0b0b";
       ctx.fillRect(0, 0, W, H);
       if (img.current) {
         const [hw, hs, he, hn] = data.hillshade.bbox;
-        ctx.globalAlpha = 0.95;
+        // the hillshade is drawn in grey only, so the picture carries one hue: the fire
+        ctx.filter = "grayscale(1)";
+        ctx.globalAlpha = 0.9;
         ctx.drawImage(img.current, X(hw), Y(hn), X(he) - X(hw), Y(hs) - Y(hn));
         ctx.globalAlpha = 1;
+        ctx.filter = "none";
       }
       if (data.perimeter) {
-        ctx.strokeStyle = "rgba(255,180,120,0.5)";
+        ctx.strokeStyle = "rgba(245,244,240,0.5)";
         ctx.lineWidth = 1;
         ctx.setLineDash([4, 4]);
         for (const ring of data.perimeter) {
@@ -126,7 +134,7 @@ export default function WildfireView({ active }: { active: boolean }) {
       const gap = Math.min(1, cw * 0.12);
       for (const c of data.cells.rows) {
         const p = mode === "observed" ? c[iObs] / c[iN] : lerp(c[iBase], c[iHard], share) / c[iN];
-        ctx.fillStyle = fireColor(p, 0.9);
+        ctx.fillStyle = fireColor(p, 0.92);
         ctx.fillRect(X(c[iLon]) - cw / 2 + gap / 2, Y(c[iLat]) - ch / 2 + gap / 2, cw - gap, ch - gap);
       }
     };
@@ -142,77 +150,76 @@ export default function WildfireView({ active }: { active: boolean }) {
     const exp = lerp(t.exp_base, t.exp_hardened, mode === "model" ? share : 0);
     const avoided = t.exp_base - exp;
     return [
-      { label: "Inspected", value: int(t.n), sub: "structures, CAL FIRE inspections" },
+      { label: "Inspected", value: int(t.n), sub: "structures, CAL FIRE" },
       { label: "Observed destroyed", value: int(t.obs_destroyed), sub: `${pct(t.obs_destroyed / t.n)} of inspected` },
       {
         label: "Modelled destroyed",
         value: int(exp),
-        sub: mode === "model" && share > 0.005 ? `with ${pct(share)} of homes hardened` : "homes as built",
+        sub: mode === "model" && share > 0.005 ? `${pct(share)} of homes hardened` : "homes as built",
         tone: "loss",
       },
-      { label: "Avoided", value: int(avoided), sub: `${pct(avoided / t.exp_base)} fewer structures lost`, tone: "gain" },
+      { label: "Avoided", value: int(avoided), sub: `${pct(avoided / t.exp_base)} fewer lost`, tone: "gain" },
     ];
   }, [data, mode, share]);
 
   const fill = `${(share * 100).toFixed(1)}%`;
   return (
-    <>
-      <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#070a10]">
-        <canvas ref={canvas} className="absolute inset-0 h-full w-full" aria-label="Camp Fire: share of structures destroyed by 250 metre cell, Paradise, California" />
-        {!data && <Skeleton label={data === undefined ? "Map unavailable" : "Loading map"} />}
-        <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-          <Tag>
-            <span className="dot" /> Camp Fire · 8 Nov 2018
-          </Tag>
-          <Tag className="hidden sm:inline-flex">Paradise, California</Tag>
-        </div>
-        <div className="absolute right-3 top-3 flex rounded-lg border border-white/12 bg-black/55 p-0.5 backdrop-blur-md">
-          {(["observed", "model"] as Mode[]).map((m) => (
-            <button
-              key={m}
-              type="button"
-              onClick={() => {
-                setMode(m);
-                if (m === "observed") setTouched(true);
-              }}
-              aria-pressed={mode === m}
-              className={`mono rounded-md px-2.5 py-1 text-[10.5px] tracking-[0.04em] transition ${
-                mode === m ? "bg-white/15 text-white" : "text-white/55 hover:text-white"
-              }`}
-            >
-              {m === "observed" ? "Observed" : "Model"}
-            </button>
-          ))}
-        </div>
-        <div className="absolute bottom-3 left-3">
-          <Tag>
-            <span className="inline-block h-2 w-10 rounded-sm" style={{ background: "linear-gradient(90deg,#5c6c80,#d9541e,#ffdd96)" }} />
-            share of structures destroyed · 250 m cells
-          </Tag>
-        </div>
+    <Panel
+      innerRef={ref}
+      peril="Wildfire"
+      color="var(--wildfire)"
+      event="Camp Fire · 8 Nov 2018"
+      metrics={metrics}
+      controls={
+        <>
+          <div className="mono w-[120px] shrink-0 whitespace-nowrap text-[11px] text-fg-2">
+            Hardened <span className="num text-fg">{pct(mode === "model" ? share : 0)}</span>
+          </div>
+          <input
+            type="range"
+            className="range"
+            min={0}
+            max={1}
+            step={0.01}
+            value={mode === "model" ? share : 0}
+            onChange={(e) => {
+              setTouched(true);
+              setMode("model");
+              setShare(+e.target.value);
+            }}
+            style={{ ["--fill" as string]: mode === "model" ? fill : "0%" }}
+            aria-label="Share of homes hardened"
+          />
+        </>
+      }
+    >
+      <canvas ref={canvas} className="absolute inset-0 h-full w-full" aria-label="Camp Fire: share of structures destroyed by 250 metre cell, Paradise, California" />
+      {!data && <Skeleton label={data === undefined ? "Map unavailable" : "Loading map"} />}
+      <div className="absolute left-2.5 top-2.5">
+        <Tag>Paradise, California</Tag>
       </div>
-      <MetricRow metrics={metrics} />
-      <div className="flex items-center gap-3.5 border-t border-white/[0.08] px-4 py-2.5 sm:px-[18px]">
-        <div className="mono w-[124px] shrink-0 text-[11.5px] text-white/85">
-          Homes hardened <span className="num text-white">{pct(mode === "model" ? share : 0)}</span>
-        </div>
-        <input
-          type="range"
-          className="range"
-          min={0}
-          max={1}
-          step={0.01}
-          value={mode === "model" ? share : 0}
-          onChange={(e) => {
-            setTouched(true);
-            setMode("model");
-            setShare(+e.target.value);
-          }}
-          style={{ ["--fill" as string]: mode === "model" ? fill : "0%" }}
-          aria-label="Share of homes hardened"
-        />
-        <div className="mono hidden shrink-0 text-[11px] text-white/45 sm:block">supported credits only</div>
+      <div className="absolute right-2.5 top-2.5 flex rounded-md border border-white/15 bg-[rgba(10,10,10,0.72)] p-0.5">
+        {(["observed", "model"] as Mode[]).map((m) => (
+          <button
+            key={m}
+            type="button"
+            onClick={() => {
+              setMode(m);
+              if (m === "observed") setTouched(true);
+            }}
+            aria-pressed={mode === m}
+            className={`mono rounded px-2 py-0.5 text-[10px] tracking-[0.04em] transition ${mode === m ? "bg-white/20 text-white" : "text-white/60 hover:text-white"}`}
+          >
+            {m === "observed" ? "Observed" : "Model"}
+          </button>
+        ))}
       </div>
-    </>
+      <div className="absolute bottom-2.5 left-2.5">
+        <Tag>
+          <span className="inline-block h-1.5 w-9 rounded-sm" style={{ background: "linear-gradient(90deg,#767570,#c87243,#fed0b0)" }} />
+          share destroyed · 250 m cells
+        </Tag>
+      </div>
+    </Panel>
   );
 }

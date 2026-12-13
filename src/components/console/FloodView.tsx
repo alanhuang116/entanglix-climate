@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { clamp, int, interp, usd } from "@/lib/format";
 import { asset } from "@/lib/site";
-import { MetricRow, Skeleton, Tag, Transport, useJson, type Metric } from "./parts";
+import { Panel, Skeleton, Tag, Transport, useJson, useOnScreen, type Metric } from "./parts";
 
 /** public/data/hero/flood.json, written by tools/capture_floodtwin.mjs from a FloodTwin run. */
 type FloodData = {
@@ -18,29 +18,29 @@ type FloodData = {
     clock: string[];
     level_m?: number[];
     bldg_wet?: number[];
-    bldg_aboveff?: number[];
     loss_usd?: number[];
-    book_flooded?: number[];
-    book_loss_usd?: number[];
     book_ltv100?: number[];
   };
 };
 
 const M_TO_FT = 3.28084;
 
-export default function FloodView({ active }: { active: boolean }) {
+export default function FloodView() {
   const data = useJson<FloodData>("data/hero/flood.json");
+  const [ref, active] = useOnScreen<HTMLElement>("120px");
   const video = useRef<HTMLVideoElement | null>(null);
   const [vt, setVt] = useState(0);
   const [playing, setPlaying] = useState(true);
 
-  // follow the video clock; the metrics below are read off the model series at that time
+  // follow the video clock; the figures below are read off the model series at that time
   useEffect(() => {
     if (!active) return;
     let raf = 0;
+    let n = 0;
     const tick = () => {
       const v = video.current;
-      if (v) setVt(v.currentTime);
+      n += 1;
+      if (v && n % 3 === 0) setVt(v.currentTime);
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
@@ -76,69 +76,53 @@ export default function FloodView({ active }: { active: boolean }) {
     const wet = at(s?.bldg_wet);
     const loss = at(s?.loss_usd);
     const ltv = at(s?.book_ltv100);
-    const bookLoss = at(s?.book_loss_usd);
-    const out: Metric[] = [
+    return [
       { label: "Water level", value: level == null ? "–" : `${(level * M_TO_FT).toFixed(1)} ft`, sub: "at The Battery, NAVD88" },
       { label: "Buildings flooded", value: wet == null ? "–" : int(wet), sub: "water at the walls" },
       { label: "Expected loss", value: loss == null ? "–" : usd(loss), sub: "structure and contents", tone: "loss" },
+      {
+        label: "Loans over 100% LTV",
+        value: ltv == null ? "–" : int(ltv),
+        sub: data?.book ? `of ${int(data.book.n)} in a sample book` : "sample mortgage book",
+        tone: "loss",
+      },
     ];
-    if (ltv != null) {
-      out.push({
-        label: "Loans > 100% LTV",
-        value: int(ltv),
-        sub: data?.book ? `of ${int(data.book.n)} in a sample mortgage book` : "sample mortgage book",
-        tone: "accent",
-      });
-    } else if (bookLoss != null) {
-      out.push({ label: "Mortgage book loss", value: usd(bookLoss), sub: "sample mortgage book", tone: "accent" });
-    } else {
-      const ff = at(s?.bldg_aboveff);
-      out.push({ label: "Above first floor", value: ff == null ? "–" : int(ff), sub: "buildings", tone: "accent" });
-    }
-    return out;
   }, [at, s, data]);
 
   return (
-    <>
-      <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#070a10]">
-        {data ? (
-          <video
-            ref={video}
-            className="absolute inset-0 h-full w-full object-cover"
-            poster={data.video.poster ? asset(data.video.poster) : undefined}
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            aria-label={`${data.event} replay over ${data.place}, rendered from the flood model`}
-          >
-            {data.video.webm && <source src={asset(data.video.webm)} type="video/webm" />}
-            <source src={asset(data.video.mp4)} type="video/mp4" />
-          </video>
-        ) : (
-          <Skeleton label={data === undefined ? "Replay unavailable" : "Loading replay"} />
-        )}
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(5,7,11,0.5)_0%,transparent_22%,transparent_70%,rgba(5,7,11,0.55)_100%)]" />
-        <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-          <Tag>
-            <span className="dot dot-live" /> Hurricane Sandy · replay
-          </Tag>
-          <Tag className="hidden sm:inline-flex">Hoboken, NJ · Manhattan West Side</Tag>
-        </div>
-        <div className="absolute bottom-3 right-3">
-          <Tag>4 m shallow-water model · solved on GPU</Tag>
-        </div>
+    <Panel
+      innerRef={ref}
+      peril="Flood"
+      color="var(--flood)"
+      event="Hurricane Sandy · 29 Oct 2012"
+      metrics={metrics}
+      controls={
+        <Transport playing={playing} onToggle={() => setPlaying((p) => !p)} value={clamp(vt, 0, dur)} max={dur} onSeek={seek} left={<>29 Oct · {clock}</>} />
+      }
+    >
+      {data ? (
+        <video
+          ref={video}
+          className="absolute inset-0 h-full w-full object-cover"
+          poster={data.video.poster ? asset(data.video.poster) : undefined}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-label={`${data.event} replay over ${data.place}, rendered from the flood model`}
+        >
+          {data.video.webm && <source src={asset(data.video.webm)} type="video/webm" />}
+          <source src={asset(data.video.mp4)} type="video/mp4" />
+        </video>
+      ) : (
+        <Skeleton label={data === undefined ? "Replay unavailable" : "Loading replay"} />
+      )}
+      <div className="absolute left-2.5 top-2.5">
+        <Tag>Hoboken, NJ · Manhattan West Side</Tag>
       </div>
-      <MetricRow metrics={metrics} />
-      <Transport
-        playing={playing}
-        onToggle={() => setPlaying((p) => !p)}
-        value={clamp(vt, 0, dur)}
-        max={dur}
-        onSeek={seek}
-        left={<>29 Oct · {clock}</>}
-        right="storm clock, EDT"
-      />
-    </>
+      <div className="absolute bottom-2.5 left-2.5">
+        <Tag>4 m shallow-water model, solved on GPU</Tag>
+      </div>
+    </Panel>
   );
 }
