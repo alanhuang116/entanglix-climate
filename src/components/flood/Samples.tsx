@@ -98,7 +98,7 @@ function LossCurve({ z, rps }: { z: Zip; rps: number[] }) {
           <text key={rp} x={x(rp)} y={H - m.b + 15} textAnchor={i === rps.length - 1 ? "end" : "middle"} fontSize="10.5">
             {int(rp)}
           </text>
-        )),
+          ),
         )}
         <text x={(m.l + W - m.r) / 2} y={H - 4} textAnchor="middle" fontSize="10.5">
           Return period, years
