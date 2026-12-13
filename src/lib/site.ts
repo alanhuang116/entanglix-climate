@@ -15,8 +15,8 @@ export const SITE = {
   formEndpoint: "https://formsubmit.co/ajax/info@entanglix.tech",
   /** FloodTwin: the earlier public build until the finance edition in public/floodtwin ships, then asset("floodtwin/") */
   floodTwinUrl: "https://alanhuang116.github.io/floodtwin/",
-  /** the flood product page; empty until it ships, then asset("flood/") */
-  floodPageUrl: "",
+  /** the flood product page */
+  floodPageUrl: asset("flood/"),
 };
 
 export type Peril = "flood" | "hurricane" | "wildfire";

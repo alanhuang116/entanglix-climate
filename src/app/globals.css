@@ -280,6 +280,9 @@
   /* segmented control */
   .seg {
     display: inline-flex;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
     padding: 3px;
     gap: 2px;
     border: 1px solid var(--line);

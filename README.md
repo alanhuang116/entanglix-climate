@@ -19,17 +19,37 @@ node tools/serve.mjs   # preview out/ at http://localhost:8790 (supports HTTP Ra
 
 Node 20 or later. Tailwind is pinned to 4.2.2 because later releases need Node 22 to build.
 
+## Design system
+
+`public/brand/brand.css` holds the colours, the fonts and the data ramps as CSS variables. The site and the
+static apps (FloodTwin) link the same file, so they cannot drift apart.
+
+- Two versions: white (the default) and black. `<html data-theme="light|dark">`; the choice is read from
+  `?theme=`, then from the last visit.
+- Headline face: sans (the default) or serif, `<html data-type="sans|serif">`, read from `?type=`.
+- Fonts are self-hosted in `public/brand/fonts` (Hanken Grotesk, Source Serif 4, Geist Mono, all under the SIL
+  Open Font License; the licence files sit beside them).
+- The three peril colours were checked as a set for colour-blind separation on both surfaces.
+- `src/app/globals.css` maps the variables to Tailwind utilities and defines the components.
+
 ## Layout
 
 ```
-src/app/                     layout, page, global styles (design tokens in globals.css)
-src/components/              Nav, Hero, Footer, Logo, CountUp, Reveal
-src/components/console/      the scenario console in the hero: flood, hurricane and wildfire views
-src/components/sections/     Statement + Chain, Perils, Lab, Solutions, Evidence, Delivery, Contact
+src/app/                     layout, home page, global styles
+src/app/flood/               the flood product page
+src/components/              Nav, Hero, Footer, Logo, Theme (version switch), CountUp, Reveal
+src/components/console/      the three live panels in the hero: flood, hurricane and wildfire
+src/components/sections/     Overview + Chain, Products, Clients, Scale, Lab, Evidence, Delivery, Contact
+src/components/flood/        the state and county map, the sample ZIP-code reports
+src/components/viz/          shared chart pieces: hover readout, legend key, data table, small charts
 src/lib/                     site constants, number formatting, the hurricane wind field (holland.ts)
 src/data/home.json           headline figures, sample tables and validation series (built by tools/)
-public/data/hero/            data behind the console and the Lab comparison (built by tools/)
+src/data/scale.json          how much data and computation sits behind each product (built by tools/)
+public/brand/                tokens, fonts, the contour-line motif
+public/data/hero/            data behind the hero panels and the Lab comparison (built by tools/)
+public/data/flood/           state and county results, six sample ZIP codes, map boundaries (built by tools/)
 public/media/                replay video, stills, terrain
+public/floodtwin/            FloodTwin, finance and insurance edition (a static app)
 tools/                       scripts that build the data and media from the product repositories
 ```
 
@@ -40,6 +60,9 @@ Nothing on the site is typed in by hand. Each figure is read from a product outp
 | Script | Reads | Writes |
 |---|---|---|
 | `build_home_data.py` | flood product outputs, FloodTwin validation, hurricane and wildfire model bundles | `src/data/home.json` |
+| `build_scale_data.py` | the data files, logs and documentation of the four products | `src/data/scale.json` |
+| `build_us_albers.mjs` | Census 2023 cartographic boundaries | `public/data/flood/us-albers-10m.json` |
+| `build_flood_data.py` | building-level flood results, the boundary file | `public/data/flood/states.json`, `counties.json`, `samples.json` |
 | `capture_floodtwin.mjs` | the FloodTwin web app, run in Chrome on a real GPU | `public/media/hero/flood-sandy.*`, `public/media/lab/*`, `public/data/hero/flood*.json` |
 | `build_hero_hurricane.py` | HurricaneVuln package, fitted model and building table | `public/data/hero/hurricane.json`, hurricane part of `curves.json` |
 | `build_hero_wildfire.py` | WildfireVuln package, fitted model and inspection table, 3DEP elevation | `public/data/hero/wildfire.json`, `public/media/hero/camp-hillshade.webp`, wildfire part of `curves.json` |
@@ -47,7 +70,8 @@ Nothing on the site is typed in by hand. Each figure is read from a product outp
 The scripts expect the source projects next to this one (`../flood-risk-atlas`, `../floodtwin`,
 `../hurricanevuln`, `../wildfirevuln`) or their locations in the environment variables named in each script's
 header. Only aggregates are written: no building-level records, no grid cell with fewer than five structures and
-no model coefficients.
+no model coefficients. The flood results are published by state and county; ZIP-code records are published for
+six sample ZIP codes only, and the full table is licensed.
 
 ## Deployment
 
