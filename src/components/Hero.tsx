@@ -4,8 +4,6 @@ import { asset } from "@/lib/site";
 import Console from "./console/Console";
 import CountUp from "./CountUp";
 
-const audiences = ["Mortgage lenders and servicers", "Insurers and reinsurers", "Investors and risk teams"];
-
 const lossEvaluations = scale.flood.facts.find((f) => f.id === "loss_evaluations")?.value ?? 0;
 
 export default function Hero() {
@@ -21,7 +19,7 @@ export default function Hero() {
       <div aria-hidden className="contours inset-x-0 top-0 h-[760px]" style={{ ["--contours" as string]: `url(${asset("brand/contours.svg")})` }} />
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[360px] h-[400px] bg-gradient-to-b from-transparent to-bg" />
 
-      <div className="wrap relative pb-14 pt-14 lg:pb-20 lg:pt-20">
+      <div className="wrap relative pt-14 lg:pt-20">
         <span className="eyebrow eyebrow-rule">Physical climate risk for finance and insurance</span>
 
         {/* The two words that stay lit spell the name of the business: Climate Intelligence. */}
@@ -49,24 +47,11 @@ export default function Hero() {
             </a>
           </div>
         </div>
+      </div>
 
-        <div className="mt-14 lg:mt-16">
-          <div className="mb-4 flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
-            <span className="eyebrow flex items-center gap-2.5">
-              <span className="dot dot-live" style={{ ["--dot" as string]: "var(--gain)" }} />
-              Scenario console · three real events, replayed from the models
-            </span>
-            <ul className="flex flex-wrap gap-x-5 gap-y-1">
-              {audiences.map((a) => (
-                <li key={a} className="text-[12.5px] text-fg-3">
-                  {a}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <Console />
-          <p className="caption mt-4">Every frame and figure in the console comes from a model run of a real event. Drag a timeline or the hardening slider.</p>
-        </div>
+      {/* the three live panels run wider than the text column, so the pictures have room */}
+      <div className="relative mx-auto mt-12 w-full max-w-[1800px] px-5 pb-14 sm:px-8 lg:mt-14 lg:pb-20">
+        <Console />
       </div>
 
       <div className="band-alt relative">

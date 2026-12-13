@@ -104,7 +104,6 @@ function Flow() {
     <div ref={ref} className="card-raised mt-12 overflow-hidden lg:mt-16">
       <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-3.5 sm:px-7">
         <h3 className="text-[14px] font-semibold tracking-[-0.01em] text-fg">From climate science to financial intelligence</h3>
-        <span className="eyebrow hidden sm:block">Select a step</span>
       </div>
 
       <div className="px-5 pb-6 pt-7 sm:px-7">

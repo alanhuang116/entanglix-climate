@@ -328,9 +328,8 @@ export default function Lab() {
               labelAfter={wall ? `Defended, crest ${crestFt} ft` : "Defended"}
             />
             <p className="caption mt-3">
-              FloodTwin, Hoboken and Manhattan&apos;s West Side at the peak of Hurricane Sandy{wall ? ` (${wall.clock} on 29 October 2012)` : ""}. Both frames are
-              model runs of the same storm. The defended run adds a wall along the waterfront and a line along the rail yard; the line is an illustrative
-              alignment, not a surveyed one. Drag the handle to compare.
+              Hoboken and Manhattan&apos;s West Side at the peak of Hurricane Sandy{wall ? `, ${wall.clock} on 29 October 2012` : ""}: two model runs of the
+              same storm. The rail-yard line is an illustrative alignment.
             </p>
           </Reveal>
 
@@ -395,7 +394,6 @@ export default function Lab() {
                   Launch FloodTwin
                 </Launch>
               </div>
-              <p className="caption mt-3 text-center">Opens the simulation. Best on a computer with a dedicated graphics card.</p>
             </div>
           </Reveal>
         </div>

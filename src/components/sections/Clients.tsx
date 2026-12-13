@@ -338,7 +338,6 @@ export default function Clients() {
             <div className="card-raised overflow-hidden lg:col-span-6">
               <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3.5 sm:px-6">
                 <h3 className="text-[14px] font-semibold tracking-[-0.01em] text-fg">{client.previewTitle}</h3>
-                <span className="eyebrow hidden sm:block">Model output</span>
               </div>
               <div className="p-5 sm:p-6">{previews[client.id]}</div>
             </div>

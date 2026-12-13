@@ -158,7 +158,7 @@ export default function Chain() {
               style={{ ["--fill" as string]: `${((depth - X_MIN) / (X_MAX - X_MIN)) * 100}%` }}
               aria-label="Water depth above the first floor, in feet"
             />
-            <p className="caption mt-3">Drag the water level. This is where most flood models stop.</p>
+            <p className="caption mt-3">This is where most flood models stop.</p>
           </Step>
 
           <Step n="02" title="Damage: how bad">

@@ -61,10 +61,10 @@ export function Panel({
 }) {
   return (
     <article ref={innerRef} className="card-raised flex min-w-0 flex-col overflow-hidden">
-      <header className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
+      <header className="flex items-center justify-between gap-3 border-b border-line px-5 py-3.5">
         <span className="flex items-center gap-2.5">
           <span className="key" style={{ ["--key" as string]: color }} />
-          <span className="text-[14px] font-semibold tracking-[-0.01em] text-fg">{peril}</span>
+          <span className="text-[16px] font-semibold tracking-[-0.015em] text-fg">{peril}</span>
         </span>
         <span className="flex min-w-0 items-center gap-3">
           <span className="mono truncate text-[10.5px] tracking-[0.04em] text-fg-3">{event}</span>
@@ -82,10 +82,10 @@ export function Panel({
           )}
         </span>
       </header>
-      <div className="viewport aspect-[16/10] w-full">{children}</div>
+      <div className="viewport aspect-[4/3] w-full">{children}</div>
       <dl className="grid grid-cols-2">
         {metrics.map((m, i) => (
-          <div key={m.label} className={`min-w-0 border-t border-line px-4 py-3 ${i % 2 === 1 ? "border-l" : ""}`}>
+          <div key={m.label} className={`min-w-0 border-t border-line px-5 py-4 ${i % 2 === 1 ? "border-l" : ""}`}>
             <dt className="metric-label flex items-center gap-1.5">
               {m.tone && <span className="dot" style={{ ["--dot" as string]: m.tone === "loss" ? "var(--loss)" : "var(--gain)" }} />}
               <span className="truncate">{m.label}</span>
@@ -95,7 +95,7 @@ export function Panel({
           </div>
         ))}
       </dl>
-      <div className="mt-auto flex h-[46px] items-center gap-3 border-t border-line px-4">{controls}</div>
+      <div className="mt-auto flex h-[52px] items-center gap-3 border-t border-line px-5">{controls}</div>
     </article>
   );
 }
