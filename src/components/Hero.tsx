@@ -32,7 +32,7 @@ export default function Hero() {
 
         <div className="mt-9 grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16">
           <p className="lede max-w-[40rem]">
-            <strong className="font-medium text-fg">Climate intelligence</strong> is flood, hurricane and wildfire risk for every property, delivered in the
+            <strong className="font-medium text-fg">Climate intelligence</strong> is flood, hurricane and wildfire risk for every building, delivered in the
             terms credit and underwriting teams use: expected loss, tail loss and loan-to-value after the event.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row">

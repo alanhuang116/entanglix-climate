@@ -4,7 +4,7 @@ import "./globals.css";
 
 const title = "Entanglix Climate Intelligence | Where Climate Science Meets Financial Intelligence";
 const description =
-  "Climate intelligence for lenders, insurers and investors: flood, hurricane and wildfire risk for every property, as expected loss, tail loss and loan-to-value after the event. Simulated on real terrain and tested against real claims.";
+  "Climate intelligence for lenders, insurers and investors: flood, hurricane and wildfire risk for every building, as expected loss, tail loss and loan-to-value after the event. Simulated on real terrain and tested against real claims.";
 
 export const metadata: Metadata = {
   title,
