@@ -1,0 +1,34 @@
+{
+ "source": "tools/qa_firetwin.mjs --cases: the FireTwin model run in Node, end of the run, severity as the Camp Fire",
+ "n_structures": 18666,
+ "recorded": {
+  "destroyed": 14518
+ },
+ "overlap": [
+  0.815,
+  0.803,
+  0.843
+ ],
+ "cases": [
+  {
+   "name": "As it happened",
+   "reached": 17482,
+   "destroyed": 13586
+  },
+  {
+   "name": "Half the wind",
+   "reached": 7594,
+   "destroyed": 5984
+  },
+  {
+   "name": "After autumn rain",
+   "reached": 11492,
+   "destroyed": 8984
+  },
+  {
+   "name": "Every home hardened",
+   "reached": 17482,
+   "destroyed": 10312
+  }
+ ]
+}

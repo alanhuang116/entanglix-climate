@@ -18,7 +18,7 @@ export const SITE = {
   /** StormTwin and FireTwin: static apps in public/stormtwin and public/firetwin; empty while one is in build */
   stormTwinUrl: asset("stormtwin/"),
   stormSurgeUrl: "",
-  fireTwinUrl: "",
+  fireTwinUrl: asset("firetwin/"),
   /** the flood product page */
   floodPageUrl: asset("flood/"),
 };

@@ -50,8 +50,8 @@ const twins: Twin[] = [
     peril: "wildfire",
     name: "FireTwin",
     event: "Camp Fire, 2018 · Paradise, California",
-    body: "The fire front over real terrain, with ember spotting and house-to-house ignition. Change the wind or the share of hardened homes, and read the structures lost.",
-    check: "Checked against 18,666 CAL FIRE structure inspections",
+    body: "Fire spread over real terrain and fuels, with ember spotting, from the ignition at Pulga into Paradise. Change the wind, the fuel moisture or the share of hardened homes, and read the structures lost.",
+    check: "Base run calibrated to the mapped fire perimeters; loss checked against 18,666 CAL FIRE inspections",
     url: SITE.fireTwinUrl,
   },
 ];

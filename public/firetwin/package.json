@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "FireTwin is a static app made of ES modules; this file lets Node load them for the checks in tools/."
+}

@@ -14,7 +14,7 @@ type WallData = { crest_m: number; clock: string; open: Case; wall: Case; wall_o
 /** public/data/hero/storm-cases.json, written by tools/qa_stormtwin.mjs --cases from StormTwin itself. */
 type StormCases = { n_buildings: number; recorded: { damaged: number; severe: number }; cases: { name: string; damaged: number; severe: number }[] };
 /** public/data/hero/fire-cases.json, written by tools/qa_firetwin.mjs --cases from FireTwin itself. */
-type FireCases = { n_structures: number; recorded: { destroyed: number }; cases: { name: string; reached: number; destroyed: number }[]; note?: string };
+type FireCases = { n_structures: number; recorded: { destroyed: number }; overlap?: number[]; cases: { name: string; reached: number; destroyed: number }[] };
 
 const M_TO_FT = 3.28084;
 
@@ -308,9 +308,9 @@ export default function Lab() {
               body="Fire spread over real terrain and fuels, from the ignition at Pulga into Concow, Paradise and Magalia. Change the wind, the fuel moisture or the share of hardened homes, draw a fuel break, and read the structures lost."
               compare={{
                 before: asset("media/lab/firetwin-base.webp"),
-                after: asset("media/lab/firetwin-whatif.webp"),
-                labelBefore: "As it happened",
-                labelAfter: "What if",
+                after: asset("media/lab/firetwin-light-wind.webp"),
+                labelBefore: "As it happened, 18:44",
+                labelAfter: "Half the wind, 18:44",
               }}
             >
               {fireCases && (
@@ -335,7 +335,10 @@ export default function Lab() {
                   </table>
                   <p className="caption mt-3">
                     Structures the fire reaches and structures expected destroyed, of {int(fireCases.n_structures)} inspected. CAL FIRE recorded{" "}
-                    {int(fireCases.recorded.destroyed)} destroyed.{fireCases.note ? ` ${fireCases.note}` : ""}
+                    {int(fireCases.recorded.destroyed)} destroyed.
+                    {fireCases.overlap?.length
+                      ? ` The base run is calibrated to this fire: its burned area overlaps the mapped perimeters at ${Math.min(...fireCases.overlap).toFixed(2)} to ${Math.max(...fireCases.overlap).toFixed(2)}. The other rows are what-if runs.`
+                      : ""}
                   </p>
                 </>
               )}

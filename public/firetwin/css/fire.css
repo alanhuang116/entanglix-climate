@@ -1,0 +1,31 @@
+/* FireTwin: additions to the shared app stylesheet (css/app.css is the FloodTwin edition's, unchanged).
+   Every colour is a token from ../brand/brand.css. */
+
+/* the series colour of this app is the wildfire hue */
+:where(html, .on-dark, .on-light) { --series-1: var(--wildfire); }
+.chip i { background: var(--wildfire); }
+
+/* fire clock: documented events along the axis, mapped perimeters as rings */
+.rec-tick { stroke: var(--fg-3); stroke-width: 1.5; }
+.obs-dot { fill: var(--panel); stroke: var(--fg); stroke-width: 1.5; }
+.timeline { position: relative; }
+.timeline .chart-tip { bottom: auto; }
+
+/* the origin of the fire is the one label with a marker under it */
+.poi.origin { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; }
+
+/* severity and other selects in the rail take the field look */
+.field select { width: 100%; height: 34px; padding: 0 10px; border-radius: var(--radius-sm); border: 1px solid var(--line-2); background: var(--panel); color: var(--fg); }
+.field select:hover { border-color: var(--fg-3); }
+
+.note-sec ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.note-sec li { line-height: 1.55; color: var(--fg-2); }
+
+/* columns of words in a table of figures read from the left */
+.data-table th.text, .data-table td.text { text-align: left; }
+.note-sec .data-table td.text { white-space: normal; }
+
+/* ?clean: the view alone, for stills */
+body.clean .app { display: block; padding: 0; }
+body.clean .stage { position: fixed; inset: 0; border-radius: 0; border: 0; }
+body.clean.keep-labels #labels { display: block !important; }
