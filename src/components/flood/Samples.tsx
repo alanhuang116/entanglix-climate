@@ -29,7 +29,7 @@ type Samples = { meta: { return_periods: number[] }; zips: Zip[] };
 
 const signed = (x: number) => `${x >= 0 ? "+" : "−"}${Math.abs(x * 100).toFixed(0)}%`;
 
-/** Loss when every home sees its own flood of a given return period, today and in 2060. */
+/** Loss when every building sees its own flood of a given return period, today and in 2060. */
 function LossCurve({ z, rps }: { z: Zip; rps: number[] }) {
   const tip = useTip();
   const [hot, setHot] = useState<number | null>(null);
@@ -127,7 +127,7 @@ function Report({ z, rps }: { z: Zip; rps: number[] }) {
   const perils = (["pluvial", "fluvial", "coastal"] as PerilKey[]).map((p, i) => ({ p, v: fx.baseline[p].aal_usd, tone: ["var(--flood-6)", "var(--flood-4)", "var(--flood-2)"][i] }));
   const sum = perils.reduce((s, q) => s + q.v, 0) || 1;
   const facts: [string, string][] = [
-    ["Homes", int(z.n_res_buildings)],
+    ["Residential buildings", int(z.n_res_buildings)],
     ["Housing units", int(z.n_housing_units)],
     ["Residents", int(z.pop_night)],
     ["Replacement value", usd(z.value_total_usd)],
@@ -158,7 +158,7 @@ function Report({ z, rps }: { z: Zip; rps: number[] }) {
           <div>
             <dt className="metric-label">Wet at 1-in-100</dt>
             <dd className="mt-1 text-[24px] font-medium leading-none tracking-[-0.035em] text-fg">{int(b.n_bldg_flooded_100yr)}</dd>
-            <dd className="metric-sub mt-1">{(b.pct_bldg_flooded_100yr * 100).toFixed(1)}% of homes</dd>
+            <dd className="metric-sub mt-1">{(b.pct_bldg_flooded_100yr * 100).toFixed(1)}% of buildings</dd>
           </div>
         </dl>
         <div className="mt-7">
@@ -187,7 +187,7 @@ function Report({ z, rps }: { z: Zip; rps: number[] }) {
 
       <div className="border-b border-line p-5 sm:p-7 lg:col-span-4 lg:border-b-0 lg:border-r">
         <h4 className="text-[14px] font-semibold tracking-[-0.01em] text-fg">Loss by return period</h4>
-        <p className="caption mb-4 mt-0.5">The loss when every home sees its own flood of that rarity</p>
+        <p className="caption mb-4 mt-0.5">The loss when every building sees its own flood of that rarity</p>
         <LossCurve z={z} rps={rps} />
       </div>
 

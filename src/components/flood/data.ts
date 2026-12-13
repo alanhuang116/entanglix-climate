@@ -120,7 +120,7 @@ export const METRICS: { id: Metric; label: string; unit: string; breaks: { state
   {
     id: "l100",
     label: "1-in-100 loss",
-    unit: "Loss in each home's 1-in-100-year flood, % of value",
+    unit: "Loss in each building's 1-in-100-year flood, % of value",
     breaks: { state: [0.15, 0.25, 0.4, 0.6, 1, 1.5], county: [0.15, 0.3, 0.6, 1.2, 2.4, 4.8] },
     fmt: (v) => `${v < 1 ? v.toFixed(2) : v.toFixed(1)}%`,
   },

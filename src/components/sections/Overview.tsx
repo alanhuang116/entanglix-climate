@@ -33,7 +33,7 @@ const stages: Stage[] = [
     title: "Exposure",
     ask: "What stands in the way?",
     cols: [
-      { head: "Flood", color: PERIL.flood, text: `${(f.n_bldg / 1e6).toFixed(1)} million homes, each with a location, a value, a building type, a foundation and a first-floor height.` },
+      { head: "Flood", color: PERIL.flood, text: `${(f.n_bldg / 1e6).toFixed(1)} million residential buildings, each with a location, a value, a building type, a foundation and a first-floor height.` },
       { head: "Hurricane", color: PERIL.hurricane, text: "Buildings by age, construction and the building code that was in force when they went up." },
       { head: "Wildfire", color: PERIL.wildfire, text: "Structures with their roof, siding, vents, eaves, windows, decks and fences, as inspectors recorded them." },
     ],

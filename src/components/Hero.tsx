@@ -8,7 +8,7 @@ const lossEvaluations = scale.flood.facts.find((f) => f.id === "loss_evaluations
 
 export default function Hero() {
   const proof = [
-    { value: home.flood.n_bldg / 1e6, decimals: 1, suffix: "M", label: "US homes in the flood model, each one modelled" },
+    { value: home.flood.n_bldg / 1e6, decimals: 1, suffix: "M", label: "US residential buildings in the flood model, modelled building by building" },
     { value: lossEvaluations / 1e9, decimals: 1, suffix: "B", label: "building-level loss evaluations across perils and scenarios" },
     { value: home.hurricane.n_households, label: "FEMA-inspected homes behind hurricane loss" },
     { value: home.wildfire.n_structures, label: "CAL FIRE-inspected structures behind wildfire" },

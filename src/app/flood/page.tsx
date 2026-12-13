@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/flood/" },
   title: "Flood risk analytics | Entanglix Climate Intelligence",
   description:
-    "Average annual loss and tail loss from river, rainfall and coastal flooding for 110.7 million US homes, modelled property by property, for today's climate and two warming pathways.",
+    "Average annual loss and tail loss from river, rainfall and coastal flooding for 110.7 million US residential buildings, modelled building by building, for today's climate and two warming pathways.",
 };
 
 const f = home.flood;
@@ -33,12 +33,12 @@ const steps = [
   {
     n: "02",
     title: "Exposure",
-    body: `${(f.n_bldg / 1e6).toFixed(1)} million residential buildings, each with a value, a building type, a foundation and a first-floor height. Homes built after their community's first flood map are raised to the elevation the rules required. ${int(fact("levee_systems"))} levee systems are represented.`,
+    body: `${(f.n_bldg / 1e6).toFixed(1)} million residential buildings, each with a value, a building type, a foundation and a first-floor height. Buildings put up after their community's first flood map are raised to the elevation the rules required. ${int(fact("levee_systems"))} levee systems are represented.`,
   },
   {
     n: "03",
     title: "Damage",
-    body: "Depth-damage curves by building type turn the water depth at each home into a loss for the structure and its contents, at nine return periods from 1-in-2 to 1-in-1,000 years.",
+    body: "Depth-damage curves by building type turn the water depth at each building into a loss for the structure and its contents, at nine return periods from 1-in-2 to 1-in-1,000 years.",
   },
   {
     n: "04",
@@ -77,13 +77,13 @@ export default function FloodPage() {
                 <span className="key" style={{ ["--key" as string]: "var(--flood)" }} /> Flood risk analytics
               </span>
             </nav>
-            <h1 className="display mt-7 max-w-[19ch] text-[clamp(38px,5.6vw,78px)] text-fg">
-              <span className="quiet">Flood loss for</span> {(f.n_bldg / 1e6).toFixed(1)} million US homes<span className="quiet">, property by property</span>
+            <h1 className="display mt-7 max-w-[20ch] text-[clamp(38px,5.6vw,78px)] text-fg">
+              <span className="quiet">Flood loss for the United States,</span> building by building
             </h1>
             <div className="mt-8 grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16">
               <p className="lede max-w-[42rem]">
                 Average annual loss and tail loss from river, rainfall and coastal flooding, for today&apos;s climate and two warming pathways. Every figure
-                is built up from individual homes, {coverage} of the residential buildings in the national inventory, so it rolls up to any level: a loan
+                is built up building by building from {(f.n_bldg / 1e6).toFixed(1)} million residential buildings, {coverage} of the national inventory, so it rolls up to any level: a loan
                 book, a neighbourhood, a county. Explore it by state and county below; property-level results are licensed.
               </p>
               <div className="flex flex-col gap-3 sm:flex-row">
@@ -119,7 +119,7 @@ export default function FloodPage() {
               index="01"
               kicker="Explore"
               title="Where the loss is, and where it grows"
-              lede="Each state and county here is the sum of the homes inside it. Choose a measure, a flood type and a climate, and click a state to open its counties. The panel on the right follows the pointer."
+              lede="Each state and county here is the sum of the buildings inside it. Choose a measure, a flood type and a climate, and click a state to open its counties. The panel on the right follows the pointer."
             />
             <Reveal className="mt-10">
               <Explorer />
@@ -133,7 +133,7 @@ export default function FloodPage() {
               index="02"
               kicker="Sample reports"
               title="What a report contains"
-              lede="Six sample areas, published in full. Each is the sum of the homes inside it; the same report is produced for a single property, a loan book or any geography, by flood type, scenario and defence case."
+              lede="Six sample areas, published in full. Each is the sum of the buildings inside it; the same report is produced for a single property, a loan book or any geography, by flood type, scenario and defence case."
               aside={
                 <a href={`${BASE}/#contact`} className="link">
                   Request property-level data
@@ -176,10 +176,10 @@ export default function FloodPage() {
               <div className="on-dark surface rounded-[var(--radius)] p-6 sm:p-7">
                 <span className="eyebrow eyebrow-rule">Licensed</span>
                 <h3 className="display mt-5 text-[clamp(26px,2.6vw,36px)] text-fg">
-                  <span className="quiet">Property-level results for</span> {(f.n_bldg / 1e6).toFixed(1)} million homes
+                  <span className="quiet">Property-level results for</span> {(f.n_bldg / 1e6).toFixed(1)} million buildings
                 </h3>
                 <p className="mt-4 max-w-[46ch] text-[14px] leading-relaxed text-fg-2">
-                  Every measure by flood type, scenario and defence case for each home, or rolled up to your portfolio or to any geography, with the method
+                  Every measure by flood type, scenario and defence case for each building, or rolled up to your portfolio or to any geography, with the method
                   document and the validation record. Delivered as tables, as a portfolio run or through an API.
                 </p>
                 <a href={`${BASE}/#contact`} className="btn btn-primary mt-7">

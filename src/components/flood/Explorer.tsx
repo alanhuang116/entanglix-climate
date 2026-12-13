@@ -358,7 +358,7 @@ export default function Explorer() {
       const si = idx.s.get(t.fips[i].slice(0, 2));
       const r = rowOf(t, i, showCounties ? "county" : "state", !focus && si != null ? states.abbr?.[si] : undefined);
       const v = metricValue(r, metric, def, sc, peril);
-      // a rate on a handful of homes says little: rank areas with at least 2,000
+      // a rate on a handful of buildings says little: rank areas with at least 2,000
       if (v != null && (metric === "aal" || r.n >= 2000)) out.push({ key: r.key, name: r.name, v });
     }
     return out.sort((a, b) => b.v - a.v).slice(0, 8);
@@ -442,7 +442,7 @@ export default function Explorer() {
                 const r = row(key);
                 if (!r) return tip.hide();
                 const v = metricValue(r, metric, def, sc, peril);
-                tip.show(e, { value: v == null ? "No figure" : spec.fmt(v), label: r.name, rows: [{ k: "Homes", v: int(r.n) }, { k: "Annual loss", v: usd(r.get("aal", def, sc, peril)) }] });
+                tip.show(e, { value: v == null ? "No figure" : spec.fmt(v), label: r.name, rows: [{ k: "Buildings", v: int(r.n) }, { k: "Annual loss", v: usd(r.get("aal", def, sc, peril)) }] });
               }}
               onPointerLeave={() => {
                 setHover(null);
@@ -504,7 +504,7 @@ export default function Explorer() {
                 <Stat k="Annual loss" v={usd(shown.get("aal", def, sc, peril))} sub={`${PERIL_LABEL[peril].toLowerCase()}, ${sc === "baseline" ? "today" : SCENARIOS.find((s) => s.id === sc)!.short}`} />
                 <Stat k="Per $1,000 of value" v={`$${((shown.get("aal", def, sc, peril) / shown.value) * 1000).toFixed(2)}`} sub="a year" />
                 <Stat k="1-in-100 loss" v={usd(shown.get("l100", def, sc, peril))} sub={`${((shown.get("l100", def, sc, peril) / shown.value) * 100).toFixed(2)}% of value`} />
-                <Stat k="Homes wet at 1-in-100" v={int(shown.get("nfl100", def, sc, peril))} sub={`${((shown.get("nfl100", def, sc, peril) / shown.n) * 100).toFixed(1)}% of ${int(shown.n)}`} />
+                <Stat k="Buildings wet at 1-in-100" v={int(shown.get("nfl100", def, sc, peril))} sub={`${((shown.get("nfl100", def, sc, peril) / shown.n) * 100).toFixed(1)}% of ${int(shown.n)}`} />
               </dl>
               <div className="border-b border-line px-5 py-5 sm:px-6">
                 <div className="metric-label mb-2.5">Annual loss by flood type</div>
@@ -530,7 +530,7 @@ export default function Explorer() {
             Highest {showCounties ? "counties" : "states"}
             {focusName ? ` in ${focusName}` : ""} by {spec.label.toLowerCase()}
           </h3>
-          <span className="caption">{metric === "aal" ? "" : "Areas with at least 2,000 homes"}</span>
+          <span className="caption">{metric === "aal" ? "" : "Areas with at least 2,000 buildings"}</span>
         </div>
         <div className="grid gap-x-10 sm:grid-cols-2">
           {ranking.map((r, i) => (

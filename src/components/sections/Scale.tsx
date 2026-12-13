@@ -50,7 +50,7 @@ const LADDER_NAME: Record<string, string> = {
   elevation_cells: "Elevation cells",
   loss_evaluations: "Building-level loss evaluations",
   structures_screened: "Structure records screened",
-  buildings: "Homes with their own loss figure",
+  buildings: "Buildings with their own loss figure",
   claims_calibration: "Insurance claims for calibration",
 };
 
@@ -132,7 +132,7 @@ function Ladder() {
   );
 }
 
-/* ── 2. Coverage: homes by state on a tile grid ─────────────────────────────────────────────────── */
+/* ── 2. Coverage: buildings by state on a tile grid ─────────────────────────────────────────────────── */
 
 const TILES: Record<string, [number, number]> = {
   ME: [11, 0],
@@ -144,7 +144,7 @@ const TILES: Record<string, [number, number]> = {
   OK: [4, 6], LA: [5, 6], MS: [6, 6], AL: [7, 6], GA: [8, 6],
   TX: [4, 7], FL: [9, 7],
 };
-const BREAKS = [0.5, 1, 2, 3, 5, 8]; // million homes; seven classes
+const BREAKS = [0.5, 1, 2, 3, 5, 8]; // million buildings; seven classes
 
 function StateTiles() {
   const tip = useTip();
@@ -157,7 +157,7 @@ function StateTiles() {
   const H = 8 * (S + G) - G;
   return (
     <div ref={tip.ref} className="relative">
-      <svg viewBox={`${S + G} 0 ${W - S - G} ${H}`} className="chart w-full" role="img" aria-label="Homes in the flood model by state, on a tile grid of the 48 contiguous states and the District of Columbia">
+      <svg viewBox={`${S + G} 0 ${W - S - G} ${H}`} className="chart w-full" role="img" aria-label="Residential buildings in the flood model by state, on a tile grid of the 48 contiguous states and the District of Columbia">
         {rows.map((r) => {
           const at = TILES[r.abbr];
           if (!at) return null;
@@ -171,13 +171,13 @@ function StateTiles() {
               className="cursor-default outline-none"
               onPointerMove={(e) => {
                 setHot(r.abbr);
-                tip.show(e, { value: `${big(r.buildings)} homes`, label: r.name, rows: [{ k: "Replacement value", v: usd(r.value_usd) }] });
+                tip.show(e, { value: `${big(r.buildings)} buildings`, label: r.name, rows: [{ k: "Replacement value", v: usd(r.value_usd) }] });
               }}
               onPointerLeave={() => {
                 setHot(null);
                 tip.hide();
               }}
-              onFocus={(e) => tip.show(e, { value: `${big(r.buildings)} homes`, label: r.name })}
+              onFocus={(e) => tip.show(e, { value: `${big(r.buildings)} buildings`, label: r.name })}
               onBlur={tip.hide}
             >
               <rect x={x} y={y} width={S} height={S} rx="4" style={{ fill: `var(--flood-${c})`, stroke: hot === r.abbr ? "var(--fg)" : "transparent", strokeWidth: 1.5 }} />
@@ -189,7 +189,7 @@ function StateTiles() {
         })}
       </svg>
       <div className="mt-4 flex items-center gap-3">
-        <span className="caption">Homes, million</span>
+        <span className="caption">Buildings, million</span>
         <div className="flex gap-[2px]">
           {[1, 2, 3, 4, 5, 6, 7].map((c) => (
             <span key={c} className="h-2.5 w-7 first:rounded-l-sm last:rounded-r-sm" style={{ background: `var(--flood-${c})` }} />
@@ -199,7 +199,7 @@ function StateTiles() {
       </div>
       {tip.node}
       <DataTable
-        head={["State", "Homes", "Replacement value"]}
+        head={["State", "Buildings", "Replacement value"]}
         rows={[...rows].sort((a, b) => b.buildings - a.buildings).map((r) => [r.name, int(r.buildings), usd(r.value_usd)])}
       />
     </div>
@@ -387,7 +387,7 @@ export default function Scale() {
   const allHomes = funnel.find((r) => r.stage.startsWith("Residential buildings"))?.buildings ?? 0;
   const coverage = allHomes ? `${((f("buildings").value / allHomes) * 100).toFixed(1)}%` : "nearly all";
   const tiles = [
-    { v: `${(f("buildings").value / 1e6).toFixed(1)}M`, k: "homes modelled one by one", d: `${coverage} of US residential buildings, in ${int(f("counties").value)} counties` },
+    { v: `${(f("buildings").value / 1e6).toFixed(1)}M`, k: "residential buildings, modelled building by building", d: `${coverage} of US residential buildings, in ${int(f("counties").value)} counties` },
     { v: `$${(f("replacement_value_usd").value / 1e12).toFixed(1)}T`, k: "replacement value covered", d: `${big(f("housing_units").value, 0)} housing units` },
     { v: big(f("reaches_flood_frequency").value), k: "river reaches with a flood-frequency curve", d: `${f("flow_record_years").value} years of hourly flow` },
     { v: int(f("rain_simulations").value), k: "rainfall-flood simulations on a GPU", d: `${int(f("watersheds").value)} watersheds, each under 11 design storms` },
@@ -401,13 +401,13 @@ export default function Scale() {
         <Head
           index="04"
           kicker="The data behind it"
-          title="From a trillion river readings to a loss figure for every home"
-          lede={`Every result starts at a single property: ${(f("buildings").value / 1e6).toFixed(1)} million homes are modelled one by one, ${coverage} of the residential buildings in the national inventory. A figure for a loan book, a neighbourhood or a state is the sum of its homes. Every number here is counted from the files the models read, and each chart opens as a table.`}
+          title="From a trillion river readings to a loss figure for every building"
+          lede={`Every result starts at a single property: ${(f("buildings").value / 1e6).toFixed(1)} million residential buildings are modelled building by building, ${coverage} of the national inventory. A figure for a loan book, a neighbourhood or a state is the sum of its buildings. Every number here is counted from the files the models read, and each chart opens as a table.`}
         />
 
         <div className="mt-12 grid gap-5 lg:grid-cols-12">
           <Reveal className="lg:col-span-8">
-            <Figure title="The flood model, stage by stage" sub="How many records pass through each step, from raw observations to a loss figure for each home">
+            <Figure title="The flood model, stage by stage" sub="How many records pass through each step, from raw observations to a loss figure for each building">
               <Ladder />
             </Figure>
           </Reveal>
@@ -424,7 +424,7 @@ export default function Scale() {
           </Reveal>
 
           <Reveal className="lg:col-span-5">
-            <Figure title="Every state in the contiguous US" sub={`${int(f("buildings").value)} homes, shaded by the number in each state`}>
+            <Figure title="Every state in the contiguous US" sub={`${int(f("buildings").value)} residential buildings, shaded by the number in each state`}>
               <StateTiles />
             </Figure>
           </Reveal>

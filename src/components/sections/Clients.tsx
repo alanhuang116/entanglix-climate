@@ -158,7 +158,7 @@ function ZipTable() {
         </tbody>
       </table>
       <p className="caption mt-4">
-        Each row is the sum of the homes in one sample area (a ZIP code), {int(zips.reduce((s, z) => s + z.n_bldg, 0))} homes in all. AAL: average annual flood loss per $1,000 of value. 1-in-100: loss as a
+        Each row is the sum of the buildings in one sample area (a ZIP code), {int(zips.reduce((s, z) => s + z.n_bldg, 0))} buildings in all. AAL: average annual flood loss per $1,000 of value. 1-in-100: loss as a
         share of value. By 2060: change in annual loss under SSP5-8.5 with defences at today&apos;s height, and with defences raised.
       </p>
     </div>

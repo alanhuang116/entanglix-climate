@@ -86,8 +86,8 @@ export default function Products() {
   const analytics: Analytics[] = [
     {
       peril: "flood",
-      title: "Flood loss for nearly every US home",
-      body: `Damage is modelled home by home for ${(f.n_bldg / 1e6).toFixed(1)} million residential buildings, ${coverage} of the national inventory, from river, rainfall and coastal flooding. Results roll up to any level: a loan book, a neighbourhood, a county.`,
+      title: "US flood loss, building by building",
+      body: `Damage is modelled for each of ${(f.n_bldg / 1e6).toFixed(1)} million residential buildings, ${coverage} of the national inventory, from river, rainfall and coastal flooding. Results roll up to any level: a loan book, a neighbourhood, a county.`,
       stats: [
         { v: `$${f.aal_bn.toFixed(1)}B`, k: "average annual loss today" },
         { v: `+${Math.round(Math.min(...s60.map((s) => s.chg)) * 100)} to +${Math.round(Math.max(...s60.map((s) => s.chg)) * 100)}%`, k: "by 2060, by pathway" },
