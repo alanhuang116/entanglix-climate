@@ -10,6 +10,7 @@ import scale from "@/data/scale.json";
 import { asset, BASE } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/flood/" },
   title: "Flood risk analytics | Entanglix Climate Intelligence",
   description:
     "Average annual loss and tail loss from river, rainfall and coastal flooding for 110.7 million US homes, modelled property by property, for today's climate and two warming pathways.",

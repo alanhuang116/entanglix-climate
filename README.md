@@ -89,7 +89,9 @@ six sample ZIP codes only, and the full table is licensed.
 `.github/workflows/deploy.yml` builds and publishes on every push to `main`. The workflow passes the Pages base
 path to the build, so the same code works at `<user>.github.io/<repo>` and on a custom domain.
 
-The pages carry `noindex` while the site is a preview. Remove `robots` from `src/app/layout.tsx` at launch.
+The site is served at https://climate-intel.com (the custom domain is set in the repository's Pages settings; DNS is at the
+registrar). `SITE.url` in `src/lib/site.ts` is the address used for canonical links, `sitemap.xml`, `robots.txt`
+and the link-preview image `public/og.png`.
 
 The demo request form posts to FormSubmit (`SITE.formEndpoint` in `src/lib/site.ts`). FormSubmit sends a
 one-time activation email to that mailbox on the first submission.

@@ -8,6 +8,8 @@ export const SITE = {
   short: "Climate Intelligence",
   parent: "Entanglix",
   parentUrl: "https://entanglix.tech",
+  /** the site's own address: canonical links, the sitemap and link previews are built from it */
+  url: "https://climate-intel.com",
   slogan: "Where Climate Science Meets Financial Intelligence",
   email: "info@entanglix.tech",
   location: "Atlanta, Georgia, USA",

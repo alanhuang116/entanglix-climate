@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { asset } from "@/lib/site";
+import { asset, SITE } from "@/lib/site";
 import "./globals.css";
 
 const title = "Entanglix Climate Intelligence | Where Climate Science Meets Financial Intelligence";
@@ -23,9 +23,10 @@ export const metadata: Metadata = {
     "catastrophe simulation",
     "digital twin",
   ],
-  openGraph: { title, description, siteName: "Entanglix Climate Intelligence", type: "website" },
-  // preview only: remove at launch so that search engines index the site
-  robots: { index: false, follow: false },
+  metadataBase: new URL(SITE.url),
+  alternates: { canonical: "/" },
+  openGraph: { title, description, siteName: "Entanglix Climate Intelligence", type: "website", url: "/", images: [{ url: "/og.png", width: 1200, height: 630 }] },
+  twitter: { card: "summary_large_image", title, description, images: ["/og.png"] },
 };
 
 export const viewport: Viewport = { themeColor: "#fbfaf7" };
