@@ -132,8 +132,8 @@ const matrix: { line: string; name: string; peril: Peril; status?: string; cells
 /** Sample ZIP codes from the flood product: what a lender receives for each area in a book. */
 function ZipTable() {
   return (
-    <div className="overflow-x-auto">
-      <table className="dtable min-w-[400px]">
+    <div className="flex flex-1 flex-col overflow-x-auto">
+      <table className="dtable min-w-[400px] flex-1">
         <thead>
           <tr>
             <th>Area</th>
@@ -174,8 +174,8 @@ function CreditTable() {
   ];
   const rows = pick.map(([f, l]) => credits.find((c) => c.field === f && c.level.startsWith(l))).filter((c) => c != null);
   return (
-    <div className="overflow-x-auto">
-      <table className="dtable min-w-[470px]">
+    <div className="flex flex-1 flex-col overflow-x-auto">
+      <table className="dtable min-w-[470px] flex-1">
         <thead>
           <tr>
             <th>Feature</th>
@@ -220,14 +220,14 @@ function StateBars() {
   const tip = useTip();
   const max = Math.max(...states.map((s) => s.aal_2060_585_musd));
   return (
-    <div ref={tip.ref} className="relative">
+    <div ref={tip.ref} className="relative flex flex-1 flex-col">
       <div className="mb-4 flex gap-5">
         <Key color="var(--flood)">Today</Key>
         <Key color="var(--fg)" hollow>
           2060, SSP5-8.5
         </Key>
       </div>
-      <div className="space-y-1">
+      <div className="flex flex-1 flex-col justify-between gap-1">
         {states.map((s) => {
           const chg = s.aal_2060_585_musd / s.aal_musd - 1;
           return (
@@ -335,11 +335,11 @@ export default function Clients() {
               </div>
             </div>
 
-            <div className="card-raised overflow-hidden lg:col-span-6">
+            <div className="card-raised flex flex-col overflow-hidden lg:col-span-6">
               <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3.5 sm:px-6">
                 <h3 className="text-[14px] font-semibold tracking-[-0.01em] text-fg">{client.previewTitle}</h3>
               </div>
-              <div className="p-5 sm:p-6">{previews[client.id]}</div>
+              <div className="flex flex-1 flex-col p-5 sm:p-6">{previews[client.id]}</div>
             </div>
           </motion.div>
         </AnimatePresence>

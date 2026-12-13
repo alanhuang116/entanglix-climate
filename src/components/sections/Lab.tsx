@@ -35,7 +35,7 @@ const engine: [string, string][] = [
 ];
 
 /** Two renders of the same moment; drag the divider to move between them. */
-function Compare({ before, after, labelBefore, labelAfter, flush }: { before: string; after: string; labelBefore: string; labelAfter: string; flush?: boolean }) {
+function Compare({ before, after, labelBefore, labelAfter, flush, fill }: { before: string; after: string; labelBefore: string; labelAfter: string; flush?: boolean; fill?: boolean }) {
   const box = useRef<HTMLDivElement | null>(null);
   const [pos, setPos] = useState(0.5);
   const drag = useRef(false);
@@ -49,7 +49,9 @@ function Compare({ before, after, labelBefore, labelAfter, flush }: { before: st
   return (
     <div
       ref={box}
-      className={`viewport aspect-[16/9] w-full cursor-ew-resize touch-none select-none ${flush ? "" : "rounded-[var(--radius)] border border-line shadow-[var(--shadow-2)]"}`}
+      className={`viewport w-full cursor-ew-resize touch-none select-none ${fill ? "aspect-[16/9] lg:aspect-auto lg:min-h-[420px] lg:flex-1" : "aspect-[16/9]"} ${
+        flush ? "" : "rounded-[var(--radius)] border border-line shadow-[var(--shadow-2)]"
+      }`}
       onPointerDown={(e) => {
         drag.current = true;
         e.currentTarget.setPointerCapture(e.pointerId);
@@ -319,22 +321,31 @@ export default function Lab() {
           lede="Three physical simulations run in a browser on real terrain and real buildings: a flood, a hurricane and a wildfire. Replay the event, change the hazard or the defence, and read the effect on a portfolio."
         />
 
-        <div className="mt-12 grid items-start gap-5 lg:grid-cols-12">
-          <Reveal className="lg:col-span-7">
+        <div className="mt-12 grid items-stretch gap-5 lg:grid-cols-12">
+          <Reveal className="flex flex-col lg:col-span-7">
             <Compare
               before={asset("media/lab/sandy-peak-open.webp")}
               after={asset("media/lab/sandy-peak-wall.webp")}
               labelBefore="As it happened"
               labelAfter={wall ? `Defended, crest ${crestFt} ft` : "Defended"}
+              fill
             />
             <p className="caption mt-3">
               Hoboken and Manhattan&apos;s West Side at the peak of Hurricane Sandy{wall ? `, ${wall.clock} on 29 October 2012` : ""}: two model runs of the
               same storm. The rail-yard line is an illustrative alignment.
             </p>
+            <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-line pt-5 sm:grid-cols-4">
+              {engine.map(([v, k]) => (
+                <div key={k}>
+                  <dd className="text-[clamp(20px,1.9vw,26px)] font-medium leading-none tracking-[-0.035em] text-fg">{v}</dd>
+                  <dt className="caption mt-1.5">{k}</dt>
+                </div>
+              ))}
+            </dl>
           </Reveal>
 
           <Reveal delay={0.08} className="lg:col-span-5">
-            <div className="card-raised p-6">
+            <div className="card-raised flex h-full flex-col p-6">
               <div className="flex items-center justify-between">
                 <h3 className="h3 flex items-center gap-2.5 text-fg">
                   <span className="key" style={{ ["--key" as string]: "var(--flood)" }} />
@@ -346,16 +357,8 @@ export default function Lab() {
                 A shallow-water model on a 4 m grid, solved on the graphics card. Surge, cloudbursts, sea level rise, walls and pumps, with loss for every
                 building and for a loan book.
               </p>
-              <dl className="mt-5 grid grid-cols-2 gap-x-5 gap-y-3.5 border-y border-line py-4">
-                {engine.map(([v, k]) => (
-                  <div key={k}>
-                    <dd className="text-[18px] font-medium leading-none tracking-[-0.03em] text-fg">{v}</dd>
-                    <dt className="caption mt-1">{k}</dt>
-                  </div>
-                ))}
-              </dl>
               {cases.length > 0 && (
-                <table className="dtable mt-5">
+                <table className="dtable mt-6 border-t border-line pt-5 [&_thead_th]:pt-5">
                   <thead>
                     <tr>
                       <th>At the peak</th>
@@ -389,7 +392,7 @@ export default function Lab() {
                   <span className="num font-medium text-fg">{usd(wall.wall.loss_usd)}</span>.
                 </p>
               )}
-              <div className="mt-6">
+              <div className="mt-auto pt-6">
                 <Launch href={SITE.floodTwinUrl} block>
                   Launch FloodTwin
                 </Launch>
