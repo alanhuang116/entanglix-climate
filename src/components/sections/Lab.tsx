@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
+import scale from "@/data/scale.json";
 import { int, usd } from "@/lib/format";
 import { asset, SITE } from "@/lib/site";
 import { useJson } from "../console/parts";
@@ -12,6 +13,15 @@ type Case = { loss_usd?: number; bldg_wet?: number; book_ltv100?: number };
 type WallData = { crest_m: number; clock: string; open: Case; wall: Case; wall_only?: Case };
 
 const M_TO_FT = 3.28084;
+
+// what one replay of the storm takes, from src/data/scale.json
+const twin = (id: string) => scale.floodtwin.facts.find((f) => f.id === id)?.value ?? 0;
+const engine: [string, string][] = [
+  [int(twin("grid_cells")), "grid cells at 4 m"],
+  [int(twin("time_steps_per_replay")), "time steps in one replay"],
+  [`${(twin("cell_updates_per_replay") / 1e9).toFixed(0)} billion`, "cell updates in one replay"],
+  [int(twin("buildings")), "buildings in the scene"],
+];
 
 /** Two renders of the same moment; drag the divider to move between them. */
 function Compare({ before, after, labelBefore, labelAfter }: { before: string; after: string; labelBefore: string; labelAfter: string }) {
@@ -114,6 +124,14 @@ export default function Lab() {
                 A shallow-water model on a 4 m grid, solved on the graphics card. Surge, cloudbursts, sea level rise, walls and pumps, with loss for every
                 building and for a loan book.
               </p>
+              <dl className="mt-5 grid grid-cols-2 gap-x-5 gap-y-3.5 border-y border-line py-4">
+                {engine.map(([v, k]) => (
+                  <div key={k}>
+                    <dd className="text-[18px] font-medium leading-none tracking-[-0.03em] text-fg">{v}</dd>
+                    <dt className="caption mt-1">{k}</dt>
+                  </div>
+                ))}
+              </dl>
               {cases.length > 0 && (
                 <table className="dtable mt-5">
                   <thead>

@@ -13,8 +13,8 @@ export const SITE = {
   location: "Atlanta, Georgia, USA",
   /** demo requests are posted here (FormSubmit relays them to the mailbox; the first post triggers a one-time activation email) */
   formEndpoint: "https://formsubmit.co/ajax/info@entanglix.tech",
-  /** FloodTwin: the earlier public build until the finance edition in public/floodtwin ships, then asset("floodtwin/") */
-  floodTwinUrl: "https://alanhuang116.github.io/floodtwin/",
+  /** FloodTwin, finance and insurance edition: a static app in public/floodtwin */
+  floodTwinUrl: asset("floodtwin/"),
   /** the flood product page */
   floodPageUrl: asset("flood/"),
 };
