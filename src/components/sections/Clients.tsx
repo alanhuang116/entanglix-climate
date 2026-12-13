@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useState, type ReactNode } from "react";
 import home from "@/data/home.json";
 import { int, signedPct } from "@/lib/format";
-import { PERILS, type Peril } from "@/lib/site";
+import { PERILS, SITE, type Peril } from "@/lib/site";
 import Reveal from "../Reveal";
 import { Key, useTip } from "../viz/tip";
 import Head from "./Head";
@@ -107,13 +107,24 @@ const matrix: { line: string; name: string; peril: Peril; status?: string; cells
   },
   {
     line: "Scenario simulation",
-    name: "StormTwin and FireTwin",
+    name: "StormTwin",
     peril: "hurricane",
-    status: "In build",
+    status: SITE.stormTwinUrl ? "Live" : "In build",
     cells: {
-      lenders: "The same book test for wind, surge and fire",
-      insurers: "What-if cases: a shifted landfall, a stronger storm, more hardened homes",
-      investors: "Named-event stress tests for hurricane and wildfire",
+      lenders: "A loan book under a named hurricane: expected damage and the loans it puts above 100% loan-to-value",
+      insurers: "What-if cases: a shifted landfall, a stronger storm, a newer building code",
+      investors: "Named-event stress tests for Gulf and Atlantic exposure",
+    },
+  },
+  {
+    line: "Scenario simulation",
+    name: "FireTwin",
+    peril: "wildfire",
+    status: SITE.fireTwinUrl ? "Live" : "In build",
+    cells: {
+      lenders: "Collateral in the path of a fire, and the balance behind the homes expected lost",
+      insurers: "What hardening and a fuel break change, community by community",
+      investors: "Named-event stress tests for wildfire-exposed pools",
     },
   },
 ];
@@ -360,7 +371,7 @@ export default function Clients() {
                       <th scope="row" className="px-5 py-4 align-top font-normal sm:px-7">
                         {(i === 0 || matrix[i - 1].line !== r.line) && <span className="eyebrow mb-2 block">{r.line}</span>}
                         <span className="flex items-center gap-2 text-[14px] font-semibold text-fg">
-                          <span className="key" style={{ ["--key" as string]: r.name.startsWith("StormTwin") ? "var(--fg-3)" : PERILS[r.peril].color }} />
+                          <span className="key" style={{ ["--key" as string]: PERILS[r.peril].color }} />
                           {r.name}
                         </span>
                         {r.status && <span className="caption mt-1 block pl-[18px]">{r.status}</span>}

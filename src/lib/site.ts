@@ -15,6 +15,10 @@ export const SITE = {
   formEndpoint: "https://formsubmit.co/ajax/info@entanglix.tech",
   /** FloodTwin, finance and insurance edition: a static app in public/floodtwin */
   floodTwinUrl: asset("floodtwin/"),
+  /** StormTwin and FireTwin: static apps in public/stormtwin and public/firetwin; empty while one is in build */
+  stormTwinUrl: asset("stormtwin/"),
+  stormSurgeUrl: "",
+  fireTwinUrl: "",
   /** the flood product page */
   floodPageUrl: asset("flood/"),
 };

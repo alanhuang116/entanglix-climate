@@ -27,7 +27,7 @@ type Analytics = {
   link?: { href: string; label: string };
 };
 
-type Twin = { peril: Peril; name: string; event: string; body: string; check: string; live?: boolean };
+type Twin = { peril: Peril; name: string; event: string; body: string; check: string; url: string };
 
 const twins: Twin[] = [
   {
@@ -36,14 +36,15 @@ const twins: Twin[] = [
     event: "Hurricane Sandy, 2012 · Hoboken and Manhattan West Side",
     body: "Street-level flooding on a 4 m grid with a loan book on the map. Raise the sea, add a wall, and read the change in loss and in loans above 100% LTV.",
     check: `${home.floodtwin.stats.corrected_all.mae.toFixed(2)} m mean error at ${home.floodtwin.hwm.length} surveyed high-water marks`,
-    live: true,
+    url: SITE.floodTwinUrl,
   },
   {
     peril: "hurricane",
     name: "StormTwin",
-    event: "Hurricane Michael, 2018 · Mexico Beach to Panama City",
-    body: "The wind field over every building, then storm surge. Shift the landfall, strengthen the storm or upgrade the building code, and read the change in loss.",
-    check: `Checked against FEMA assessments of ${int(home.hurricane.n_buildings)} buildings`,
+    event: "Hurricane Michael, 2018 · Florida Panhandle",
+    body: "The wind field of the storm over every building in 13 counties. Move the landfall, change the storm's size or speed, or apply a newer building code, and read the change in expected damage.",
+    check: `Reproduces the damage FEMA recorded on ${int(home.hurricane.n_buildings)} buildings (the model was fitted to this storm)`,
+    url: SITE.stormTwinUrl,
   },
   {
     peril: "wildfire",
@@ -51,6 +52,7 @@ const twins: Twin[] = [
     event: "Camp Fire, 2018 · Paradise, California",
     body: "The fire front over real terrain, with ember spotting and house-to-house ignition. Change the wind or the share of hardened homes, and read the structures lost.",
     check: "Checked against 18,666 CAL FIRE structure inspections",
+    url: SITE.fireTwinUrl,
   },
 ];
 
@@ -246,14 +248,14 @@ export default function Products() {
                     <span className="key lg:hidden" style={{ ["--key" as string]: PERILS[t.peril].color }} />
                     {t.name}
                   </h4>
-                  <Status live={t.live}>{t.live ? "Live" : "In build"}</Status>
+                  <Status live={!!t.url}>{t.url ? "Live" : "In build"}</Status>
                 </div>
                 <p className="mono mt-2 text-[10.5px] leading-relaxed tracking-[0.03em] text-fg-3">{t.event}</p>
                 <p className="mt-3 text-[13.5px] leading-relaxed text-fg-2">{t.body}</p>
                 <p className="caption mt-4 border-t border-line pt-3.5">{t.check}</p>
-                {t.live && (
-                  <a href={SITE.floodTwinUrl} className="link mt-4 self-start" {...(SITE.floodTwinUrl.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-                    Launch FloodTwin
+                {t.url && (
+                  <a href={t.url} className="link mt-4 self-start">
+                    Launch {t.name}
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M7 17 17 7M8 7h9v9" />
                     </svg>

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { clamp, int, interp, MS_TO_MPH, saffir, usd } from "@/lib/format";
 import { stormAt, windAt, type TrackPoint } from "@/lib/holland";
+import { SITE } from "@/lib/site";
 import { Panel, Skeleton, Tag, Transport, useJson, useOnScreen, type Metric } from "./parts";
 
 /** public/data/hero/hurricane.json, written by tools/build_hero_hurricane.py from the fitted fragility model. */
@@ -318,6 +319,7 @@ export default function HurricaneView() {
       peril="Hurricane"
       color="var(--hurricane)"
       event="Hurricane Michael · 10 Oct 2018"
+      twin={{ name: "StormTwin", href: SITE.stormTwinUrl }}
       metrics={metrics}
       controls={
         <Transport

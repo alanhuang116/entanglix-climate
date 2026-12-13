@@ -1,0 +1,21 @@
+/* StormTwin: what differs from the shared app.css (a byte copy of the FloodTwin edition's stylesheet).
+   Every colour is still a token from ../brand/brand.css. */
+
+:where(html, .on-dark, .on-light) {
+  --series-1: var(--hurricane);            /* the storm's wind, expected damage, the book after the event */
+}
+.chip i { background: var(--hurricane); }
+.poi { pointer-events: none; }
+#labels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 4; }
+#surge-link { text-decoration: none; }
+.legend { left: auto; right: 14px; max-width: 280px; min-width: 232px; }
+.kpi.hero .kpi-sub { max-width: 46ch; }
+.tabpanel .callout + .callout { margin-top: 8px; }
+.sec > .callout { margin-top: 10px; }
+
+/* phones: the clock keeps one line and the speed control takes its own row */
+@media (max-width: 620px) {
+  .transport { flex-wrap: wrap; row-gap: 8px; }
+  .transport .speed { flex: 1 0 100%; }
+  .clock { white-space: nowrap; }
+}

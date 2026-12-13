@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useRef, useState, type ReactNode } from "react";
 import scale from "@/data/scale.json";
 import { int, usd } from "@/lib/format";
 import { asset, SITE } from "@/lib/site";
@@ -11,6 +11,10 @@ import Head from "./Head";
 /** public/data/hero/flood-wall.json: the same storm run three times, with and without defences. */
 type Case = { loss_usd?: number; bldg_wet?: number; book_ltv100?: number };
 type WallData = { crest_m: number; clock: string; open: Case; wall: Case; wall_only?: Case };
+/** public/data/hero/storm-cases.json, written by tools/qa_stormtwin.mjs --cases from StormTwin itself. */
+type StormCases = { n_buildings: number; recorded: { damaged: number; severe: number }; cases: { name: string; damaged: number; severe: number }[] };
+/** public/data/hero/fire-cases.json, written by tools/qa_firetwin.mjs --cases from FireTwin itself. */
+type FireCases = { n_structures: number; recorded: { destroyed: number }; cases: { name: string; reached: number; destroyed: number }[]; note?: string };
 
 const M_TO_FT = 3.28084;
 
@@ -24,7 +28,7 @@ const engine: [string, string][] = [
 ];
 
 /** Two renders of the same moment; drag the divider to move between them. */
-function Compare({ before, after, labelBefore, labelAfter }: { before: string; after: string; labelBefore: string; labelAfter: string }) {
+function Compare({ before, after, labelBefore, labelAfter, flush }: { before: string; after: string; labelBefore: string; labelAfter: string; flush?: boolean }) {
   const box = useRef<HTMLDivElement | null>(null);
   const [pos, setPos] = useState(0.5);
   const drag = useRef(false);
@@ -38,7 +42,7 @@ function Compare({ before, after, labelBefore, labelAfter }: { before: string; a
   return (
     <div
       ref={box}
-      className="viewport aspect-[16/9] w-full cursor-ew-resize touch-none select-none rounded-[var(--radius)] border border-line shadow-[var(--shadow-2)]"
+      className={`viewport aspect-[16/9] w-full cursor-ew-resize touch-none select-none ${flush ? "" : "rounded-[var(--radius)] border border-line shadow-[var(--shadow-2)]"}`}
       onPointerDown={(e) => {
         drag.current = true;
         e.currentTarget.setPointerCapture(e.pointerId);
@@ -49,10 +53,10 @@ function Compare({ before, after, labelBefore, labelAfter }: { before: string; a
       onPointerCancel={() => (drag.current = false)}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={after} alt={labelAfter} className="absolute inset-0 h-full w-full object-cover" draggable={false} />
+      <img src={after} alt={labelAfter} className="absolute inset-0 h-full w-full object-cover" draggable={false} loading="lazy" />
       <div className="absolute inset-0" style={{ clipPath: `inset(0 ${(1 - pos) * 100}% 0 0)` }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={before} alt={labelBefore} className="absolute inset-0 h-full w-full object-cover" draggable={false} />
+        <img src={before} alt={labelBefore} className="absolute inset-0 h-full w-full object-cover" draggable={false} loading="lazy" />
       </div>
       <span className="tag absolute left-3 top-3">{labelBefore}</span>
       <span className="tag absolute right-3 top-3">{labelAfter}</span>
@@ -75,8 +79,79 @@ function Compare({ before, after, labelBefore, labelAfter }: { before: string; a
   );
 }
 
+function Live({ on }: { on: boolean }) {
+  return (
+    <span className="chip">
+      {on && <span className="dot dot-live" style={{ ["--dot" as string]: "var(--gain)" }} />}
+      {on ? "Live" : "In build"}
+    </span>
+  );
+}
+
+function Launch({ href, children, block }: { href: string; children: ReactNode; block?: boolean }) {
+  return (
+    <a href={href} className={`btn btn-primary ${block ? "w-full" : ""}`}>
+      {children}
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M7 17 17 7M8 7h9v9" />
+      </svg>
+    </a>
+  );
+}
+
+/** One of the two newer twins: a comparison of two runs on top, the figures of the cases below. */
+function TwinCard({
+  name,
+  color,
+  url,
+  event,
+  body,
+  compare,
+  children,
+  extra,
+}: {
+  name: string;
+  color: string;
+  url: string;
+  event: string;
+  body: string;
+  compare?: { before: string; after: string; labelBefore: string; labelAfter: string };
+  children?: ReactNode;
+  extra?: { href: string; label: string };
+}) {
+  return (
+    <div className="card-raised flex h-full flex-col overflow-hidden">
+      {url && compare && <Compare {...compare} flush />}
+      <div className="flex flex-1 flex-col p-6">
+        <div className="flex items-center justify-between gap-3">
+          <h3 className="h3 flex items-center gap-2.5 text-fg">
+            <span className="key" style={{ ["--key" as string]: color }} />
+            {name}
+          </h3>
+          <Live on={!!url} />
+        </div>
+        <p className="mono mt-2 text-[10.5px] leading-relaxed tracking-[0.03em] text-fg-3">{event}</p>
+        <p className="mt-3 text-[14px] leading-relaxed text-fg-2">{body}</p>
+        {url && children}
+        {url && (
+          <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-6">
+            <Launch href={url}>Launch {name}</Launch>
+            {extra && (
+              <a href={extra.href} className="link">
+                {extra.label}
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export default function Lab() {
   const wall = useJson<WallData>("data/hero/flood-wall.json");
+  const storm = useJson<StormCases>(SITE.stormTwinUrl ? "data/hero/storm-cases.json" : "data/hero/flood-wall.json");
+  const fire = useJson<FireCases>(SITE.fireTwinUrl ? "data/hero/fire-cases.json" : "data/hero/flood-wall.json");
   // the same storm three times: no defence, the waterfront wall, the wall with the gap at the rail yard closed
   const cases: { name: string; c: Case; best?: boolean }[] = wall
     ? [
@@ -86,6 +161,8 @@ export default function Lab() {
       ]
     : [];
   const crestFt = wall ? (wall.crest_m * M_TO_FT).toFixed(1) : "";
+  const stormCases = SITE.stormTwinUrl && storm && "cases" in storm ? storm : null;
+  const fireCases = SITE.fireTwinUrl && fire && "cases" in fire ? fire : null;
 
   return (
     <section id="lab" className="relative py-24 lg:py-32">
@@ -93,8 +170,8 @@ export default function Lab() {
         <Head
           index="05"
           kicker="Scenario Lab"
-          title="Run the storm. Then change it."
-          lede="The Lab is a physical simulation that runs in a browser on real terrain and real buildings. Replay a historical event, change the hazard or the defence, and read the effect on a portfolio in dollars."
+          title="Run the event. Then change it."
+          lede="Three physical simulations run in a browser on real terrain and real buildings: a flood, a hurricane and a wildfire. Replay the event, change the hazard or the defence, and read the effect on a portfolio."
         />
 
         <div className="mt-12 grid items-start gap-5 lg:grid-cols-12">
@@ -115,10 +192,11 @@ export default function Lab() {
           <Reveal delay={0.08} className="lg:col-span-5">
             <div className="card-raised p-6">
               <div className="flex items-center justify-between">
-                <h3 className="h3 text-fg">FloodTwin</h3>
-                <span className="chip">
-                  <span className="dot dot-live" style={{ ["--dot" as string]: "var(--gain)" }} /> Live
-                </span>
+                <h3 className="h3 flex items-center gap-2.5 text-fg">
+                  <span className="key" style={{ ["--key" as string]: "var(--flood)" }} />
+                  FloodTwin
+                </h3>
+                <Live on />
               </div>
               <p className="mt-3 text-[14px] leading-relaxed text-fg-2">
                 A shallow-water model on a 4 m grid, solved on the graphics card. Surge, cloudbursts, sea level rise, walls and pumps, with loss for every
@@ -159,9 +237,7 @@ export default function Lab() {
                   </tbody>
                 </table>
               )}
-              {cases.length > 0 && (
-                <p className="caption mt-3">Loss: expected building loss. Flooded: buildings. Over 100% LTV: loans in a 600-loan sample book.</p>
-              )}
+              {cases.length > 0 && <p className="caption mt-3">Loss: expected building loss. Flooded: buildings. Over 100% LTV: loans in a 600-loan sample book.</p>}
               {wall?.wall_only?.loss_usd != null && wall.wall.loss_usd != null && (
                 <p className="mt-4 border-t border-line pt-4 text-[13.5px] leading-relaxed text-fg-2">
                   A wall on the waterfront alone is outflanked through the rail yard. Closing that gap takes the loss from{" "}
@@ -169,14 +245,101 @@ export default function Lab() {
                   <span className="num font-medium text-fg">{usd(wall.wall.loss_usd)}</span>.
                 </p>
               )}
-              <a href={SITE.floodTwinUrl} className="btn btn-primary mt-6 w-full" {...(SITE.floodTwinUrl.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-                Launch FloodTwin
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M7 17 17 7M8 7h9v9" />
-                </svg>
-              </a>
+              <div className="mt-6">
+                <Launch href={SITE.floodTwinUrl} block>
+                  Launch FloodTwin
+                </Launch>
+              </div>
               <p className="caption mt-3 text-center">Opens the simulation. Best on a computer with a dedicated graphics card.</p>
             </div>
+          </Reveal>
+        </div>
+
+        <div className="mt-5 grid gap-5 lg:grid-cols-2">
+          <Reveal>
+            <TwinCard
+              name="StormTwin"
+              color="var(--hurricane)"
+              url={SITE.stormTwinUrl}
+              event="Hurricane Michael, 10 October 2018 · Florida Panhandle"
+              body="The wind field of the storm, run along the official track over 130,744 buildings in 13 counties. Move the landfall, change the storm's size or speed, or apply a newer building code, and read the change in expected damage."
+              compare={{
+                before: asset("media/lab/stormtwin-actual.webp"),
+                after: asset("media/lab/stormtwin-west.webp"),
+                labelBefore: "As it happened",
+                labelAfter: "Landfall 20 km west",
+              }}
+              extra={SITE.stormSurgeUrl ? { href: SITE.stormSurgeUrl, label: "Surge at Mexico Beach" } : undefined}
+            >
+              {stormCases && (
+                <>
+                  <table className="dtable mt-5">
+                    <thead>
+                      <tr>
+                        <th>End of the event</th>
+                        <th>Damaged</th>
+                        <th>Severe</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {stormCases.cases.map((c) => (
+                        <tr key={c.name}>
+                          <td>{c.name}</td>
+                          <td>{int(c.damaged)}</td>
+                          <td>{int(c.severe)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  <p className="caption mt-3">
+                    Expected buildings with any FEMA damage level, and with major damage or destroyed, of {int(stormCases.n_buildings)}. The model was fitted
+                    to this storm, so the first row is in-sample: FEMA recorded {int(stormCases.recorded.damaged)} and {int(stormCases.recorded.severe)}.
+                  </p>
+                </>
+              )}
+            </TwinCard>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <TwinCard
+              name="FireTwin"
+              color="var(--wildfire)"
+              url={SITE.fireTwinUrl}
+              event="Camp Fire, 8 November 2018 · Paradise, California"
+              body="Fire spread over real terrain and fuels, from the ignition at Pulga into Concow, Paradise and Magalia. Change the wind, the fuel moisture or the share of hardened homes, draw a fuel break, and read the structures lost."
+              compare={{
+                before: asset("media/lab/firetwin-base.webp"),
+                after: asset("media/lab/firetwin-whatif.webp"),
+                labelBefore: "As it happened",
+                labelAfter: "What if",
+              }}
+            >
+              {fireCases && (
+                <>
+                  <table className="dtable mt-5">
+                    <thead>
+                      <tr>
+                        <th>End of the run</th>
+                        <th>Reached</th>
+                        <th>Destroyed</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {fireCases.cases.map((c) => (
+                        <tr key={c.name}>
+                          <td>{c.name}</td>
+                          <td>{int(c.reached)}</td>
+                          <td>{int(c.destroyed)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  <p className="caption mt-3">
+                    Structures the fire reaches and structures expected destroyed, of {int(fireCases.n_structures)} inspected. CAL FIRE recorded{" "}
+                    {int(fireCases.recorded.destroyed)} destroyed.{fireCases.note ? ` ${fireCases.note}` : ""}
+                  </p>
+                </>
+              )}
+            </TwinCard>
           </Reveal>
         </div>
       </div>

@@ -48,3 +48,6 @@ next-env.d.ts
 
 # capture tooling installed for tools/capture_floodtwin.mjs
 /tools/.capture/
+
+# python caches left by the tools
+__pycache__/

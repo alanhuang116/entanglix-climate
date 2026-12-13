@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { clamp, int, interp, usd } from "@/lib/format";
-import { asset } from "@/lib/site";
+import { asset, SITE } from "@/lib/site";
 import { Panel, Skeleton, Tag, Transport, useJson, useOnScreen, type Metric } from "./parts";
 
 /** public/data/hero/flood.json, written by tools/capture_floodtwin.mjs from a FloodTwin run. */
@@ -95,6 +95,7 @@ export default function FloodView() {
       peril="Flood"
       color="var(--flood)"
       event="Hurricane Sandy · 29 Oct 2012"
+      twin={{ name: "FloodTwin", href: SITE.floodTwinUrl }}
       metrics={metrics}
       controls={
         <Transport playing={playing} onToggle={() => setPlaying((p) => !p)} value={clamp(vt, 0, dur)} max={dur} onSeek={seek} left={<>29 Oct · {clock}</>} />

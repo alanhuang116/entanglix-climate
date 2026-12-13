@@ -47,6 +47,7 @@ export function Panel({
   metrics,
   controls,
   innerRef,
+  twin,
 }: {
   peril: string;
   color: string;
@@ -55,6 +56,8 @@ export function Panel({
   metrics: Metric[];
   controls: ReactNode;
   innerRef?: React.Ref<HTMLElement>;
+  /** the full simulator behind this panel, once it is live */
+  twin?: { name: string; href: string };
 }) {
   return (
     <article ref={innerRef} className="card-raised flex min-w-0 flex-col overflow-hidden">
@@ -63,7 +66,21 @@ export function Panel({
           <span className="key" style={{ ["--key" as string]: color }} />
           <span className="text-[14px] font-semibold tracking-[-0.01em] text-fg">{peril}</span>
         </span>
-        <span className="mono truncate text-[10.5px] tracking-[0.04em] text-fg-3">{event}</span>
+        <span className="flex min-w-0 items-center gap-3">
+          <span className="mono truncate text-[10.5px] tracking-[0.04em] text-fg-3">{event}</span>
+          {twin?.href && (
+            <a
+              href={twin.href}
+              className="mono flex shrink-0 items-center gap-1 rounded-full border border-line-2 px-2 py-[3px] text-[10px] tracking-[0.04em] text-fg-2 transition-colors hover:border-fg hover:text-fg"
+              aria-label={`Open ${twin.name}, the full simulation`}
+            >
+              {twin.name}
+              <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M7 17 17 7M8 7h9v9" />
+              </svg>
+            </a>
+          )}
+        </span>
       </header>
       <div className="viewport aspect-[16/10] w-full">{children}</div>
       <dl className="grid grid-cols-2">

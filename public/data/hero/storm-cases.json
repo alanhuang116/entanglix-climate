@@ -1,0 +1,25 @@
+{
+ "source": "tools/qa_stormtwin.mjs --cases: StormTwin run in Chrome, end of event, stock as built",
+ "n_buildings": 130744,
+ "recorded": {
+  "damaged": 23898,
+  "severe": 637
+ },
+ "cases": [
+  {
+   "name": "As it happened",
+   "damaged": 23897,
+   "severe": 654
+  },
+  {
+   "name": "Landfall 20 km west",
+   "damaged": 37183,
+   "severe": 2741
+  },
+  {
+   "name": "Landfall 20 km east",
+   "damaged": 6111,
+   "severe": 60
+  }
+ ]
+}

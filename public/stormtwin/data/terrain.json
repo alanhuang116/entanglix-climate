@@ -1,0 +1,1 @@
+{"texture":{"file":"terrain.webp","width":4096,"height":3760},"height":{"file":"height.png","width":1024,"height":940,"step_m":0.5,"max_m":169.6},"source":"elevation: USGS 3DEP one arc-second; land cover and water: Annual NLCD 2024 (USGS)"}

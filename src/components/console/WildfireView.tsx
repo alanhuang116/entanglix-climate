@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { clamp, int, lerp, pct } from "@/lib/format";
-import { asset } from "@/lib/site";
+import { asset, SITE } from "@/lib/site";
 import { Panel, Skeleton, Tag, useJson, useOnScreen, type Metric } from "./parts";
 
 /** public/data/hero/wildfire.json, written by tools/build_hero_wildfire.py from the fitted wildfire model. */
@@ -169,6 +169,7 @@ export default function WildfireView() {
       peril="Wildfire"
       color="var(--wildfire)"
       event="Camp Fire · 8 Nov 2018"
+      twin={{ name: "FireTwin", href: SITE.fireTwinUrl }}
       metrics={metrics}
       controls={
         <>
