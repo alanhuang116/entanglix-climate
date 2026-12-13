@@ -13,6 +13,13 @@ type Case = { loss_usd?: number; bldg_wet?: number; book_ltv100?: number };
 type WallData = { crest_m: number; clock: string; open: Case; wall: Case; wall_only?: Case };
 /** public/data/hero/storm-cases.json, written by tools/qa_stormtwin.mjs --cases from StormTwin itself. */
 type StormCases = { n_buildings: number; recorded: { damaged: number; severe: number }; cases: { name: string; damaged: number; severe: number }[] };
+/** public/stormtwin/surge/data/validation.json, written by tools/build_stormtwin_surge.py: the surge runs and their check against surveyed marks. */
+type SurgeCase = { bldg_wet: number; loss_usd: number; book_ltv100: number };
+type SurgeData = {
+  end: { sensor: SurgeCase; dune: SurgeCase; dune_gates: SurgeCase };
+  observed: { town_buildings: number; destroyed: number };
+  stats: { all: { n_marks: number; raw: { mae: number }; corrected: { mae: number } } };
+};
 /** public/data/hero/fire-cases.json, written by tools/qa_firetwin.mjs --cases from FireTwin itself. */
 type FireCases = { n_structures: number; recorded: { destroyed: number }; overlap?: number[]; cases: { name: string; reached: number; destroyed: number }[] };
 
@@ -148,9 +155,146 @@ function TwinCard({
   );
 }
 
+/** StormTwin has two modules: the wind field over the whole footprint, and the surge at Mexico Beach street by street. */
+function StormCard({ wind, surge }: { wind: StormCases | null; surge: SurgeData | null }) {
+  const [mode, setMode] = useState<"wind" | "surge">("wind");
+  const hasSurge = !!SITE.stormSurgeUrl;
+  const onSurge = hasSurge && mode === "surge";
+  return (
+    <div className="card-raised flex h-full flex-col overflow-hidden">
+      {onSurge ? (
+        <Compare
+          key="surge"
+          before={asset("media/lab/stormtwin-surge-peak.webp")}
+          after={asset("media/lab/stormtwin-surge-dune.webp")}
+          labelBefore="As recorded"
+          labelAfter="With a raised dune"
+          flush
+        />
+      ) : (
+        <Compare
+          key="wind"
+          before={asset("media/lab/stormtwin-actual.webp")}
+          after={asset("media/lab/stormtwin-west.webp")}
+          labelBefore="As it happened"
+          labelAfter="Landfall 20 km west"
+          flush
+        />
+      )}
+      <div className="flex flex-1 flex-col p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h3 className="h3 flex items-center gap-2.5 text-fg">
+            <span className="key" style={{ ["--key" as string]: "var(--hurricane)" }} />
+            StormTwin
+          </h3>
+          <div className="flex items-center gap-2.5">
+            {hasSurge && (
+              <div role="tablist" aria-label="StormTwin module" className="seg">
+                <button type="button" role="tab" aria-selected={mode === "wind"} onClick={() => setMode("wind")}>
+                  Wind
+                </button>
+                <button type="button" role="tab" aria-selected={mode === "surge"} onClick={() => setMode("surge")}>
+                  Surge
+                </button>
+              </div>
+            )}
+            <Live on />
+          </div>
+        </div>
+        <p className="mono mt-2 text-[10.5px] leading-relaxed tracking-[0.03em] text-fg-3">
+          Hurricane Michael, 10 October 2018 · {onSurge ? "Mexico Beach, Florida" : "Florida Panhandle"}
+        </p>
+
+        {onSurge ? (
+          <>
+            <p className="mt-3 text-[14px] leading-relaxed text-fg-2">
+              The surge at Mexico Beach on a 4 m grid, on the FloodTwin solver, driven by the storm-tide sensor at the town pier. Raise the sea, restore the
+              dune or close its gaps, and read the loss for every building and for a loan book.
+            </p>
+            {surge && (
+              <>
+                <table className="dtable mt-5">
+                  <thead>
+                    <tr>
+                      <th>After the surge</th>
+                      <th>Loss</th>
+                      <th>Flooded</th>
+                      <th>Over 100% LTV</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {(
+                      [
+                        ["As recorded", surge.end.sensor],
+                        ["Raised dune", surge.end.dune],
+                        ["Dune with its gaps closed", surge.end.dune_gates],
+                      ] as [string, SurgeCase][]
+                    ).map(([name, c]) => (
+                      <tr key={name}>
+                        <td className="!whitespace-normal">{name}</td>
+                        <td>{usd(c.loss_usd)}</td>
+                        <td>{int(c.bldg_wet)}</td>
+                        <td>{int(c.book_ltv100)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <p className="caption mt-3">
+                  Still water only: waves, which did much of the damage here, are not modelled, so the loss is a floor. The hurricane centre counts{" "}
+                  {int(surge.observed.destroyed)} of {int(surge.observed.town_buildings)} buildings in the town destroyed by wind, waves and surge together.
+                  Against {surge.stats.all.n_marks} surveyed high-water marks the model stands {surge.stats.all.raw.mae.toFixed(2)} m low on average, and{" "}
+                  {surge.stats.all.corrected.mae.toFixed(2)} m off with a wave allowance. The dune line is an illustrative alignment.
+                </p>
+              </>
+            )}
+          </>
+        ) : (
+          <>
+            <p className="mt-3 text-[14px] leading-relaxed text-fg-2">
+              The wind field of the storm, run along the official track over 130,744 buildings in 13 counties. Move the landfall, change the storm&apos;s size
+              or speed, or apply a newer building code, and read the change in expected damage.
+            </p>
+            {wind && (
+              <>
+                <table className="dtable mt-5">
+                  <thead>
+                    <tr>
+                      <th>End of the event</th>
+                      <th>Damaged</th>
+                      <th>Severe</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {wind.cases.map((c) => (
+                      <tr key={c.name}>
+                        <td>{c.name}</td>
+                        <td>{int(c.damaged)}</td>
+                        <td>{int(c.severe)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <p className="caption mt-3">
+                  Expected buildings with any FEMA damage level, and with major damage or destroyed, of {int(wind.n_buildings)}. The model was fitted to this
+                  storm, so the first row is in-sample: FEMA recorded {int(wind.recorded.damaged)} and {int(wind.recorded.severe)}.
+                </p>
+              </>
+            )}
+          </>
+        )}
+
+        <div className="mt-auto pt-6">
+          <Launch href={onSurge ? SITE.stormSurgeUrl : SITE.stormTwinUrl}>{onSurge ? "Launch the surge module" : "Launch StormTwin"}</Launch>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function Lab() {
   const wall = useJson<WallData>("data/hero/flood-wall.json");
   const storm = useJson<StormCases>(SITE.stormTwinUrl ? "data/hero/storm-cases.json" : "data/hero/flood-wall.json");
+  const surge = useJson<SurgeData>(SITE.stormSurgeUrl ? "stormtwin/surge/data/validation.json" : "data/hero/flood-wall.json");
   const fire = useJson<FireCases>(SITE.fireTwinUrl ? "data/hero/fire-cases.json" : "data/hero/flood-wall.json");
   // the same storm three times: no defence, the waterfront wall, the wall with the gap at the rail yard closed
   const cases: { name: string; c: Case; best?: boolean }[] = wall
@@ -163,6 +307,7 @@ export default function Lab() {
   const crestFt = wall ? (wall.crest_m * M_TO_FT).toFixed(1) : "";
   const stormCases = SITE.stormTwinUrl && storm && "cases" in storm ? storm : null;
   const fireCases = SITE.fireTwinUrl && fire && "cases" in fire ? fire : null;
+  const surgeData = SITE.stormSurgeUrl && surge && "end" in surge ? surge : null;
 
   return (
     <section id="lab" className="relative py-24 lg:py-32">
@@ -257,47 +402,7 @@ export default function Lab() {
 
         <div className="mt-5 grid gap-5 lg:grid-cols-2">
           <Reveal>
-            <TwinCard
-              name="StormTwin"
-              color="var(--hurricane)"
-              url={SITE.stormTwinUrl}
-              event="Hurricane Michael, 10 October 2018 · Florida Panhandle"
-              body="The wind field of the storm, run along the official track over 130,744 buildings in 13 counties. Move the landfall, change the storm's size or speed, or apply a newer building code, and read the change in expected damage."
-              compare={{
-                before: asset("media/lab/stormtwin-actual.webp"),
-                after: asset("media/lab/stormtwin-west.webp"),
-                labelBefore: "As it happened",
-                labelAfter: "Landfall 20 km west",
-              }}
-              extra={SITE.stormSurgeUrl ? { href: SITE.stormSurgeUrl, label: "Surge at Mexico Beach" } : undefined}
-            >
-              {stormCases && (
-                <>
-                  <table className="dtable mt-5">
-                    <thead>
-                      <tr>
-                        <th>End of the event</th>
-                        <th>Damaged</th>
-                        <th>Severe</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {stormCases.cases.map((c) => (
-                        <tr key={c.name}>
-                          <td>{c.name}</td>
-                          <td>{int(c.damaged)}</td>
-                          <td>{int(c.severe)}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                  <p className="caption mt-3">
-                    Expected buildings with any FEMA damage level, and with major damage or destroyed, of {int(stormCases.n_buildings)}. The model was fitted
-                    to this storm, so the first row is in-sample: FEMA recorded {int(stormCases.recorded.damaged)} and {int(stormCases.recorded.severe)}.
-                  </p>
-                </>
-              )}
-            </TwinCard>
+            <StormCard wind={stormCases} surge={surgeData} />
           </Reveal>
           <Reveal delay={0.08}>
             <TwinCard

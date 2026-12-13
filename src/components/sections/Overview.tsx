@@ -56,7 +56,7 @@ const stages: Stage[] = [
     ask: "What does it cost?",
     cols: [
       { head: "Expected annual loss", text: "The average cost per year, in dollars and per $1,000 of value. The base of a rate or a reserve." },
-      { head: "Tail loss", text: "The loss in a 1-in-100 or a 1-in-1,000 year, for a building, a ZIP code or a whole book." },
+      { head: "Tail loss", text: "The loss in a 1-in-100 or a 1-in-1,000 year, for a property, a portfolio or a whole book." },
       { head: "Loan-to-value after the event", text: "What is left of the collateral once the repair cost is taken out, against the balance still owed." },
     ],
   },

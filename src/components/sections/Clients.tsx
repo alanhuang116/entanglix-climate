@@ -27,10 +27,10 @@ const clients: Client[] = [
       { stage: "Originate", ask: "Is this property a risk we want?", get: "Expected annual loss for the address, by peril", how: "API" },
       { stage: "Underwrite", ask: "How much cushion does the loan need?", get: "1-in-100 loss and loan-to-value after the event", how: "API" },
       { stage: "Service", ask: "Which loans did the storm reach?", get: "Event replay with the damaged collateral listed", how: "Scenario Lab" },
-      { stage: "Manage the book", ask: "Where is risk building up?", get: "Book roll-up by ZIP code under 2030 and 2060 pathways", how: "Portfolio run" },
+      { stage: "Manage the book", ask: "Where is risk building up?", get: "Loan-level results and the book roll-up under 2030 and 2060 pathways", how: "Portfolio run" },
       { stage: "Report", ask: "Can we show how the number was made?", get: "Versioned method and the validation record", how: "Documentation" },
     ],
-    previewTitle: "Sample output: flood risk by ZIP code",
+    previewTitle: "Sample output: property-level flood risk, rolled up by area",
   },
   {
     id: "insurers",
@@ -52,7 +52,7 @@ const clients: Client[] = [
     short: "Investors",
     lead: "Put physical risk on the same footing as the other numbers in a pool.",
     steps: [
-      { stage: "Screen", ask: "How exposed is this pool?", get: "Exposure and expected loss by state and ZIP code", how: "Data licence" },
+      { stage: "Screen", ask: "How exposed is this pool?", get: "Exposure and expected loss for each property, rolled up to the pool", how: "Data licence" },
       { stage: "Value", ask: "What does the risk cost each year?", get: "Expected loss in basis points of value", how: "Portfolio run" },
       { stage: "Stress", ask: "What happens in a bad year, and by 2060?", get: "Tail loss under two warming pathways", how: "Portfolio run" },
       { stage: "Adapt", ask: "How much do defences take back?", get: "The same scenario with defences raised", how: "Scenario Lab" },
@@ -69,8 +69,8 @@ const matrix: { line: string; name: string; peril: Peril; status?: string; cells
     name: "Flood",
     peril: "flood",
     cells: {
-      lenders: "Expected loss and loan-to-value after a flood, by ZIP code, including risk outside mapped flood zones",
-      insurers: "Rate adequacy against federal claims experience, and accumulation by ZIP code",
+      lenders: "Expected loss and loan-to-value after a flood for each property, including risk outside mapped flood zones",
+      insurers: "Rate adequacy against federal claims experience for each property, and accumulation over any area",
       investors: "Pool roll-ups for today and under warming pathways to 2060",
     },
   },
@@ -136,7 +136,7 @@ function ZipTable() {
       <table className="dtable min-w-[400px]">
         <thead>
           <tr>
-            <th>ZIP code</th>
+            <th>Area</th>
             <th>AAL per $1,000</th>
             <th>1-in-100</th>
             <th>By 2060</th>
@@ -158,7 +158,7 @@ function ZipTable() {
         </tbody>
       </table>
       <p className="caption mt-4">
-        AAL: average annual flood loss per $1,000 of value, {int(zips.reduce((s, z) => s + z.n_bldg, 0))} homes in these six ZIP codes. 1-in-100: loss as a
+        Each row is the sum of the homes in one sample area (a ZIP code), {int(zips.reduce((s, z) => s + z.n_bldg, 0))} homes in all. AAL: average annual flood loss per $1,000 of value. 1-in-100: loss as a
         share of value. By 2060: change in annual loss under SSP5-8.5 with defences at today&apos;s height, and with defences raised.
       </p>
     </div>

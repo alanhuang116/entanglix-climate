@@ -14,7 +14,7 @@ const items = [
   },
   {
     title: "Data licence",
-    body: "ZIP-level flood risk for the United States, for today's climate and two warming pathways, as tables for your own models.",
+    body: "Property-level flood risk for the United States, for today's climate and two warming pathways, for your properties or rolled up to any geography, as tables for your own models.",
     icon: (
       <path strokeLinecap="round" strokeLinejoin="round" d="M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3Zm0 0v5c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12v5c0 1.7 3.6 3 8 3s8-1.3 8-3v-5" />
     ),

@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import home from "@/data/home.json";
+import scale from "@/data/scale.json";
 import { int, MS_TO_MPH } from "@/lib/format";
 import { PERILS, SITE, type Peril } from "@/lib/site";
 import { useJson } from "../console/parts";
@@ -42,7 +43,7 @@ const twins: Twin[] = [
     peril: "hurricane",
     name: "StormTwin",
     event: "Hurricane Michael, 2018 · Florida Panhandle",
-    body: "The wind field of the storm over every building in 13 counties. Move the landfall, change the storm's size or speed, or apply a newer building code, and read the change in expected damage.",
+    body: "The wind field of the storm over every building in 13 counties, and the storm surge at Mexico Beach street by street. Move the landfall, change the storm's size or speed, raise a dune, and read the change in damage and loss.",
     check: `Reproduces the damage FEMA recorded on ${int(home.hurricane.n_buildings)} buildings (the model was fitted to this storm)`,
     url: SITE.stormTwinUrl,
   },
@@ -79,12 +80,14 @@ export default function Products() {
   const curves = useJson<Curves>("data/hero/curves.json");
   const f = home.flood;
   const s60 = f.scenarios.filter((s) => s.year === 2060);
+  const allHomes = scale.flood.series.exposure_funnel.rows.find((r) => r.stage.startsWith("Residential buildings"))?.buildings ?? 0;
+  const coverage = allHomes ? `${((f.n_bldg / allHomes) * 100).toFixed(1)}%` : "nearly all";
 
   const analytics: Analytics[] = [
     {
       peril: "flood",
-      title: "Flood loss for every US ZIP code",
-      body: `Building-level damage for ${(f.n_bldg / 1e6).toFixed(1)} million homes from river, rainfall and coastal flooding, rolled up to ${int(f.n_zip)} ZIP codes, for today's climate and two warming pathways.`,
+      title: "Flood loss for nearly every US home",
+      body: `Damage is modelled home by home for ${(f.n_bldg / 1e6).toFixed(1)} million residential buildings, ${coverage} of the national inventory, from river, rainfall and coastal flooding. Results roll up to any level: a loan book, a neighbourhood, a county.`,
       stats: [
         { v: `$${f.aal_bn.toFixed(1)}B`, k: "average annual loss today" },
         { v: `+${Math.round(Math.min(...s60.map((s) => s.chg)) * 100)} to +${Math.round(Math.max(...s60.map((s) => s.chg)) * 100)}%`, k: "by 2060, by pathway" },

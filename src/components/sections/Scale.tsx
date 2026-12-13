@@ -43,16 +43,15 @@ function Figure({ title, sub, children, wide }: { title: string; sub: string; ch
 
 /* ── 1. The flood model, stage by stage, on a log scale ─────────────────────────────────────────── */
 
-const LADDER = ["hourly_flows_read", "rain_cell_simulations", "elevation_cells", "loss_evaluations", "structures_screened", "buildings", "claims_calibration", "product_rows"];
+const LADDER = ["hourly_flows_read", "rain_cell_simulations", "elevation_cells", "loss_evaluations", "structures_screened", "buildings", "claims_calibration"];
 const LADDER_NAME: Record<string, string> = {
   hourly_flows_read: "Hourly river flows read",
   rain_cell_simulations: "Rainfall-flood cell simulations",
   elevation_cells: "Elevation cells",
   loss_evaluations: "Building-level loss evaluations",
   structures_screened: "Structure records screened",
-  buildings: "Homes modelled",
+  buildings: "Homes with their own loss figure",
   claims_calibration: "Insurance claims for calibration",
-  product_rows: "Rows in the ZIP-code product",
 };
 
 function Ladder() {
@@ -73,7 +72,7 @@ function Ladder() {
     <div ref={tip.ref} className="relative">
       <div ref={ref}>
         {rows.map((r, i) => {
-          const out = r.id === "product_rows";
+          const out = r.id === "buildings";
           return (
             <div
               key={r.id}
@@ -383,8 +382,12 @@ function FireBars() {
 
 export default function Scale() {
   const f = (id: string) => fact("flood", id);
+  // share of the residential buildings in the national inventory that the model covers (Alaska and Hawaii are not modelled)
+  const funnel = scale.flood.series.exposure_funnel.rows;
+  const allHomes = funnel.find((r) => r.stage.startsWith("Residential buildings"))?.buildings ?? 0;
+  const coverage = allHomes ? `${((f("buildings").value / allHomes) * 100).toFixed(1)}%` : "nearly all";
   const tiles = [
-    { v: `${(f("buildings").value / 1e6).toFixed(1)}M`, k: "homes modelled one by one", d: `in ${int(f("counties").value)} counties of 48 states and DC` },
+    { v: `${(f("buildings").value / 1e6).toFixed(1)}M`, k: "homes modelled one by one", d: `${coverage} of US residential buildings, in ${int(f("counties").value)} counties` },
     { v: `$${(f("replacement_value_usd").value / 1e12).toFixed(1)}T`, k: "replacement value covered", d: `${big(f("housing_units").value, 0)} housing units` },
     { v: big(f("reaches_flood_frequency").value), k: "river reaches with a flood-frequency curve", d: `${f("flow_record_years").value} years of hourly flow` },
     { v: int(f("rain_simulations").value), k: "rainfall-flood simulations on a GPU", d: `${int(f("watersheds").value)} watersheds, each under 11 design storms` },
@@ -398,13 +401,13 @@ export default function Scale() {
         <Head
           index="04"
           kicker="The data behind it"
-          title="From a trillion river readings to one figure per ZIP code"
-          lede="Scale is what lets a national model stay right at the level of a street. Every figure here is counted from the files the models read, and each chart opens as a table."
+          title="From a trillion river readings to a loss figure for every home"
+          lede={`Every result starts at a single property: ${(f("buildings").value / 1e6).toFixed(1)} million homes are modelled one by one, ${coverage} of the residential buildings in the national inventory. A figure for a loan book, a neighbourhood or a state is the sum of its homes. Every number here is counted from the files the models read, and each chart opens as a table.`}
         />
 
         <div className="mt-12 grid gap-5 lg:grid-cols-12">
           <Reveal className="lg:col-span-8">
-            <Figure title="The flood model, stage by stage" sub="How many records pass through each step, from raw observations to the product a client receives">
+            <Figure title="The flood model, stage by stage" sub="How many records pass through each step, from raw observations to a loss figure for each home">
               <Ladder />
             </Figure>
           </Reveal>

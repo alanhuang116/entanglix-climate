@@ -50,6 +50,8 @@ public/data/hero/            data behind the hero panels and the Lab comparison 
 public/data/flood/           state and county results, six sample ZIP codes, map boundaries (built by tools/)
 public/media/                replay video, stills, terrain
 public/floodtwin/            FloodTwin, finance and insurance edition (a static app)
+public/stormtwin/            StormTwin: Hurricane Michael wind simulator (a static app)
+public/firetwin/             FireTwin: Camp Fire spread simulator (a static app)
 tools/                       scripts that build the data and media from the product repositories
 ```
 
@@ -64,13 +66,19 @@ Nothing on the site is typed in by hand. Each figure is read from a product outp
 | `build_us_albers.mjs` | Census 2023 cartographic boundaries | `public/data/flood/us-albers-10m.json` |
 | `build_flood_data.py` | building-level flood results, the boundary file | `public/data/flood/states.json`, `counties.json`, `samples.json` |
 | `capture_floodtwin.mjs` | the FloodTwin web app, run in Chrome on a real GPU | `public/media/hero/flood-sandy.*`, `public/media/lab/*`, `public/data/hero/flood*.json` |
+| `build_stormtwin_data.py` | HurricaneVuln package, fitted model and building table, HURDAT2 track, 3DEP elevation | `public/stormtwin/data/*` (cell-level damage tables, buildings to draw, terrain) |
+| `qa_stormtwin.mjs` | StormTwin run in Chrome | checks against the product; with `--cases` `public/data/hero/storm-cases.json`, with `--stills` `public/media/lab/stormtwin-*.webp` |
+| `build_firetwin_data.py` | WildfireVuln package and inspection table, LANDFIRE fuels, 3DEP elevation, NIFC perimeters, the structure inventory | `public/firetwin/data/*` (unit-level loss tables, structures to draw, terrain, fuels) |
+| `qa_firetwin.mjs` | the FireTwin model run in Node and the app in Chrome | checks against the product and the mapped perimeters; with `--cases` `public/data/hero/fire-cases.json`, with `--stills` `public/media/lab/firetwin-*.webp` |
+| `qa_floodtwin.mjs` | FloodTwin run in Chrome | checks the three defence cases against `public/data/hero/flood-wall.json` |
 | `build_hero_hurricane.py` | HurricaneVuln package, fitted model and building table | `public/data/hero/hurricane.json`, hurricane part of `curves.json` |
 | `build_hero_wildfire.py` | WildfireVuln package, fitted model and inspection table, 3DEP elevation | `public/data/hero/wildfire.json`, `public/media/hero/camp-hillshade.webp`, wildfire part of `curves.json` |
 
 The scripts expect the source projects next to this one (`../flood-risk-atlas`, `../floodtwin`,
 `../hurricanevuln`, `../wildfirevuln`) or their locations in the environment variables named in each script's
-header. Only aggregates are written: no building-level records, no grid cell with fewer than five structures and
-no model coefficients. The flood results are published by state and county; ZIP-code records are published for
+header. Only aggregates of model output are written: no building-level model results, no group with fewer than
+five structures and no model coefficients. The simulators draw each building from public records (position, a
+size class and the damage level FEMA or CAL FIRE recorded), without addresses, owners or parcel numbers. The flood results are published by state and county; ZIP-code records are published for
 six sample ZIP codes only, and the full table is licensed.
 
 ## Deployment

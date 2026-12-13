@@ -13,7 +13,7 @@ export default function Head({ index, kicker, title, lede, aside }: { index: str
         <span className="eyebrow">{kicker}</span>
       </div>
       <div className="lg:col-span-9">
-        <h2 className="h2 max-w-[21ch] text-fg">{title}</h2>
+        <h2 className="h2 max-w-[26ch] text-fg">{title}</h2>
         {(lede || aside) && (
           <div className="mt-6 flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
             {lede && <p className="lede max-w-[43rem]">{lede}</p>}

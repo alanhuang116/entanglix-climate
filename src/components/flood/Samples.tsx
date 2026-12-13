@@ -137,7 +137,7 @@ function Report({ z, rps }: { z: Zip; rps: number[] }) {
   return (
     <div className="grid lg:grid-cols-12">
       <div className="border-b border-line p-5 sm:p-7 lg:col-span-4 lg:border-b-0 lg:border-r">
-        <span className="eyebrow">ZIP code {z.zip5}</span>
+        <span className="eyebrow">Sample area · ZIP code {z.zip5}</span>
         <h3 className="mt-2 text-[26px] font-medium leading-tight tracking-[-0.03em] text-fg">{z.place}</h3>
         <dl className="mt-6 grid grid-cols-2 gap-x-4 gap-y-5">
           <div>
@@ -220,7 +220,7 @@ function Report({ z, rps }: { z: Zip; rps: number[] }) {
           </tbody>
         </table>
         <p className="caption mt-4">
-          Raised: defences are raised with the hazard and keep their design standard. Where a ZIP code has no river or coastal defence, the two columns
+          Raised: defences are raised with the hazard and keep their design standard. Where an area has no river or coastal defence, the two columns
           are the same.
         </p>
         <p className="caption mt-3">
@@ -244,7 +244,7 @@ export default function SampleReports() {
   const z = data.zips.find((q) => q.zip5 === zip) ?? data.zips[0];
   return (
     <div className="card-raised overflow-hidden">
-      <div role="tablist" aria-label="Sample ZIP code" className="flex flex-wrap gap-2 border-b border-line px-5 py-4 sm:px-7">
+      <div role="tablist" aria-label="Sample area" className="flex flex-wrap gap-2 border-b border-line px-5 py-4 sm:px-7">
         {data.zips.map((q) => (
           <button
             key={q.zip5}
