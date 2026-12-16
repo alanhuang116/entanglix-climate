@@ -512,7 +512,7 @@ export default function Explorer() {
               </div>
               <dl className="grid grid-cols-2 gap-x-4 gap-y-5 border-b border-line px-5 py-5 sm:px-6">
                 <Stat k="Annual loss" v={usd(shown.get("aal", def, sc, peril))} sub={`${PERIL_LABEL[peril].toLowerCase()}, ${sc === "baseline" ? "today" : SCENARIOS.find((s) => s.id === sc)!.short}`} />
-                <Stat k="Per $1,000" v={`$${((shown.get("aal", def, sc, peril) / shown.value) * 1000).toFixed(2)}`} sub={`a year, of ${valueOf(basis)}`} />
+                <Stat k={basis === "structure" ? "Per $1,000" : "Per $1,000 of value"} v={`$${((shown.get("aal", def, sc, peril) / shown.value) * 1000).toFixed(2)}`} sub={basis === "structure" ? "of structure value, a year" : "a year"} />
                 <Stat k="1-in-100 loss" v={usd(shown.get("l100", def, sc, peril))} sub={`${((shown.get("l100", def, sc, peril) / shown.value) * 100).toFixed(2)}% of ${valueOf(basis)}`} />
                 <Stat k="Wet at 1-in-100" v={int(shown.get("nfl100", def, sc, peril))} sub={`${((shown.get("nfl100", def, sc, peril) / shown.n) * 100).toFixed(1)}% of ${int(shown.n)}`} />
               </dl>
