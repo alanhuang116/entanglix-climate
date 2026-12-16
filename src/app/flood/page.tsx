@@ -38,7 +38,7 @@ const steps = [
   {
     n: "03",
     title: "Damage",
-    body: "Depth-damage curves by building type turn the water depth at each building into a loss for the structure and its contents, at nine return periods from 1-in-2 to 1-in-1,000 years.",
+    body: "Depth-damage curves by building type turn the water depth at each building into a loss for the structure and for its contents, at nine return periods from 1-in-2 to 1-in-1,000 years.",
   },
   {
     n: "04",

@@ -2,7 +2,11 @@
 
   states.json    v1.1 results by state (the 48 contiguous states and DC) and the national totals
   counties.json  v1.1 results by county (5-digit FIPS)
-  samples.json   the full product record of six sample ZIP codes, plus their losses at every return period
+  states_structure.json, counties_structure.json
+                 the same tables with losses to the structure alone (no contents) and the structure value; the page
+                 loads them only when the visitor asks for structure losses
+  samples.json   the full product record of six sample ZIP codes, plus their losses at every return period, both for
+                 structure and contents and for the structure alone
 
 State and county figures are sums of the product's building-level results: the same buildings, the same joins
 and the same definitions as the ZIP product (flood project, scripts/10_aggregate_zip.py), grouped by the county
@@ -17,10 +21,12 @@ metric, peril, scenario and defence assumption), and it prints how the state tot
 state summary, which assigns whole ZIP codes to one state.
 
 Inputs (override with environment variables):
-  ECI_FLOOD        the US residential flood product (data/processed/risk, data/processed/exposure, data/outputs,
-                   config/, docs/, src/); default: a checkout next to this project
+  ECI_FLOOD        the US residential flood product (data/processed/risk, data/processed/risk_structure,
+                   data/processed/exposure, data/outputs, config/, docs/, src/); default: a checkout next to this
+                   project
   ECI_FLOOD_CACHE  optional parquet file that keeps the aggregated county table between runs (the aggregation
-                   reads every building, about two minutes); delete it after the product changes
+                   reads every building, about two minutes; the structure-only table is kept next to it with the
+                   ending _structure); delete both after the product changes
 The county boundaries, public/data/flood/us-albers-10m.json, must exist (tools/build_us_albers.mjs): county and
 state names come from it and the county codes of the two files are checked against each other.
 
@@ -62,19 +68,24 @@ FUTURE = [s for s in SCEN if s != "baseline"]
 
 
 # ------------------------------------------------------------------------------------------------ aggregation
-def aggregate() -> pd.DataFrame:
+def aggregate(structure: bool = False) -> pd.DataFrame:
     """One row per county: the sums of scripts/10_aggregate_zip.py, grouped by county instead of ZIP.
 
-    The building results are read one hydrologic region (HUC-2) at a time, so that the join stays in memory."""
-    if CACHE and Path(CACHE).exists():
-        print(f"county table: reusing {CACHE}")
-        return pd.read_parquet(CACHE)
-    rdir = path("processed", "risk", "buildings")
-    adir = path("processed", "risk", "buildings_adapt")
+    The building results are read one hydrologic region (HUC-2) at a time, so that the join stays in memory.
+    With ``structure`` the losses are those of the structure alone (data/processed/risk_structure)."""
+    cache = Path(CACHE) if CACHE else None
+    if cache and structure:
+        cache = cache.with_name(cache.stem + "_structure" + cache.suffix)
+    if cache and cache.exists():
+        print(f"county table: reusing {cache}")
+        return pd.read_parquet(cache)
+    rk = "risk_structure" if structure else "risk"
+    rdir = path("processed", rk, "buildings")
+    adir = path("processed", rk, "buildings_adapt")
     root = Path(os.environ.get("FLOODRISK_EXPOSURE_ROOT") or path("processed", "exposure"))
     expo = (root / "state=*" / "residential.parquet").as_posix()
     if not adir.exists() or not any(adir.glob("*.parquet")):
-        sys.exit("the raised-crest results (data/processed/risk/buildings_adapt) are missing")
+        sys.exit(f"the raised-crest results (data/processed/{rk}/buildings_adapt) are missing")
 
     def sums(adapt: bool) -> str:
         out = []
@@ -122,15 +133,16 @@ def aggregate() -> pd.DataFrame:
     st = tab.groupby("fips").agg(state_fips=("state_fips", "min"), state_fips_max=("state_fips_max", "max"))
     tab = st.join(tab.drop(columns=["state_fips", "state_fips_max"]).groupby("fips").sum()).reset_index()
     print(f"county table: {len(tab):,} counties, {int(tab.n.sum()):,} buildings, {time.time() - t0:.0f} s")
-    if CACHE:
-        Path(CACHE).parent.mkdir(parents=True, exist_ok=True)
-        tab.to_parquet(CACHE, index=False)
+    if cache:
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        tab.to_parquet(cache, index=False)
     return tab
 
 
-def complete(tab: pd.DataFrame) -> pd.DataFrame:
-    """Total value, and the raised-crest columns the variant does not change (as in the ZIP product)."""
-    extra = {"value": tab.value_struct + tab.value_cont}
+def complete(tab: pd.DataFrame, structure: bool = False) -> pd.DataFrame:
+    """The value the losses are measured against (structure and contents, or the structure alone), and the
+    raised-crest columns the variant does not change (as in the ZIP product)."""
+    extra = {"value": tab.value_struct if structure else tab.value_struct + tab.value_cont}
     for p in PERILS:
         for s in SCEN:
             for m in (*MONEY, "nfl100"):
@@ -170,8 +182,11 @@ def pack(tab: pd.DataFrame, sig: int | None, hide: np.ndarray) -> dict:
     return out
 
 
-def meta(level: str, rounding: str) -> dict:
+def meta(level: str, rounding: str, structure: bool = False) -> dict:
+    cover = "the structure alone (contents left out)" if structure else "structure and contents"
+    val = "full replacement cost of the structures" if structure else "full replacement cost of structures and contents"
     return {
+        "loss_basis": cover,
         "product": settings()["project"]["name"], "model_version": settings()["project"]["version"],
         "exposure_vintage": settings()["exposure"]["nsi_version"], "price_level": settings()["exposure"]["price_level"],
         "level": level,
@@ -197,15 +212,15 @@ def meta(level: str, rounding: str) -> dict:
             "name": "name",
             "n": "residential structures (Hazus RES1, RES2, RES3A-F); count",
             "units": "housing units in those structures; count",
-            "value": "full replacement cost of structures and contents; thousand USD",
+            "value": f"{val}; thousand USD",
             "n_defended": "residential buildings behind a flood defence for river or coastal flooding; count",
             "n_postfirm": "expected number of residential buildings in the SFHA built after the community's first "
                           "flood map and therefore elevated; count",
-            "aal": "average annual loss, structure and contents; thousand USD per year",
-            "l100": "conditional loss when each building experiences its own 1-in-100-year flood, summed; "
+            "aal": f"average annual loss, {cover}; thousand USD per year",
+            "l100": f"conditional loss, {cover}, when each building experiences its own 1-in-100-year flood, summed; "
                     "thousand USD",
-            "l1000": "conditional loss when each building experiences its own 1-in-1,000-year flood, summed; "
-                     "thousand USD",
+            "l1000": f"conditional loss, {cover}, when each building experiences its own 1-in-1,000-year flood, "
+                     "summed; thousand USD",
             "nfl100": "residential buildings with water at the building in the 1-in-100-year flood; count",
         },
         "ratios": "aal / value is the product's aal_ratio (multiply by 10,000 for basis points of value); "
@@ -234,15 +249,17 @@ def state_abbr() -> dict:
     return dict(zip(t.STATEFP, t.STATE))
 
 
-def reconcile(tab: pd.DataFrame, st: pd.DataFrame) -> dict:
+def reconcile(tab: pd.DataFrame, st: pd.DataFrame, structure: bool = False) -> dict:
     """Totals against the product's own summaries (data/outputs)."""
+    col = "_struct_usd" if structure else "_usd"                     # summary columns of this loss basis
+    val = "value_struct_usd" if structure else "value_total_usd"
     out = path("outputs")
     nat = pd.read_csv(out / "summary_national.csv")
     worst, worst_key = 0.0, ""
     for _, r in nat.iterrows():
         suf = "" if r.defence_scenario == "fixed-crest" else "_adapt"
         for m in MONEY:
-            mine, ref = float(tab[f"{m}__{r.peril}__{r.scenario_id}{suf}"].sum()), float(r[f"{m}_usd"])
+            mine, ref = float(tab[f"{m}__{r.peril}__{r.scenario_id}{suf}"].sum()), float(r[f"{m}{col}"])
             d = abs(mine - ref) / ref if ref else abs(mine)
             if d > worst:
                 worst, worst_key = d, f"{m} {r.peril} {r.scenario_id} {r.defence_scenario}"
@@ -252,8 +269,8 @@ def reconcile(tab: pd.DataFrame, st: pd.DataFrame) -> dict:
     if int(tab.n.sum()) != int(base.n_res_buildings) or worst > 1e-7:
         sys.exit(f"county table does not reproduce summary_national.csv (worst relative difference {worst:.2e}, {worst_key})")
     rec = {"national_buildings": int(tab.n.sum()), "national_aal_usd": float(tab["aal__combined__baseline"].sum()),
-           "national_aal_ref_usd": float(base.aal_usd), "national_worst_rel_diff": worst,
-           "national_value_rel_diff": abs(float(tab.value.sum()) - float(base.value_total_usd)) / float(base.value_total_usd)}
+           "national_aal_ref_usd": float(base[f"aal{col}"]), "national_worst_rel_diff": worst,
+           "national_value_rel_diff": abs(float(tab.value.sum()) - float(base[val])) / float(base[val])}
 
     # the product's state summary puts every ZIP in the state of most of its buildings; here a building counts
     # in the state it stands in, so ZIP codes that cross a state line move a little between neighbours
@@ -263,8 +280,8 @@ def reconcile(tab: pd.DataFrame, st: pd.DataFrame) -> dict:
     mine = st.set_index("fips")
     if set(ref.index) != set(mine.index):
         sys.exit(f"states differ from summary_state.csv: {sorted(set(ref.index) ^ set(mine.index))}")
-    d = pd.DataFrame({"aal": mine["aal__combined__baseline"], "aal_ref": ref.aal_usd, "n": mine.n, "n_ref": ref.n_res_buildings,
-                      "l100": mine["l100__combined__baseline"], "l100_ref": ref.l100_usd})
+    d = pd.DataFrame({"aal": mine["aal__combined__baseline"], "aal_ref": ref[f"aal{col}"], "n": mine.n, "n_ref": ref.n_res_buildings,
+                      "l100": mine["l100__combined__baseline"], "l100_ref": ref[f"l100{col}"]})
     d["aal_rel"] = d.aal / d.aal_ref - 1
     d["n_diff"] = d.n - d.n_ref
     d["l100_rel"] = d.l100 / d.l100_ref - 1
@@ -288,17 +305,19 @@ def top_bottom(tab: pd.DataFrame, names: dict, abbr: dict) -> None:
             print(f"    {r.label}: {fmt(r[key])} (AAL ${r.aal / 1e3:,.1f}K, {r.bp:.3f} bp, {int(r.n):,} structures)")
 
 
-def states_counties() -> None:
+def states_counties(structure: bool = False) -> None:
+    print("\n== losses to " + ("the structure alone" if structure else "structure and contents"))
+    ending = "_structure.json" if structure else ".json"
     cnames, snames = boundaries()
     abbr = state_abbr()
-    tab = complete(aggregate())
+    tab = complete(aggregate(structure), structure)
     if (tab.state_fips != tab.state_fips_max).any() or (tab.state_fips != tab.fips.str[:2]).any():
         sys.exit("a county code maps to more than one state")
     numeric = [c for c in tab.columns if c not in ("fips", "state_fips", "state_fips_max")]
     st = tab.groupby("state_fips")[numeric].sum().reset_index().rename(columns={"state_fips": "fips"})
     nat = tab[numeric].sum().to_frame().T
 
-    rec = reconcile(tab, st)
+    rec = reconcile(tab, st, structure)
     print(f"national: {rec['national_buildings']:,} buildings; AAL ${rec['national_aal_usd'] / 1e9:.4f} bn against "
           f"${rec['national_aal_ref_usd'] / 1e9:.4f} bn in summary_national.csv; worst relative difference over every "
           f"metric, peril, scenario and defence {rec['national_worst_rel_diff']:.1e}; value {rec['national_value_rel_diff']:.1e}")
@@ -329,7 +348,7 @@ def states_counties() -> None:
     suppressed = tab.fips[hide].tolist()
     print(f"counties with fewer than {MIN_STRUCTURES} structures, published as missing: {len(suppressed)} {suppressed}")
 
-    m = meta("county", "4 significant figures")
+    m = meta("county", "4 significant figures", structure)
     m["fields"]["fips"] = "5-digit county FIPS code, current vintage (Connecticut by planning region)"
     m["fields"]["name"] = "county name as in the Census Bureau's 2023 boundary file"
     m.update({"n_counties": int(len(tab)), "suppress_below_structures": MIN_STRUCTURES, "suppressed": suppressed,
@@ -338,10 +357,10 @@ def states_counties() -> None:
                             "with d3.geoAlbersUsa to 975 x 610, TopoJSON objects counties, states, nation"})
     counties = {"meta": m, "fips": tab.fips.tolist(), "name": [cnames[f] for f in tab.fips]}
     counties.update(pack(tab, 4, hide))
-    dump(counties, "counties.json")
+    dump(counties, "counties" + ending)
 
     none = np.zeros(len(st), bool)
-    m = meta("state", "nearest thousand")
+    m = meta("state", "nearest thousand", structure)
     m["fields"]["fips"] = "2-digit state FIPS code"
     m["fields"]["abbr"] = "postal abbreviation"
     m["fields"]["name"] = "state name"
@@ -353,7 +372,7 @@ def states_counties() -> None:
     national = pack(nat, None, np.zeros(1, bool))
     states["national"] = json.loads(json.dumps(national), object_hook=lambda o: {k: (v[0] if isinstance(v, list) else v)
                                                                                  for k, v in o.items()})
-    dump(states, "states.json")
+    dump(states, "states" + ending)
 
     # rounding: published county values against published state values
     pub = pd.DataFrame({"st": [f[:2] for f in counties["fips"]], "aal": counties["aal"]["fixed"]["baseline"]["combined"]})
@@ -375,9 +394,11 @@ def samples() -> None:
     rps = return_periods()
 
     # losses at every return period, exactly as the product's platform builds them (scripts/11_build_platform.py)
-    src = (path("processed", "risk", "zcta_rp") / "*.parquet").as_posix()
     zl = ", ".join(f"'{z}'" for z, _ in SAMPLE_ZIPS)
-    zrp = duckdb.execute(f"""
+
+    def by_return_period(rk: str) -> pd.DataFrame:
+        src = (path("processed", rk, "zcta_rp") / "*.parquet").as_posix()
+        return duckdb.execute(f"""
         WITH z AS (SELECT * FROM read_parquet('{src}') WHERE zcta IN ({zl})),
              f AS (SELECT * FROM z WHERE NOT ends_with(scenario_id, '_adapt')),
              a AS (SELECT huc8, zcta, peril, replace(scenario_id, '_adapt', '') AS sid, rp, loss_usd
@@ -387,6 +408,8 @@ def samples() -> None:
         FROM f LEFT JOIN a ON a.huc8 = f.huc8 AND a.zcta = f.zcta AND a.peril = f.peril AND a.sid = f.scenario_id
                          AND a.rp = f.rp
         GROUP BY ALL""").df()
+
+    curves = {"": by_return_period("risk"), "_structure": by_return_period("risk_structure")}
 
     static = ["n_res_buildings", "n_housing_units", "value_struct_usd", "value_cont_usd", "value_total_usd",
               "value_struct_depr_usd", "pop_night", "n_bldg_defended", "n_bldg_postfirm"]
@@ -403,23 +426,28 @@ def samples() -> None:
             rec[k] = int(round(float(b[k])))
         for k in ("exposure_vintage", "price_level", "model_version"):
             rec[k] = str(b[k])
-        rec["metrics"], rec["loss_by_return_period_usd"] = {}, {}
-        for dlab, col in (("fixed-crest", "fixed"), ("raised-crest", "raised")):
-            rec["metrics"][dlab], rec["loss_by_return_period_usd"][dlab] = {}, {}
-            for s in SCEN:
-                rec["metrics"][dlab][s], rec["loss_by_return_period_usd"][dlab][s] = {}, {}
-                for p in PERILS:
-                    row = d[(d.defence_scenario == dlab) & (d.scenario_id == s) & (d.peril == p)].iloc[0]
-                    rec["metrics"][dlab][s][p] = {
-                        k: (int(row[k]) if k == "n_bldg_flooded_100yr" else
-                            int(round(float(row[k]))) if k.endswith("_usd") else float(f"{float(row[k]):.6g}"))
-                        for k in metrics}
-                    c = zrp[(zrp.zcta == z) & (zrp.scenario_id == s) & (zrp.peril == p)].set_index("rp")[col]
-                    c = c.reindex(rps).fillna(0.0)
-                    rec["loss_by_return_period_usd"][dlab][s][p] = [int(round(v)) for v in c]
-                    for rp, key in ((100, "l100_usd"), (1000, "l1000_usd")):   # the curve must pass through the table
-                        ref = float(row[key])
-                        worst = max(worst, abs(float(c[rp]) - ref) / ref if ref else abs(float(c[rp])))
+        for tag, zrp in curves.items():                    # "" = structure and contents, "_structure" = structure alone
+            mk, ck = f"metrics{tag}", f"loss_by_return_period_usd{tag}"
+            # the structure columns of the product, stored under the plain names so that the page can swap the records
+            src_col = {k: (k.replace("_usd", "_struct_usd").replace("_ratio", "_struct_ratio")
+                           if tag and k.split("_")[0] in MONEY else k) for k in metrics}
+            rec[mk], rec[ck] = {}, {}
+            for dlab, col in (("fixed-crest", "fixed"), ("raised-crest", "raised")):
+                rec[mk][dlab], rec[ck][dlab] = {}, {}
+                for s in SCEN:
+                    rec[mk][dlab][s], rec[ck][dlab][s] = {}, {}
+                    for p in PERILS:
+                        row = d[(d.defence_scenario == dlab) & (d.scenario_id == s) & (d.peril == p)].iloc[0]
+                        rec[mk][dlab][s][p] = {
+                            k: (int(row[src_col[k]]) if k == "n_bldg_flooded_100yr" else
+                                int(round(float(row[src_col[k]]))) if k.endswith("_usd") else float(f"{float(row[src_col[k]]):.6g}"))
+                            for k in metrics}
+                        c = zrp[(zrp.zcta == z) & (zrp.scenario_id == s) & (zrp.peril == p)].set_index("rp")[col]
+                        c = c.reindex(rps).fillna(0.0)
+                        rec[ck][dlab][s][p] = [int(round(v)) for v in c]
+                        for rp, key in ((100, "l100_usd"), (1000, "l1000_usd")):   # the curve must pass through the table
+                            ref = float(row[src_col[key]])
+                            worst = max(worst, abs(float(c[rp]) - ref) / ref if ref else abs(float(c[rp])))
         zips.append(rec)
     if worst > 1e-6:
         sys.exit(f"losses by return period do not match the ZIP table (relative difference {worst:.2e})")
@@ -437,7 +465,9 @@ def samples() -> None:
             "product": settings()["project"]["name"], "model_version": settings()["project"]["version"],
             "note": "The full product record of six sample ZIP codes. Field names, units and scenario names are those "
                     "of the ZIP product (zip_flood_risk_long); money is in whole US dollars and counts are whole numbers.",
-            "layout": "metrics and loss_by_return_period_usd are nested as defence_scenario -> scenario_id -> peril",
+            "layout": "metrics and loss_by_return_period_usd are nested as defence_scenario -> scenario_id -> peril; "
+                      "metrics_structure and loss_by_return_period_usd_structure hold the same fields for the structure "
+                      "alone (contents left out), with ratios to the structure replacement value",
             "defence_scenarios": ["fixed-crest", "raised-crest"],
             "scenarios": [{"id": k, "label": v["label"], "ssp": v["ssp"] or "present", "year": int(v["year"])}
                           for k, v in SCEN.items()],
@@ -457,6 +487,7 @@ def samples() -> None:
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     states_counties()
+    states_counties(structure=True)
     samples()
 
 

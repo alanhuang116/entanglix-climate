@@ -4,9 +4,11 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { asset } from "@/lib/site";
 
 /** Fetch a JSON file from public/ once; `null` while loading, `undefined` if it failed. */
-export function useJson<T>(path: string): T | null | undefined {
+/** Fetches a JSON file: null while loading (or while there is no path yet), undefined when it failed. */
+export function useJson<T>(path: string | null): T | null | undefined {
   const [data, setData] = useState<T | null | undefined>(null);
   useEffect(() => {
+    if (!path) return;
     let alive = true;
     fetch(asset(path))
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))

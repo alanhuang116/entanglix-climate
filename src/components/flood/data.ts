@@ -1,5 +1,15 @@
 /** Types and helpers for public/data/flood/*.json (built by tools/build_flood_data.py). */
 
+/** What a loss covers: the building with its contents, or the building alone (the collateral of a loan). */
+export type Basis = "total" | "structure";
+export const BASES: { id: Basis; label: string }[] = [
+  { id: "total", label: "Structure + contents" },
+  { id: "structure", label: "Structure only" },
+];
+/** The value a loss is measured against, as it reads in a label. */
+export const valueOf = (b: Basis) => (b === "structure" ? "structure value" : "value");
+export const inBasis = (text: string, b: Basis) => (b === "structure" ? text.replace("of value", "of structure value") : text);
+
 export type Scenario = "baseline" | "ssp245_2030" | "ssp245_2060" | "ssp585_2030" | "ssp585_2060";
 export type PerilKey = "combined" | "fluvial" | "pluvial" | "coastal";
 export type Defence = "fixed" | "raised";

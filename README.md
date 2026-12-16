@@ -48,7 +48,8 @@ src/data/home.json           headline figures, sample tables and validation seri
 src/data/scale.json          how much data and computation sits behind each product (built by tools/)
 public/brand/                tokens, fonts, the contour-line motif
 public/data/hero/            data behind the hero panels and the Lab comparison (built by tools/)
-public/data/flood/           state and county results, six sample ZIP codes, map boundaries (built by tools/)
+public/data/flood/           state and county results, six sample ZIP codes, map boundaries (built by tools/);
+                             *_structure.json: the same with losses to the structure alone, fetched on demand
 public/media/                replay video, stills, terrain
 public/floodtwin/            FloodTwin, finance and insurance edition (a static app)
 public/stormtwin/            StormTwin: Hurricane Michael wind simulator (a static app)
@@ -66,7 +67,7 @@ Nothing on the site is typed in by hand. Each figure is read from a product outp
 | `build_home_data.py` | flood product outputs, FloodTwin validation, hurricane and wildfire model bundles | `src/data/home.json` |
 | `build_scale_data.py` | the data files, logs and documentation of the four products | `src/data/scale.json` |
 | `build_us_albers.mjs` | Census 2023 cartographic boundaries | `public/data/flood/us-albers-10m.json` |
-| `build_flood_data.py` | building-level flood results, the boundary file | `public/data/flood/states.json`, `counties.json`, `samples.json` |
+| `build_flood_data.py` | building-level flood results, the boundary file | `public/data/flood/states.json`, `counties.json`, their `_structure` versions, `samples.json` |
 | `capture_floodtwin.mjs` | the FloodTwin web app, run in Chrome on a real GPU | `public/media/hero/flood-sandy.*`, `public/media/lab/*`, `public/data/hero/flood*.json` |
 | `build_stormtwin_data.py` | HurricaneVuln package, fitted model and building table, HURDAT2 track, 3DEP elevation | `public/stormtwin/data/*` (cell-level damage tables, buildings to draw, terrain) |
 | `qa_stormtwin.mjs` | StormTwin run in Chrome | checks against the product; with `--cases` `public/data/hero/storm-cases.json`, with `--stills` `public/media/lab/stormtwin-*.webp` |

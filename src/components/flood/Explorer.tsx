@@ -7,7 +7,8 @@ import { int, usd } from "@/lib/format";
 import { useJson } from "../console/parts";
 import { useTheme } from "../Theme";
 import { Key, useTip } from "../viz/tip";
-import { classOf, METRICS, metricValue, nationRow, PERIL_LABEL, rowOf, SCENARIOS, type Areas, type Defence, type Metric, type PerilKey, type Row, type Scenario } from "./data";
+import { BasisSwitch, Seg, setBasis, useBasis } from "./basis";
+import { classOf, inBasis, METRICS, metricValue, nationRow, PERIL_LABEL, rowOf, SCENARIOS, valueOf, type Areas, type Basis, type Defence, type Metric, type PerilKey, type Row, type Scenario } from "./data";
 
 /* The map is drawn on a canvas from boundaries that are already projected (975 x 610, Albers USA). */
 const MAP_W = 975;
@@ -47,16 +48,25 @@ function linesOf(geom: GeoJSON.MultiLineString): Path2D {
 
 const PERILS: PerilKey[] = ["combined", "fluvial", "pluvial", "coastal"];
 
-function Seg<T extends string>({ value, options, onChange, label }: { value: T; options: { id: T; label: string; disabled?: boolean }[]; onChange: (v: T) => void; label: string }) {
-  return (
-    <div role="group" aria-label={label} className="seg">
-      {options.map((o) => (
-        <button key={o.id} type="button" aria-pressed={value === o.id} disabled={o.disabled} onClick={() => onChange(o.id)} className="disabled:cursor-not-allowed disabled:opacity-40">
-          {o.label}
-        </button>
-      ))}
-    </div>
-  );
+/**
+ * The tables behind the map. Losses to the structure alone come in their own files, fetched the first time they
+ * are asked for; until both have arrived the map keeps showing structure and contents, labels included.
+ */
+function useAreas(): { basis: Basis; states: Areas | null | undefined; counties: Areas | null | undefined } {
+  const want = useBasis();
+  const [asked, setAsked] = useState(false);
+  useEffect(() => {
+    if (want === "structure") setAsked(true);
+  }, [want]);
+  const states = useJson<Areas>("data/flood/states.json");
+  const counties = useJson<Areas>("data/flood/counties.json");
+  const sStates = useJson<Areas>(asked ? "data/flood/states_structure.json" : null);
+  const sCounties = useJson<Areas>(asked ? "data/flood/counties_structure.json" : null);
+  const failed = sStates === undefined || sCounties === undefined;
+  useEffect(() => {
+    if (failed && want === "structure") setBasis("total");
+  }, [failed, want]);
+  return want === "structure" && sStates && sCounties ? { basis: "structure", states: sStates, counties: sCounties } : { basis: "total", states, counties };
 }
 
 /** Annual loss today, in 2030 and in 2060 under the two pathways. */
@@ -144,8 +154,7 @@ function Stat({ k, v, sub }: { k: string; v: string; sub?: string }) {
 }
 
 export default function Explorer() {
-  const states = useJson<Areas>("data/flood/states.json");
-  const counties = useJson<Areas>("data/flood/counties.json");
+  const { basis, states, counties } = useAreas();
   const topo = useJson<Topology>("data/flood/us-albers-10m.json");
   const theme = useTheme();
   const tip = useTip();
@@ -375,6 +384,7 @@ export default function Explorer() {
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3 border-b border-line px-5 py-4 sm:px-7">
         <Seg label="Measure" value={metric} onChange={setMetric} options={METRICS.map((m) => ({ id: m.id, label: m.label }))} />
         <Seg label="Flood type" value={peril} onChange={setPeril} options={PERILS.map((p) => ({ id: p, label: p === "combined" ? "All" : PERIL_LABEL[p] }))} />
+        <BasisSwitch />
         <label className="flex items-center gap-2 text-[12.5px] text-fg-3">
           Climate
           <select value={sc} onChange={(e) => setScenario(e.target.value as Scenario)} className="field !h-[38px] !w-auto !rounded-full !px-3.5 !text-[13px]">
@@ -435,7 +445,7 @@ export default function Explorer() {
               className="absolute inset-0 h-full w-full cursor-pointer"
               style={{ width: size.w, height: size.h }}
               role="img"
-              aria-label={`Map of the contiguous United States shaded by ${spec.unit.toLowerCase()}. The table below the map lists the highest areas.`}
+              aria-label={`Map of the contiguous United States shaded by ${inBasis(spec.unit, basis).toLowerCase()}. The table below the map lists the highest areas.`}
               onPointerMove={(e) => {
                 const key = hit(e);
                 setHover(key);
@@ -475,7 +485,7 @@ export default function Explorer() {
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
             <div>
-              <div className="caption mb-1.5">{spec.unit}{sc !== "baseline" ? `, ${SCENARIOS.find((s) => s.id === sc)!.label}` : ""}</div>
+              <div className="caption mb-1.5">{inBasis(spec.unit, basis)}{sc !== "baseline" ? `, ${SCENARIOS.find((s) => s.id === sc)!.label}` : ""}</div>
               <div className="flex">
                 {legend.map((l, i) => (
                   <div key={i} className="w-[46px]">
@@ -502,9 +512,9 @@ export default function Explorer() {
               </div>
               <dl className="grid grid-cols-2 gap-x-4 gap-y-5 border-b border-line px-5 py-5 sm:px-6">
                 <Stat k="Annual loss" v={usd(shown.get("aal", def, sc, peril))} sub={`${PERIL_LABEL[peril].toLowerCase()}, ${sc === "baseline" ? "today" : SCENARIOS.find((s) => s.id === sc)!.short}`} />
-                <Stat k="Per $1,000 of value" v={`$${((shown.get("aal", def, sc, peril) / shown.value) * 1000).toFixed(2)}`} sub="a year" />
-                <Stat k="1-in-100 loss" v={usd(shown.get("l100", def, sc, peril))} sub={`${((shown.get("l100", def, sc, peril) / shown.value) * 100).toFixed(2)}% of value`} />
-                <Stat k="Buildings wet at 1-in-100" v={int(shown.get("nfl100", def, sc, peril))} sub={`${((shown.get("nfl100", def, sc, peril) / shown.n) * 100).toFixed(1)}% of ${int(shown.n)}`} />
+                <Stat k="Per $1,000" v={`$${((shown.get("aal", def, sc, peril) / shown.value) * 1000).toFixed(2)}`} sub={`a year, of ${valueOf(basis)}`} />
+                <Stat k="1-in-100 loss" v={usd(shown.get("l100", def, sc, peril))} sub={`${((shown.get("l100", def, sc, peril) / shown.value) * 100).toFixed(2)}% of ${valueOf(basis)}`} />
+                <Stat k="Wet at 1-in-100" v={int(shown.get("nfl100", def, sc, peril))} sub={`${((shown.get("nfl100", def, sc, peril) / shown.n) * 100).toFixed(1)}% of ${int(shown.n)}`} />
               </dl>
               <div className="border-b border-line px-5 py-5 sm:px-6">
                 <div className="metric-label mb-2.5">Annual loss by flood type</div>

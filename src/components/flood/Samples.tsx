@@ -5,11 +5,14 @@ import { clamp, int, usd } from "@/lib/format";
 import { useJson } from "../console/parts";
 import DataTable from "../viz/table";
 import { Key, useTip } from "../viz/tip";
-import { PERIL_LABEL, SCENARIOS, type PerilKey, type Scenario } from "./data";
+import { BasisSwitch, useBasis } from "./basis";
+import { PERIL_LABEL, SCENARIOS, valueOf, type Basis, type PerilKey, type Scenario } from "./data";
 
 /** public/data/flood/samples.json: the full product record for six ZIP codes. */
 type M = { aal_usd: number; aal_ratio: number; l100_usd: number; l100_ratio: number; l1000_usd: number; l1000_ratio: number; n_bldg_flooded_100yr: number; pct_bldg_flooded_100yr: number };
 type Crest = "fixed-crest" | "raised-crest";
+type Losses = Record<Crest, Record<Scenario, Record<PerilKey, M>>>;
+type Curves = Record<Crest, Record<Scenario, Record<PerilKey, number[]>>>;
 type Zip = {
   zip5: string;
   place: string;
@@ -17,24 +20,28 @@ type Zip = {
   n_res_buildings: number;
   n_housing_units: number;
   value_total_usd: number;
+  value_struct_usd: number;
   pop_night: number;
   n_bldg_defended: number;
   n_bldg_postfirm: number;
   price_level: string;
   model_version: string;
-  metrics: Record<Crest, Record<Scenario, Record<PerilKey, M>>>;
-  loss_by_return_period_usd: Record<Crest, Record<Scenario, Record<PerilKey, number[]>>>;
+  metrics: Losses;
+  metrics_structure?: Losses;
+  loss_by_return_period_usd: Curves;
+  loss_by_return_period_usd_structure?: Curves;
 };
 type Samples = { meta: { return_periods: number[] }; zips: Zip[] };
 
 const signed = (x: number) => `${x >= 0 ? "+" : "−"}${Math.abs(x * 100).toFixed(0)}%`;
 
 /** Loss when every building sees its own flood of a given return period, today and in 2060. */
-function LossCurve({ z, rps }: { z: Zip; rps: number[] }) {
+function LossCurve({ z, rps, basis }: { z: Zip; rps: number[]; basis: Basis }) {
   const tip = useTip();
   const [hot, setHot] = useState<number | null>(null);
-  const now = z.loss_by_return_period_usd["fixed-crest"].baseline.combined;
-  const fut = z.loss_by_return_period_usd["fixed-crest"].ssp585_2060.combined;
+  const curves = (basis === "structure" && z.loss_by_return_period_usd_structure) || z.loss_by_return_period_usd;
+  const now = curves["fixed-crest"].baseline.combined;
+  const fut = curves["fixed-crest"].ssp585_2060.combined;
   const W = 340;
   const H = 236;
   const m = { l: 44, r: 12, t: 12, b: 36 };
@@ -120,9 +127,10 @@ function LossCurve({ z, rps }: { z: Zip; rps: number[] }) {
   );
 }
 
-function Report({ z, rps }: { z: Zip; rps: number[] }) {
-  const fx = z.metrics["fixed-crest"];
-  const rz = z.metrics["raised-crest"];
+function Report({ z, rps, basis }: { z: Zip; rps: number[]; basis: Basis }) {
+  const losses = (basis === "structure" && z.metrics_structure) || z.metrics;
+  const fx = losses["fixed-crest"];
+  const rz = losses["raised-crest"];
   const b = fx.baseline.combined;
   const perils = (["pluvial", "fluvial", "coastal"] as PerilKey[]).map((p, i) => ({ p, v: fx.baseline[p].aal_usd, tone: ["var(--flood-6)", "var(--flood-4)", "var(--flood-2)"][i] }));
   const sum = perils.reduce((s, q) => s + q.v, 0) || 1;
@@ -130,7 +138,7 @@ function Report({ z, rps }: { z: Zip; rps: number[] }) {
     ["Residential buildings", int(z.n_res_buildings)],
     ["Housing units", int(z.n_housing_units)],
     ["Residents", int(z.pop_night)],
-    ["Replacement value", usd(z.value_total_usd)],
+    basis === "structure" ? ["Structure replacement value", usd(z.value_struct_usd)] : ["Replacement value, with contents", usd(z.value_total_usd)],
     ["Behind a flood defence", int(z.n_bldg_defended)],
     ["Built to flood-map rules", int(z.n_bldg_postfirm)],
   ];
@@ -143,17 +151,17 @@ function Report({ z, rps }: { z: Zip; rps: number[] }) {
           <div>
             <dt className="metric-label">Annual loss</dt>
             <dd className="mt-1 text-[24px] font-medium leading-none tracking-[-0.035em] text-fg">{usd(b.aal_usd)}</dd>
-            <dd className="metric-sub mt-1">${(b.aal_ratio * 1000).toFixed(2)} per $1,000 of value</dd>
+            <dd className="metric-sub mt-1">${(b.aal_ratio * 1000).toFixed(2)} per $1,000 of {valueOf(basis)}</dd>
           </div>
           <div>
             <dt className="metric-label">1-in-100 loss</dt>
             <dd className="mt-1 text-[24px] font-medium leading-none tracking-[-0.035em] text-fg">{usd(b.l100_usd)}</dd>
-            <dd className="metric-sub mt-1">{(b.l100_ratio * 100).toFixed(1)}% of value</dd>
+            <dd className="metric-sub mt-1">{(b.l100_ratio * 100).toFixed(1)}% of {valueOf(basis)}</dd>
           </div>
           <div>
             <dt className="metric-label">1-in-1,000 loss</dt>
             <dd className="mt-1 text-[24px] font-medium leading-none tracking-[-0.035em] text-fg">{usd(b.l1000_usd)}</dd>
-            <dd className="metric-sub mt-1">{(b.l1000_ratio * 100).toFixed(1)}% of value</dd>
+            <dd className="metric-sub mt-1">{(b.l1000_ratio * 100).toFixed(1)}% of {valueOf(basis)}</dd>
           </div>
           <div>
             <dt className="metric-label">Wet at 1-in-100</dt>
@@ -188,7 +196,7 @@ function Report({ z, rps }: { z: Zip; rps: number[] }) {
       <div className="border-b border-line p-5 sm:p-7 lg:col-span-4 lg:border-b-0 lg:border-r">
         <h4 className="text-[14px] font-semibold tracking-[-0.01em] text-fg">Loss by return period</h4>
         <p className="caption mb-4 mt-0.5">The loss when every building sees its own flood of that rarity</p>
-        <LossCurve z={z} rps={rps} />
+        <LossCurve z={z} rps={rps} basis={basis} />
       </div>
 
       <div className="p-5 sm:p-7 lg:col-span-4">
@@ -233,6 +241,7 @@ function Report({ z, rps }: { z: Zip; rps: number[] }) {
 
 export default function SampleReports() {
   const data = useJson<Samples>("data/flood/samples.json");
+  const want = useBasis();
   const [zip, setZip] = useState<string | null>(null);
   if (!data) {
     return (
@@ -242,9 +251,12 @@ export default function SampleReports() {
     );
   }
   const z = data.zips.find((q) => q.zip5 === zip) ?? data.zips[0];
+  // a copy of the data cached before structure losses were added does not have them
+  const basis: Basis = want === "structure" && z.metrics_structure ? "structure" : "total";
   return (
     <div className="card-raised overflow-hidden">
-      <div role="tablist" aria-label="Sample area" className="flex flex-wrap gap-2 border-b border-line px-5 py-4 sm:px-7">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-line px-5 py-4 sm:px-7">
+        <div role="tablist" aria-label="Sample area" className="flex flex-wrap gap-2">
         {data.zips.map((q) => (
           <button
             key={q.zip5}
@@ -257,8 +269,10 @@ export default function SampleReports() {
             {q.place} <span className="mono ml-1 text-[11px] opacity-70">{q.zip5}</span>
           </button>
         ))}
+        </div>
+        <BasisSwitch />
       </div>
-      <Report z={z} rps={data.meta.return_periods} />
+      <Report z={z} rps={data.meta.return_periods} basis={basis} />
     </div>
   );
 }
