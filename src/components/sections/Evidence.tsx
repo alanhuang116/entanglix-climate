@@ -47,7 +47,7 @@ function StateScatter() {
         viewBox={`0 0 ${W} ${H}`}
         className="chart w-full touch-none"
         role="img"
-        aria-label="Modelled insured flood loss against NFIP claims by state, on log axes"
+        aria-label="Modelled structure loss of insured homes against NFIP building claims by state, on log axes"
         onPointerMove={(e) => {
           // the nearest state answers, so the pointer never has to land on a dot
           const r = e.currentTarget.getBoundingClientRect();
@@ -289,7 +289,7 @@ export default function Evidence() {
               kicker="Flood · United States"
               color="var(--flood)"
               title={`${home.flood.nfip.within2} of ${home.flood.nfip.n} states within a factor of two of claims`}
-              note={`Modelled insured loss against NFIP claims. County rank correlation ${cal.spearman.toFixed(2)} across ${cal.n_counties.toLocaleString("en-US")} counties; in held-out states the model totals ${cal.ratio_heldout.toFixed(2)} of claims.`}
+              note={`Modelled structure loss of insured homes against the building damage in NFIP claims. County rank correlation ${cal.spearman.toFixed(2)} across ${cal.n_counties.toLocaleString("en-US")} counties; in held-out states the model totals ${cal.ratio_heldout.toFixed(2)} of claims.`}
               legend={
                 <>
                   <Key color="var(--flood)" round>

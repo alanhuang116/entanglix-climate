@@ -43,7 +43,7 @@ const steps = [
   {
     n: "04",
     title: "Calibration",
-    body: `The result is calibrated against ${(fact("claims_calibration") / 1e6).toFixed(2)} million federal flood insurance claims from 1980 to 2024, ${f.nfip.within2} of ${f.nfip.n} states land within a factor of two of claims, and in states held out of the fit the model totals ${f.calibration.ratio_heldout.toFixed(2)} of claims.`,
+    body: `Structure losses are calibrated against the building damage, and contents losses against the contents damage, in ${(fact("claims_calibration") / 1e6).toFixed(2)} million federal flood insurance claims from 1980 to 2024. ${f.nfip.within2} of ${f.nfip.n} states land within a factor of two of building claims, and in states held out of the fit the model totals ${f.calibration.ratio_heldout.toFixed(2)} of them.`,
   },
   {
     n: "05",

@@ -54,8 +54,8 @@ def flood() -> dict:
     for sid, lab, yr in SCEN:
         f, a = comb.loc[("fixed-crest", sid)], comb.loc[("raised-crest", sid)]
         scen.append({"id": sid, "ssp": lab, "year": yr, "aal_bn": r(f.aal_usd / 1e9, 2), "l100_bn": r(f.l100_usd / 1e9, 1),
-                     "aal_raised_bn": r(a.aal_usd / 1e9, 2), "chg": r(f.aal_usd / base.aal_usd - 1, 3),
-                     "chg_raised": r(a.aal_usd / base.aal_usd - 1, 3)})
+                     "aal_raised_bn": r(a.aal_usd / 1e9, 2), "chg": r(f.aal_usd / base.aal_usd - 1, 4),
+                     "chg_raised": r(a.aal_usd / base.aal_usd - 1, 4)})
     by_peril = {p: r(nat[(nat.peril == p) & (nat.scenario_id == "baseline") &
                          (nat.defence_scenario == "fixed-crest")].aal_usd.iloc[0] / 1e9, 2)
                 for p in ("fluvial", "pluvial", "coastal")}

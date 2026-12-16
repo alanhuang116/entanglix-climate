@@ -431,7 +431,7 @@ def flood(skip_disk: bool, previous: dict | None) -> dict:
     consts = {t.id: ast.literal_eval(n.value) for n in tree.body if isinstance(n, ast.Assign)
               for t in n.targets if isinstance(t, ast.Name) and t.id in ("CPI", "RES_OCC")}
     cpi, res_occ = consts["CPI"], sorted(consts["RES_OCC"])
-    m = documented(FLOOD, "scripts/14_calibrate_nfip.py", r"def claims_by_county\(y0: int = (\d{4}), y1: int = (\d{4})\)")
+    m = documented(FLOOD, "scripts/14_calibrate_nfip.py", r"def claims_by_county\(part: str = \"s\", y0: int = (\d{4}), y1: int = (\d{4})\)")
     if m is None:
         raise SystemExit("cannot read the claim years used by the calibration")
     y0, y1 = int(m.group(1)), int(m.group(2))
@@ -455,7 +455,7 @@ def flood(skip_disk: bool, previous: dict | None) -> dict:
     bgp = P(D / "interim" / "postfirm" / "bg_postfirm.parquet")
     (n_bgp, n_sfha), = sql(f"SELECT count(*), sum(n_sfha) FROM read_parquet('{bgp}')")
     calj = json.loads((out / "validation" / "nfip_calibration.json").read_text())
-    grid = P(D / "interim" / "calibration" / "grid_v4" / "*.parquet")
+    grid = P(D / "interim" / "calibration" / "grid_v5" / "*.parquet")
     (n_combo, n_grid_bld), = sql(f"""SELECT count(DISTINCT (tn, tu, td, thr)), sum(n_bld) FILTER (WHERE tn = {calj['best']['tn']} AND tu = {calj['best']['tu']}
                                      AND td = {calj['best']['td']} AND thr = {calj['best']['thr']}) FROM read_parquet('{grid}')""")
     F += [
@@ -473,9 +473,9 @@ def flood(skip_disk: bool, previous: dict | None) -> dict:
              "data/outputs/validation/nfip_calibration_best_by_county.csv", group="calibration"),
         fact("calibration_runs", n_combo, "national runs", "National loss runs for calibration",
              f"Parameter combinations, each evaluated with the full loss engine for all {int(n_grid_bld):,} buildings under present climate.",
-             "data/interim/calibration/grid_v4/*.parquet", group="calibration"),
+             "data/interim/calibration/grid_v5/*.parquet", group="calibration"),
         fact("calibration_building_runs", n_combo * int(n_grid_bld), "building runs", "Building loss runs for calibration",
-             "Buildings times parameter combinations in the calibration grid.", "data/interim/calibration/grid_v4/*.parquet", group="calibration"),
+             "Buildings times parameter combinations in the calibration grid.", "data/interim/calibration/grid_v5/*.parquet", group="calibration"),
         fact("policies_elevation", n_pol, "policies", "Insurance policies behind building elevation",
              f"NFIP residential policies in A and V zones effective in 2019 ({n_pol - n_pol_v:,} in A zones, {n_pol_v:,} in V zones), "
              "used for the share and height of elevated homes.", "data/raw/nfip/policies_sfha_2019/*.parquet", group="calibration"),

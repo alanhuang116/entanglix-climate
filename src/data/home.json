@@ -3,11 +3,11 @@
   "n_bldg": 110705909,
   "n_zip": 33110,
   "value_tn": 76.5,
-  "aal_bn": 24.63,
-  "aal_ratio_bp": 3.22,
+  "aal_bn": 27.41,
+  "aal_ratio_bp": 3.58,
   "by_peril_bn": {
-   "fluvial": 7.91,
-   "pluvial": 15.58,
+   "fluvial": 8.73,
+   "pluvial": 17.61,
    "coastal": 1.98
   },
   "scenarios": [
@@ -15,9 +15,9 @@
     "id": "baseline",
     "ssp": "Present",
     "year": 2020,
-    "aal_bn": 24.63,
-    "l100_bn": 348.6,
-    "aal_raised_bn": 24.63,
+    "aal_bn": 27.41,
+    "l100_bn": 386.7,
+    "aal_raised_bn": 27.41,
     "chg": 0.0,
     "chg_raised": 0.0
    },
@@ -25,123 +25,123 @@
     "id": "ssp245_2030",
     "ssp": "SSP2-4.5",
     "year": 2030,
-    "aal_bn": 29.37,
-    "l100_bn": 423.9,
-    "aal_raised_bn": 29.07,
-    "chg": 0.192,
-    "chg_raised": 0.18
+    "aal_bn": 32.67,
+    "l100_bn": 469.3,
+    "aal_raised_bn": 32.37,
+    "chg": 0.1919,
+    "chg_raised": 0.1809
    },
    {
     "id": "ssp585_2030",
     "ssp": "SSP5-8.5",
     "year": 2030,
-    "aal_bn": 29.17,
-    "l100_bn": 418.9,
-    "aal_raised_bn": 28.85,
-    "chg": 0.184,
-    "chg_raised": 0.171
+    "aal_bn": 32.43,
+    "l100_bn": 463.6,
+    "aal_raised_bn": 32.12,
+    "chg": 0.1831,
+    "chg_raised": 0.1717
    },
    {
     "id": "ssp245_2060",
     "ssp": "SSP2-4.5",
     "year": 2060,
-    "aal_bn": 34.54,
-    "l100_bn": 481.6,
-    "aal_raised_bn": 33.43,
-    "chg": 0.402,
-    "chg_raised": 0.357
+    "aal_bn": 38.15,
+    "l100_bn": 531.2,
+    "aal_raised_bn": 37.06,
+    "chg": 0.3917,
+    "chg_raised": 0.3521
    },
    {
     "id": "ssp585_2060",
     "ssp": "SSP5-8.5",
     "year": 2060,
-    "aal_bn": 36.64,
-    "l100_bn": 507.5,
-    "aal_raised_bn": 35.37,
-    "chg": 0.487,
-    "chg_raised": 0.436
+    "aal_bn": 40.42,
+    "l100_bn": 559.5,
+    "aal_raised_bn": 39.19,
+    "chg": 0.4747,
+    "chg_raised": 0.4295
    }
   ],
   "states": [
    {
     "abbr": "TX",
     "name": "Texas",
-    "aal_musd": 3703.0,
-    "aal_2060_245_musd": 4683.0,
-    "aal_2060_585_musd": 4904.0,
-    "aal_ratio_bp": 5.88
+    "aal_musd": 3818.0,
+    "aal_2060_245_musd": 4812.0,
+    "aal_2060_585_musd": 5038.0,
+    "aal_ratio_bp": 6.06
    },
    {
     "abbr": "NY",
     "name": "New York",
-    "aal_musd": 1713.0,
-    "aal_2060_245_musd": 2882.0,
-    "aal_2060_585_musd": 3131.0,
-    "aal_ratio_bp": 3.84
+    "aal_musd": 1973.0,
+    "aal_2060_245_musd": 3270.0,
+    "aal_2060_585_musd": 3543.0,
+    "aal_ratio_bp": 4.42
    },
    {
     "abbr": "FL",
     "name": "Florida",
-    "aal_musd": 1601.0,
-    "aal_2060_245_musd": 2534.0,
-    "aal_2060_585_musd": 2661.0,
-    "aal_ratio_bp": 3.49
-   },
-   {
-    "abbr": "LA",
-    "name": "Louisiana",
-    "aal_musd": 1339.0,
-    "aal_2060_245_musd": 2356.0,
-    "aal_2060_585_musd": 2479.0,
-    "aal_ratio_bp": 13.54
+    "aal_musd": 1792.0,
+    "aal_2060_245_musd": 2783.0,
+    "aal_2060_585_musd": 2908.0,
+    "aal_ratio_bp": 3.91
    },
    {
     "abbr": "NC",
     "name": "North Carolina",
-    "aal_musd": 1197.0,
-    "aal_2060_245_musd": 1572.0,
-    "aal_2060_585_musd": 1668.0,
-    "aal_ratio_bp": 5.25
+    "aal_musd": 1419.0,
+    "aal_2060_245_musd": 1853.0,
+    "aal_2060_585_musd": 1964.0,
+    "aal_ratio_bp": 6.22
+   },
+   {
+    "abbr": "LA",
+    "name": "Louisiana",
+    "aal_musd": 1408.0,
+    "aal_2060_245_musd": 2408.0,
+    "aal_2060_585_musd": 2530.0,
+    "aal_ratio_bp": 14.24
    },
    {
     "abbr": "MO",
     "name": "Missouri",
-    "aal_musd": 1162.0,
-    "aal_2060_245_musd": 1490.0,
-    "aal_2060_585_musd": 1550.0,
-    "aal_ratio_bp": 7.6
+    "aal_musd": 1263.0,
+    "aal_2060_245_musd": 1618.0,
+    "aal_2060_585_musd": 1683.0,
+    "aal_ratio_bp": 8.26
    },
    {
     "abbr": "VA",
     "name": "Virginia",
-    "aal_musd": 1032.0,
-    "aal_2060_245_musd": 1306.0,
-    "aal_2060_585_musd": 1396.0,
-    "aal_ratio_bp": 4.52
+    "aal_musd": 1213.0,
+    "aal_2060_245_musd": 1524.0,
+    "aal_2060_585_musd": 1627.0,
+    "aal_ratio_bp": 5.31
    },
    {
     "abbr": "CA",
     "name": "California",
-    "aal_musd": 915.0,
-    "aal_2060_245_musd": 1452.0,
-    "aal_2060_585_musd": 1614.0,
-    "aal_ratio_bp": 1.15
+    "aal_musd": 1014.0,
+    "aal_2060_245_musd": 1565.0,
+    "aal_2060_585_musd": 1739.0,
+    "aal_ratio_bp": 1.28
    },
    {
     "abbr": "MS",
     "name": "Mississippi",
-    "aal_musd": 838.0,
-    "aal_2060_245_musd": 1048.0,
-    "aal_2060_585_musd": 1107.0,
-    "aal_ratio_bp": 12.96
+    "aal_musd": 918.0,
+    "aal_2060_245_musd": 1146.0,
+    "aal_2060_585_musd": 1210.0,
+    "aal_ratio_bp": 14.2
    },
    {
     "abbr": "AL",
     "name": "Alabama",
-    "aal_musd": 817.0,
-    "aal_2060_245_musd": 1057.0,
-    "aal_2060_585_musd": 1127.0,
-    "aal_ratio_bp": 7.08
+    "aal_musd": 913.0,
+    "aal_2060_245_musd": 1179.0,
+    "aal_2060_585_musd": 1256.0,
+    "aal_ratio_bp": 7.91
    }
   ],
   "zips": [
@@ -150,8 +150,8 @@
     "place": "Houston, TX",
     "n_bldg": 8520,
     "value_musd": 9061.0,
-    "aal_kusd": 19831.0,
-    "aal_ratio_bp": 21.9,
+    "aal_kusd": 20935.0,
+    "aal_ratio_bp": 23.1,
     "l100_ratio_pct": 0.3,
     "chg_2060_245": 0.094,
     "chg_2060_585": 0.162,
@@ -162,309 +162,309 @@
     "place": "Fort Myers Beach, FL",
     "n_bldg": 6296,
     "value_musd": 4197.0,
-    "aal_kusd": 31991.0,
-    "aal_ratio_bp": 76.2,
-    "l100_ratio_pct": 12.9,
-    "chg_2060_245": 0.801,
-    "chg_2060_585": 0.943,
-    "chg_2060_585_raised": 0.938
+    "aal_kusd": 31455.0,
+    "aal_ratio_bp": 74.9,
+    "l100_ratio_pct": 12.8,
+    "chg_2060_245": 0.796,
+    "chg_2060_585": 0.939,
+    "chg_2060_585_raised": 0.934
    },
    {
     "zip": "70380",
     "place": "Morgan City, LA",
     "n_bldg": 9087,
     "value_musd": 3836.0,
-    "aal_kusd": 36759.0,
-    "aal_ratio_bp": 95.8,
-    "l100_ratio_pct": 21.8,
-    "chg_2060_245": 2.078,
-    "chg_2060_585": 2.701,
-    "chg_2060_585_raised": 0.338
+    "aal_kusd": 35984.0,
+    "aal_ratio_bp": 93.8,
+    "l100_ratio_pct": 21.5,
+    "chg_2060_245": 2.03,
+    "chg_2060_585": 2.637,
+    "chg_2060_585_raised": 0.332
    },
    {
     "zip": "29401",
     "place": "Charleston, SC",
     "n_bldg": 2646,
     "value_musd": 3425.0,
-    "aal_kusd": 14045.0,
-    "aal_ratio_bp": 41.0,
-    "l100_ratio_pct": 13.4,
-    "chg_2060_245": 0.93,
-    "chg_2060_585": 1.116,
-    "chg_2060_585_raised": 1.116
+    "aal_kusd": 14594.0,
+    "aal_ratio_bp": 42.6,
+    "l100_ratio_pct": 13.8,
+    "chg_2060_245": 0.924,
+    "chg_2060_585": 1.109,
+    "chg_2060_585_raised": 1.109
    },
    {
     "zip": "11694",
     "place": "Rockaway, NY",
     "n_bldg": 3529,
     "value_musd": 4467.0,
-    "aal_kusd": 15484.0,
-    "aal_ratio_bp": 34.7,
-    "l100_ratio_pct": 2.9,
-    "chg_2060_245": 1.61,
-    "chg_2060_585": 1.928,
-    "chg_2060_585_raised": 1.682
+    "aal_kusd": 16056.0,
+    "aal_ratio_bp": 35.9,
+    "l100_ratio_pct": 3.0,
+    "chg_2060_245": 1.606,
+    "chg_2060_585": 1.922,
+    "chg_2060_585_raised": 1.679
    },
    {
     "zip": "07030",
     "place": "Hoboken, NJ",
     "n_bldg": 13158,
     "value_musd": 14932.0,
-    "aal_kusd": 8899.0,
-    "aal_ratio_bp": 6.0,
-    "l100_ratio_pct": 0.9,
+    "aal_kusd": 9473.0,
+    "aal_ratio_bp": 6.3,
+    "l100_ratio_pct": 1.0,
     "chg_2060_245": 0.929,
-    "chg_2060_585": 1.473,
-    "chg_2060_585_raised": 1.473
+    "chg_2060_585": 1.469,
+    "chg_2060_585_raised": 1.469
    }
   ],
   "nfip": {
    "states": [
     {
      "abbr": "AL",
-     "model": 32.38,
-     "claims": 39.12
+     "model": 26.79,
+     "claims": 32.52
     },
     {
      "abbr": "AZ",
-     "model": 2.59,
-     "claims": 2.22
+     "model": 2.07,
+     "claims": 1.78
     },
     {
      "abbr": "AR",
-     "model": 7.51,
-     "claims": 6.76
+     "model": 6.5,
+     "claims": 5.87
     },
     {
      "abbr": "CA",
-     "model": 42.98,
-     "claims": 33.28
+     "model": 36.64,
+     "claims": 28.25
     },
     {
      "abbr": "CO",
-     "model": 4.99,
-     "claims": 2.28
+     "model": 4.54,
+     "claims": 2.06
     },
     {
      "abbr": "DE",
-     "model": 2.77,
-     "claims": 2.24
+     "model": 2.46,
+     "claims": 2.01
     },
     {
      "abbr": "DC",
-     "model": 0.27,
+     "model": 0.22,
      "claims": 0.07
     },
     {
      "abbr": "FL",
-     "model": 543.58,
-     "claims": 521.18
+     "model": 443.54,
+     "claims": 430.04
     },
     {
      "abbr": "GA",
-     "model": 22.81,
-     "claims": 17.74
+     "model": 18.99,
+     "claims": 14.56
     },
     {
      "abbr": "ID",
-     "model": 0.76,
-     "claims": 0.39
+     "model": 0.69,
+     "claims": 0.36
     },
     {
      "abbr": "IL",
-     "model": 21.21,
-     "claims": 20.72
+     "model": 18.22,
+     "claims": 17.82
     },
     {
      "abbr": "IN",
-     "model": 10.21,
-     "claims": 9.78
+     "model": 8.63,
+     "claims": 8.23
     },
     {
      "abbr": "IA",
-     "model": 8.05,
-     "claims": 8.28
+     "model": 7.19,
+     "claims": 7.52
     },
     {
      "abbr": "KS",
-     "model": 3.88,
-     "claims": 3.33
+     "model": 3.28,
+     "claims": 2.8
     },
     {
      "abbr": "KY",
-     "model": 15.93,
-     "claims": 13.43
+     "model": 13.25,
+     "claims": 11.08
     },
     {
      "abbr": "ME",
-     "model": 2.13,
-     "claims": 2.3
+     "model": 1.79,
+     "claims": 1.91
     },
     {
      "abbr": "MD",
-     "model": 11.71,
-     "claims": 9.67
+     "model": 10.22,
+     "claims": 8.52
     },
     {
      "abbr": "MA",
-     "model": 16.0,
-     "claims": 15.66
+     "model": 14.02,
+     "claims": 13.74
     },
     {
      "abbr": "MI",
-     "model": 6.61,
-     "claims": 6.3
+     "model": 5.74,
+     "claims": 5.46
     },
     {
      "abbr": "MN",
-     "model": 5.72,
-     "claims": 7.18
+     "model": 4.97,
+     "claims": 6.1
     },
     {
      "abbr": "MS",
-     "model": 53.4,
-     "claims": 148.94
+     "model": 43.41,
+     "claims": 116.9
     },
     {
      "abbr": "MO",
-     "model": 24.04,
-     "claims": 26.88
+     "model": 19.92,
+     "claims": 22.03
     },
     {
      "abbr": "MT",
-     "model": 2.18,
-     "claims": 0.58
+     "model": 1.88,
+     "claims": 0.51
     },
     {
      "abbr": "NE",
-     "model": 3.76,
-     "claims": 2.84
-    },
-    {
-     "abbr": "NV",
-     "model": 1.6,
-     "claims": 0.8
-    },
-    {
-     "abbr": "NH",
-     "model": 2.35,
-     "claims": 1.95
-    },
-    {
-     "abbr": "NJ",
-     "model": 136.0,
-     "claims": 185.19
-    },
-    {
-     "abbr": "NM",
-     "model": 4.41,
-     "claims": 0.93
-    },
-    {
-     "abbr": "NY",
-     "model": 102.25,
-     "claims": 171.31
-    },
-    {
-     "abbr": "NC",
-     "model": 109.22,
-     "claims": 148.1
-    },
-    {
-     "abbr": "ND",
-     "model": 6.47,
-     "claims": 9.39
-    },
-    {
-     "abbr": "OH",
-     "model": 11.18,
-     "claims": 10.36
-    },
-    {
-     "abbr": "OK",
-     "model": 15.79,
-     "claims": 20.02
-    },
-    {
-     "abbr": "OR",
-     "model": 5.68,
-     "claims": 3.18
-    },
-    {
-     "abbr": "PA",
-     "model": 44.36,
-     "claims": 37.55
-    },
-    {
-     "abbr": "RI",
-     "model": 2.36,
+     "model": 3.25,
      "claims": 2.38
     },
     {
+     "abbr": "NV",
+     "model": 1.39,
+     "claims": 0.71
+    },
+    {
+     "abbr": "NH",
+     "model": 2.12,
+     "claims": 1.77
+    },
+    {
+     "abbr": "NJ",
+     "model": 114.08,
+     "claims": 160.43
+    },
+    {
+     "abbr": "NM",
+     "model": 3.92,
+     "claims": 0.86
+    },
+    {
+     "abbr": "NY",
+     "model": 87.35,
+     "claims": 149.22
+    },
+    {
+     "abbr": "NC",
+     "model": 93.71,
+     "claims": 137.56
+    },
+    {
+     "abbr": "ND",
+     "model": 5.91,
+     "claims": 8.59
+    },
+    {
+     "abbr": "OH",
+     "model": 9.53,
+     "claims": 8.81
+    },
+    {
+     "abbr": "OK",
+     "model": 12.92,
+     "claims": 17.16
+    },
+    {
+     "abbr": "OR",
+     "model": 4.98,
+     "claims": 2.8
+    },
+    {
+     "abbr": "PA",
+     "model": 38.04,
+     "claims": 31.62
+    },
+    {
+     "abbr": "RI",
+     "model": 2.11,
+     "claims": 2.18
+    },
+    {
      "abbr": "SC",
-     "model": 74.62,
-     "claims": 54.64
+     "model": 62.54,
+     "claims": 46.46
     },
     {
      "abbr": "SD",
-     "model": 2.02,
-     "claims": 1.76
+     "model": 1.8,
+     "claims": 1.59
     },
     {
      "abbr": "TN",
-     "model": 14.8,
-     "claims": 11.77
+     "model": 12.76,
+     "claims": 10.18
     },
     {
      "abbr": "TX",
-     "model": 488.22,
-     "claims": 543.03
+     "model": 380.65,
+     "claims": 409.96
     },
     {
      "abbr": "UT",
-     "model": 1.16,
-     "claims": 0.33
+     "model": 1.05,
+     "claims": 0.28
     },
     {
      "abbr": "VT",
-     "model": 4.16,
-     "claims": 2.03
+     "model": 3.79,
+     "claims": 1.9
     },
     {
      "abbr": "VA",
-     "model": 36.25,
-     "claims": 35.72
+     "model": 31.96,
+     "claims": 31.73
     },
     {
      "abbr": "WA",
-     "model": 12.49,
-     "claims": 11.43
+     "model": 10.66,
+     "claims": 9.7
     },
     {
      "abbr": "WV",
-     "model": 13.36,
-     "claims": 11.43
+     "model": 10.78,
+     "claims": 9.08
     },
     {
      "abbr": "WI",
-     "model": 4.41,
-     "claims": 3.4
+     "model": 3.98,
+     "claims": 3.01
     },
     {
      "abbr": "WY",
-     "model": 0.69,
-     "claims": 0.11
+     "model": 0.6,
+     "claims": 0.09
     }
    ],
    "n": 47,
-   "within2": 38,
-   "within2_national_only": 20,
+   "within2": 40,
+   "within2_national_only": 19,
    "unit": "US$ million per year, insured-equivalent"
   },
   "calibration": {
-   "ratio_all": 0.894,
-   "ratio_heldout": 0.979,
-   "spearman": 0.751,
+   "ratio_all": 0.892,
+   "ratio_heldout": 1.008,
+   "spearman": 0.749,
    "n_counties": 2708
   },
   "ddf": {
